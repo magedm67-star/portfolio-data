@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-28T23:23:39.082095+00:00",
+  "publishedAt": "2026-12-28T23:41:10.649092+00:00",
   "allocation": {
     "filename": "Asset Allocation.xlsx",
     "date": "2026-12-25",
@@ -358,7 +358,7 @@
   },
   "backtest": {
     "filename": "Asset Allocation Backtest.xlsx",
-    "meta": "First decision made on the close of 2012-05-25; returns measured from the week ending 2012-06-01 to 2026-12-25  (14.6 years)  |  59 decisions every 13 weeks, each using only data available at the time  |  costs 10 bp per unit of turnover  |  Asset Allocation v2.8, 2026-12-28",
+    "meta": "First decision made on the close of 2012-05-25; returns measured from the week ending 2012-06-01 to 2026-12-25  (14.6 years)  |  59 decisions every 13 weeks, each using only data available at the time  |  costs 10 bp per unit of turnover  |  Asset Allocation v2.9, 2026-12-29",
     "start": "2012-06-01",
     "end": "2026-12-25",
     "decisions": "59",
