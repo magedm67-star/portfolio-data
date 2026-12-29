@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-29T09:18:53.544676+00:00",
+  "publishedAt": "2026-12-29T09:55:04.252477+00:00",
   "allocation": {
     "filename": "Asset Allocation.xlsx",
     "date": "2026-12-25",
@@ -358,7 +358,7 @@
   },
   "backtest": {
     "filename": "Asset Allocation Backtest.xlsx",
-    "meta": "First decision made on the close of 2012-05-25; returns measured from the week ending 2012-06-01 to 2026-12-25  (14.6 years)  |  59 decisions every 13 weeks, each using only data available at the time  |  costs 10 bp per unit of turnover  |  Asset Allocation v3.2, 2026-12-29",
+    "meta": "First decision made on the close of 2012-05-25; returns measured from the week ending 2012-06-01 to 2026-12-25  (14.6 years)  |  59 decisions every 13 weeks, each using only data available at the time  |  costs 10 bp per unit of turnover  |  Asset Allocation v3.3, 2026-12-29",
     "start": "2012-06-01",
     "end": "2026-12-25",
     "decisions": "59",
@@ -796,7 +796,7 @@
         "retDiff": 0.4268283992390072,
         "sharpeDiff": -0.7029187390106504,
         "sharpeLo": 15.68450297518753,
-        "sharpeHi": 0.784669530965983,
+        "sharpeHi": 0.7896691119251547,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -806,7 +806,7 @@
         "retDiff": 0.3756596962502324,
         "sharpeDiff": -0.7032720879193414,
         "sharpeLo": 17.01588877012835,
-        "sharpeHi": 0.7255953902289641,
+        "sharpeHi": 0.7313216480072653,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -816,7 +816,7 @@
         "retDiff": 0.6226463388352018,
         "sharpeDiff": -0.5762988293114716,
         "sharpeLo": 9.953177531539612,
-        "sharpeHi": 0.9342915554258568,
+        "sharpeHi": 0.9364519163900408,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -826,7 +826,7 @@
         "retDiff": 0.543857071955812,
         "sharpeDiff": -0.6797405725116576,
         "sharpeLo": 12.52827135964042,
-        "sharpeHi": 0.88804008782173,
+        "sharpeHi": 0.8912637365183704,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -836,7 +836,7 @@
         "retDiff": 0.6379187430403114,
         "sharpeDiff": -0.4320893709522743,
         "sharpeLo": 7.824136508787413,
-        "sharpeHi": 0.9424992616895732,
+        "sharpeHi": 0.9444582258104043,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -846,7 +846,7 @@
         "retDiff": 0.6590955043443749,
         "sharpeDiff": -0.5264599349513478,
         "sharpeLo": 11.68609583606287,
-        "sharpeHi": 0.9495398454712206,
+        "sharpeHi": 0.951289967931138,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -856,7 +856,7 @@
         "retDiff": 0.6913936496813581,
         "sharpeDiff": -0.4567226769843237,
         "sharpeLo": 9.065186363409577,
-        "sharpeHi": 0.9613404601390236,
+        "sharpeHi": 0.962756186637683,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -866,7 +866,7 @@
         "retDiff": 0.5828472896426017,
         "sharpeDiff": -0.3204938673599716,
         "sharpeLo": 8.938689104185723,
-        "sharpeHi": 0.9160760009508964,
+        "sharpeHi": 0.9187169429627764,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -876,7 +876,7 @@
         "retDiff": 0.7072913885327327,
         "sharpeDiff": -0.6280375471259125,
         "sharpeLo": 10.47263235706373,
-        "sharpeHi": 0.9646004848000882,
+        "sharpeHi": 0.96590413744881,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -886,7 +886,7 @@
         "retDiff": 0.8149527964802754,
         "sharpeDiff": -0.4358237533768956,
         "sharpeLo": 6.939497747655006,
-        "sharpeHi": 0.9867434903486204,
+        "sharpeHi": 0.987314778021991,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
