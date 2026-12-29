@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-29T05:34:03.151240+00:00",
+  "publishedAt": "2026-12-29T09:18:53.544676+00:00",
   "allocation": {
     "filename": "Asset Allocation.xlsx",
     "date": "2026-12-25",
@@ -358,7 +358,7 @@
   },
   "backtest": {
     "filename": "Asset Allocation Backtest.xlsx",
-    "meta": "First decision made on the close of 2012-05-25; returns measured from the week ending 2012-06-01 to 2026-12-25  (14.6 years)  |  59 decisions every 13 weeks, each using only data available at the time  |  costs 10 bp per unit of turnover  |  Asset Allocation v3.1, 2026-12-29",
+    "meta": "First decision made on the close of 2012-05-25; returns measured from the week ending 2012-06-01 to 2026-12-25  (14.6 years)  |  59 decisions every 13 weeks, each using only data available at the time  |  costs 10 bp per unit of turnover  |  Asset Allocation v3.2, 2026-12-29",
     "start": "2012-06-01",
     "end": "2026-12-25",
     "decisions": "59",
@@ -605,6 +605,19 @@
         "turnover": 0.2124191875614383,
         "cost": 0.0002317543594563265,
         "calmar": 0.4466466439606389
+      },
+      {
+        "label": "T: tilt around policy (benchmark-relative)",
+        "ret": 0.09294123108292296,
+        "vol": 0.1120378917437542,
+        "sharpe": 0.7072913885327328,
+        "sortino": 1.007673565036935,
+        "drawdown": -0.2407793348013509,
+        "worst": -0.1879115232753998,
+        "weeklyES": 0.03587700731260691,
+        "turnover": 0.418269000482324,
+        "cost": 0.0004572746020810037,
+        "calmar": 0.3860016938729473
       }
     ],
     "significance": [
@@ -745,7 +758,7 @@
         "sharpeLo": -0.660508175112743,
         "sharpeHi": -0.1135974861418841,
         "verdict": "Distinguishable",
-        "holm": 0.087,
+        "holm": 0.096,
         "adjVerdict": "Cannot be distinguished from zero"
       },
       {
@@ -755,17 +768,27 @@
         "sharpeLo": -0.6508167777096662,
         "sharpeHi": -0.1227984733739436,
         "verdict": "Distinguishable",
-        "holm": 0.0672,
+        "holm": 0.07139999999999999,
+        "adjVerdict": "Cannot be distinguished from zero"
+      },
+      {
+        "name": "Benchmark-relative tilt vs the policy portfolio it starts from",
+        "retDiff": 0.002031374044567514,
+        "sharpeDiff": -0.09812100898140652,
+        "sharpeLo": -0.1707724977860276,
+        "sharpeHi": -0.01443300891101105,
+        "verdict": "Distinguishable",
+        "holm": 0.294,
         "adjVerdict": "Cannot be distinguished from zero"
       },
       {
         "name": "Static headline (arm A) vs policy portfolio at the closest risk match within the limits",
         "retDiff": -0.01783255354113988,
         "sharpeDiff": -0.366538111240116,
-        "sharpeLo": -0.6290381591725284,
-        "sharpeHi": -0.1094184263036614,
+        "sharpeLo": -0.6361180394911098,
+        "sharpeHi": -0.103427397358071,
         "verdict": "Distinguishable",
-        "holm": 0.087,
+        "holm": 0.096,
         "adjVerdict": "Cannot be distinguished from zero"
       },
       {
@@ -773,7 +796,7 @@
         "retDiff": 0.4268283992390072,
         "sharpeDiff": -0.7029187390106504,
         "sharpeLo": 15.68450297518753,
-        "sharpeHi": 0.8114882991597221,
+        "sharpeHi": 0.784669530965983,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -783,7 +806,7 @@
         "retDiff": 0.3756596962502324,
         "sharpeDiff": -0.7032720879193414,
         "sharpeLo": 17.01588877012835,
-        "sharpeHi": 0.756533371947701,
+        "sharpeHi": 0.7255953902289641,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -793,7 +816,7 @@
         "retDiff": 0.6226463388352018,
         "sharpeDiff": -0.5762988293114716,
         "sharpeLo": 9.953177531539612,
-        "sharpeHi": 0.9455695219302805,
+        "sharpeHi": 0.9342915554258568,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -803,7 +826,7 @@
         "retDiff": 0.543857071955812,
         "sharpeDiff": -0.6797405725116576,
         "sharpeLo": 12.52827135964042,
-        "sharpeHi": 0.9050564292306005,
+        "sharpeHi": 0.88804008782173,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -813,7 +836,7 @@
         "retDiff": 0.6379187430403114,
         "sharpeDiff": -0.4320893709522743,
         "sharpeLo": 7.824136508787413,
-        "sharpeHi": 0.9526953788551367,
+        "sharpeHi": 0.9424992616895732,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -823,7 +846,7 @@
         "retDiff": 0.6590955043443749,
         "sharpeDiff": -0.5264599349513478,
         "sharpeLo": 11.68609583606287,
-        "sharpeHi": 0.9586320256272152,
+        "sharpeHi": 0.9495398454712206,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -833,7 +856,7 @@
         "retDiff": 0.6913936496813581,
         "sharpeDiff": -0.4567226769843237,
         "sharpeLo": 9.065186363409577,
-        "sharpeHi": 0.9686587871910919,
+        "sharpeHi": 0.9613404601390236,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -843,7 +866,17 @@
         "retDiff": 0.5828472896426017,
         "sharpeDiff": -0.3204938673599716,
         "sharpeLo": 8.938689104185723,
-        "sharpeHi": 0.929920283666654,
+        "sharpeHi": 0.9160760009508964,
+        "verdict": "761.0",
+        "holm": null,
+        "adjVerdict": ""
+      },
+      {
+        "name": "T: tilt around policy (benchmark-relative)",
+        "retDiff": 0.7072913885327327,
+        "sharpeDiff": -0.6280375471259125,
+        "sharpeLo": 10.47263235706373,
+        "sharpeHi": 0.9646004848000882,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
@@ -853,7 +886,7 @@
         "retDiff": 0.8149527964802754,
         "sharpeDiff": -0.4358237533768956,
         "sharpeLo": 6.939497747655006,
-        "sharpeHi": 0.9896477755268447,
+        "sharpeHi": 0.9867434903486204,
         "verdict": "761.0",
         "holm": null,
         "adjVerdict": ""
