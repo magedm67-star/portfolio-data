@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-29T04:24:47.699271+00:00",
+  "publishedAt": "2026-12-29T05:34:03.151240+00:00",
   "allocation": {
     "filename": "Asset Allocation.xlsx",
     "date": "2026-12-25",
@@ -358,7 +358,7 @@
   },
   "backtest": {
     "filename": "Asset Allocation Backtest.xlsx",
-    "meta": "First decision made on the close of 2012-05-25; returns measured from the week ending 2012-06-01 to 2026-12-25  (14.6 years)  |  59 decisions every 13 weeks, each using only data available at the time  |  costs 10 bp per unit of turnover  |  Asset Allocation v3.0, 2026-12-29",
+    "meta": "First decision made on the close of 2012-05-25; returns measured from the week ending 2012-06-01 to 2026-12-25  (14.6 years)  |  59 decisions every 13 weeks, each using only data available at the time  |  costs 10 bp per unit of turnover  |  Asset Allocation v3.1, 2026-12-29",
     "start": "2012-06-01",
     "end": "2026-12-25",
     "decisions": "59",
@@ -579,6 +579,32 @@
         "turnover": 0.2264784964369931,
         "cost": 0.0002398611509983883,
         "calmar": 0.2802261636194455
+      },
+      {
+        "label": "Policy (limits-compliant)",
+        "ret": 0.09257994000580783,
+        "vol": 0.09586649300838071,
+        "sharpe": 0.8054123975141393,
+        "sortino": 1.164410931745617,
+        "drawdown": -0.2033829069238595,
+        "worst": -0.1725728591503438,
+        "weeklyES": 0.03074313212791003,
+        "turnover": 0.1029720898700071,
+        "cost": 0.0001125133142010348,
+        "calmar": 0.4552002004793205
+      },
+      {
+        "label": "Policy, closest ex-ante risk match",
+        "ret": 0.09084029281650063,
+        "vol": 0.09523388444822735,
+        "sharpe": 0.7933665104791232,
+        "sortino": 1.145626538178953,
+        "drawdown": -0.2033829069238591,
+        "worst": -0.1725728591503436,
+        "weeklyES": 0.03057588357631524,
+        "turnover": 0.2124191875614383,
+        "cost": 0.0002317543594563265,
+        "calmar": 0.4466466439606389
       }
     ],
     "significance": [
@@ -719,8 +745,118 @@
         "sharpeLo": -0.660508175112743,
         "sharpeHi": -0.1135974861418841,
         "verdict": "Distinguishable",
-        "holm": 0.084,
+        "holm": 0.087,
         "adjVerdict": "Cannot be distinguished from zero"
+      },
+      {
+        "name": "Static headline (arm A) vs limits-compliant policy portfolio",
+        "retDiff": -0.01948924093223008,
+        "sharpeDiff": -0.3785839982751321,
+        "sharpeLo": -0.6508167777096662,
+        "sharpeHi": -0.1227984733739436,
+        "verdict": "Distinguishable",
+        "holm": 0.0672,
+        "adjVerdict": "Cannot be distinguished from zero"
+      },
+      {
+        "name": "Static headline (arm A) vs policy portfolio at the closest risk match within the limits",
+        "retDiff": -0.01783255354113988,
+        "sharpeDiff": -0.366538111240116,
+        "sharpeLo": -0.6290381591725284,
+        "sharpeHi": -0.1094184263036614,
+        "verdict": "Distinguishable",
+        "holm": 0.087,
+        "adjVerdict": "Cannot be distinguished from zero"
+      },
+      {
+        "name": "A: static returns, static risk",
+        "retDiff": 0.4268283992390072,
+        "sharpeDiff": -0.7029187390106504,
+        "sharpeLo": 15.68450297518753,
+        "sharpeHi": 0.8114882991597221,
+        "verdict": "761.0",
+        "holm": null,
+        "adjVerdict": ""
+      },
+      {
+        "name": "B: static returns, regime risk",
+        "retDiff": 0.3756596962502324,
+        "sharpeDiff": -0.7032720879193414,
+        "sharpeLo": 17.01588877012835,
+        "sharpeHi": 0.756533371947701,
+        "verdict": "761.0",
+        "holm": null,
+        "adjVerdict": ""
+      },
+      {
+        "name": "C: regime returns, static risk",
+        "retDiff": 0.6226463388352018,
+        "sharpeDiff": -0.5762988293114716,
+        "sharpeLo": 9.953177531539612,
+        "sharpeHi": 0.9455695219302805,
+        "verdict": "761.0",
+        "holm": null,
+        "adjVerdict": ""
+      },
+      {
+        "name": "D: regime returns, regime risk",
+        "retDiff": 0.543857071955812,
+        "sharpeDiff": -0.6797405725116576,
+        "sharpeLo": 12.52827135964042,
+        "sharpeHi": 0.9050564292306005,
+        "verdict": "761.0",
+        "holm": null,
+        "adjVerdict": ""
+      },
+      {
+        "name": "E: minimum variance (static)",
+        "retDiff": 0.6379187430403114,
+        "sharpeDiff": -0.4320893709522743,
+        "sharpeLo": 7.824136508787413,
+        "sharpeHi": 0.9526953788551367,
+        "verdict": "761.0",
+        "holm": null,
+        "adjVerdict": ""
+      },
+      {
+        "name": "F: risk parity (static)",
+        "retDiff": 0.6590955043443749,
+        "sharpeDiff": -0.5264599349513478,
+        "sharpeLo": 11.68609583606287,
+        "sharpeHi": 0.9586320256272152,
+        "verdict": "761.0",
+        "holm": null,
+        "adjVerdict": ""
+      },
+      {
+        "name": "G: maximum Sharpe (static estimates)",
+        "retDiff": 0.6913936496813581,
+        "sharpeDiff": -0.4567226769843237,
+        "sharpeLo": 9.065186363409577,
+        "sharpeHi": 0.9686587871910919,
+        "verdict": "761.0",
+        "holm": null,
+        "adjVerdict": ""
+      },
+      {
+        "name": "Mean-variance (historical)",
+        "retDiff": 0.5828472896426017,
+        "sharpeDiff": -0.3204938673599716,
+        "sharpeLo": 8.938689104185723,
+        "sharpeHi": 0.929920283666654,
+        "verdict": "761.0",
+        "holm": null,
+        "adjVerdict": ""
+      },
+      {
+        "name": "60/40",
+        "retDiff": 0.8149527964802754,
+        "sharpeDiff": -0.4358237533768956,
+        "sharpeLo": 6.939497747655006,
+        "sharpeHi": 0.9896477755268447,
+        "verdict": "761.0",
+        "holm": null,
+        "adjVerdict": ""
       }
     ]
   }
