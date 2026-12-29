@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2026-12-29T12:55:12.528283+00:00",
+  "publishedAt": "2026-12-29T14:24:30.310646+00:00",
   "allocation": {
     "filename": "Asset Allocation.xlsx",
     "date": "2026-12-25",
@@ -31,7 +31,7 @@
         "name": "Emerging-market equities",
         "class": "International equities",
         "min": 0.0,
-        "max": 0.15
+        "max": 0.5
       },
       {
         "ticker": "IEF",
@@ -100,66 +100,66 @@
     "strategies": {
       "static": {
         "weights": [
-          0.5236467312240162,
+          0.5829601235387644,
           0.0,
           0.0,
           0.0,
           0.0,
+          0.1672761280404102,
           0.0,
           0.0,
           0.0,
           0.0,
+          0.1753671846121958,
           0.0,
-          0.4763532687759839,
-          0.0,
-          0.0
+          0.07439656380862954
         ],
         "metrics": {
-          "ret": 0.1114665064801574,
-          "vol": 0.1314828410729215,
-          "sharpe": 0.5085569032013288,
-          "sortino": 0.7431601019771753,
-          "var": 0.1113283724934064,
-          "es": 0.176214038020954,
-          "bhret": 0.1123237372146586,
-          "bhes": 0.1742985736670032,
-          "medianDD": -0.08624251549331857,
-          "worstDD": -0.2107399876694826,
-          "dd20": 0.06325,
-          "targetProb": 0.627,
-          "lossProb": 0.2145
+          "ret": 0.07438213787961656,
+          "vol": 0.113051325711637,
+          "sharpe": 0.2634390856731982,
+          "sortino": 0.3709763738362642,
+          "var": 0.1212971659582349,
+          "es": 0.1867699958333335,
+          "bhret": 0.07546681053950088,
+          "bhes": 0.1798553734107307,
+          "medianDD": -0.07770981889567963,
+          "worstDD": -0.2025645141842316,
+          "dd20": 0.0525,
+          "targetProb": 0.53975,
+          "lossProb": 0.255
         }
       },
       "regime": {
         "weights": [
-          0.5699860920632374,
+          0.4130570717072917,
+          0.1522546033883912,
+          0.0,
+          0.0,
+          0.0,
+          0.04954799361118942,
           0.0,
           0.0,
           0.0,
           0.0,
+          0.2851403312931277,
           0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.4300139079367626,
-          0.0,
-          0.0
+          0.09999999999999992
         ],
         "metrics": {
-          "ret": 0.1126682597136577,
-          "vol": 0.1328414332921991,
-          "sharpe": 0.5124023283001937,
-          "sortino": 0.7467690667133835,
-          "var": 0.1156390158998714,
-          "es": 0.1832408013663075,
-          "bhret": 0.1135108551735891,
-          "bhes": 0.1799807157713241,
-          "medianDD": -0.08632815611125971,
-          "worstDD": -0.2159231371152457,
-          "dd20": 0.07,
-          "targetProb": 0.63,
-          "lossProb": 0.21
+          "ret": 0.07624618932354621,
+          "vol": 0.1183779424153472,
+          "sharpe": 0.2673318075804249,
+          "sortino": 0.3794263357642416,
+          "var": 0.1206282445189903,
+          "es": 0.1852781625693486,
+          "bhret": 0.07716265043305692,
+          "bhes": 0.179370398182828,
+          "medianDD": -0.08280646095554484,
+          "worstDD": -0.2082446869759455,
+          "dd20": 0.061,
+          "targetProb": 0.5355,
+          "lossProb": 0.26425
         }
       },
       "6040": {
@@ -179,83 +179,83 @@
           0.0
         ],
         "metrics": {
-          "ret": 0.0863293565383243,
-          "vol": 0.1083118723568027,
-          "sharpe": 0.385270382925879,
-          "sortino": 0.5461621930974545,
-          "var": 0.1119123788851493,
-          "es": 0.1754768566969697,
-          "bhret": 0.08776294451065869,
-          "bhes": 0.1686127556226449,
-          "medianDD": -0.07119274040823775,
-          "worstDD": -0.1949925030626935,
-          "dd20": 0.04525,
-          "targetProb": 0.59325,
-          "lossProb": 0.22075
+          "ret": 0.0708775064914855,
+          "vol": 0.1083116775460273,
+          "sharpe": 0.242610096038064,
+          "sortino": 0.339834520858676,
+          "var": 0.1245913207037172,
+          "es": 0.1872653443547312,
+          "bhret": 0.0717611441629904,
+          "bhes": 0.1784788082518739,
+          "medianDD": -0.07405316470079781,
+          "worstDD": -0.2006973581111665,
+          "dd20": 0.0505,
+          "targetProb": 0.53625,
+          "lossProb": 0.2605
         }
       },
       "maxsharpe": {
         "weights": [
-          0.4975624779795252,
+          0.4975623498117479,
+          6.028032788912579e-16,
+          7.809775063791472e-16,
+          6.134470949064555e-16,
           0.0,
-          0.0,
-          4.960897271523065e-17,
-          0.0,
-          0.01229472740839956,
-          8.904080991647244e-17,
-          1.392066538549636e-16,
-          9.045172307214029e-17,
-          4.326807038269472e-17,
-          0.3901427946120761,
-          8.759863044465359e-17,
-          0.09999999999999847
+          0.01229290029273987,
+          3.658504705780773e-16,
+          4.31883465080128e-16,
+          3.420052225634479e-16,
+          3.789316238989991e-16,
+          0.3901447498955086,
+          4.819816522619573e-16,
+          0.09999999999999952
         ],
         "metrics": {
-          "ret": 0.1044609541403501,
-          "vol": 0.1176603003560118,
-          "sharpe": 0.5087608476200144,
-          "sortino": 0.7416515460791457,
-          "var": 0.0965814404073169,
-          "es": 0.158115585516334,
-          "bhret": 0.1054450183195397,
-          "bhes": 0.1539306240135939,
-          "medianDD": -0.07579445305097038,
-          "worstDD": -0.1903998966479813,
-          "dd20": 0.04025,
-          "targetProb": 0.62475,
-          "lossProb": 0.1975
+          "ret": 0.0738380203929927,
+          "vol": 0.1176603407237943,
+          "sharpe": 0.2484951191976272,
+          "sortino": 0.3538519478962556,
+          "var": 0.1217259561464344,
+          "es": 0.1815805495530083,
+          "bhret": 0.07471636753838395,
+          "bhes": 0.1771162597799687,
+          "medianDD": -0.08213230515232611,
+          "worstDD": -0.2017053633061624,
+          "dd20": 0.0515,
+          "targetProb": 0.5245,
+          "lossProb": 0.2695
         }
       },
       "inverse": {
         "weights": [
-          0.0591080758181667,
-          0.04602286255217993,
-          0.05528791111344855,
-          0.04530055778897889,
-          0.162823748396355,
-          0.07589846299684601,
-          0.1775005371941281,
-          0.1206273627750205,
-          0.09746933427361335,
-          0.04175442016167077,
-          0.06233167676056415,
-          0.0558750501690282,
+          0.05910811063820423,
+          0.0460228587636313,
+          0.05528792677799139,
+          0.04530056546733821,
+          0.1628237491067698,
+          0.0758984543772899,
+          0.1775005654282505,
+          0.1206271813812579,
+          0.09746940284746083,
+          0.04175443023385655,
+          0.0623316879717352,
+          0.05587506700621407,
           0.0
         ],
         "metrics": {
-          "ret": 0.05490645305576991,
-          "vol": 0.07347480432820662,
-          "sharpe": 0.1402719360739191,
-          "sortino": 0.1936779335274977,
-          "var": 0.07793527211626461,
-          "es": 0.1252247794970548,
-          "bhret": 0.05582873876129235,
-          "bhes": 0.122002866530255,
-          "medianDD": -0.05052665186139726,
-          "worstDD": -0.139724270954963,
+          "ret": 0.05422361354637495,
+          "vol": 0.07347498697891293,
+          "sharpe": 0.1309780912126857,
+          "sortino": 0.1806999147581878,
+          "var": 0.0785309240901976,
+          "es": 0.1257898679569141,
+          "bhret": 0.05495381477396588,
+          "bhes": 0.1225563450165991,
+          "medianDD": -0.05069480440380281,
+          "worstDD": -0.1398907056199712,
           "dd20": 0.01075,
-          "targetProb": 0.45675,
-          "lossProb": 0.22975
+          "targetProb": 0.45425,
+          "lossProb": 0.23175
         }
       },
       "equal": {
@@ -275,19 +275,19 @@
           0.07692307692307693
         ],
         "metrics": {
-          "ret": 0.0638423405080415,
-          "vol": 0.09064365003794306,
-          "sharpe": 0.2122855875727283,
-          "sortino": 0.2960316284083531,
-          "var": 0.09898271351853383,
-          "es": 0.1550206008014482,
-          "bhret": 0.06495964923662068,
-          "bhes": 0.1469742167709998,
-          "medianDD": -0.06197092845508478,
-          "worstDD": -0.17021120825612,
-          "dd20": 0.0265,
-          "targetProb": 0.50625,
-          "lossProb": 0.236
+          "ret": 0.06138441451344523,
+          "vol": 0.09064371639390385,
+          "sharpe": 0.1851690903813609,
+          "sortino": 0.2576115980060849,
+          "var": 0.1010680766449897,
+          "es": 0.1569783394151982,
+          "bhret": 0.06229074550565472,
+          "bhes": 0.1490598003615805,
+          "medianDD": -0.06251455815046442,
+          "worstDD": -0.1714588950381161,
+          "dd20": 0.02675,
+          "targetProb": 0.4925,
+          "lossProb": 0.24425
         }
       },
       "strategic": {
@@ -307,24 +307,24 @@
           0.04999999999999999
         ],
         "metrics": {
-          "ret": 0.07243503041209531,
-          "vol": 0.09601504847782805,
-          "sharpe": 0.2899027897540772,
-          "sortino": 0.4072514198723889,
-          "var": 0.1033188758264208,
-          "es": 0.1590676951511042,
-          "bhret": 0.07368813236356941,
-          "bhes": 0.1518259712855564,
-          "medianDD": -0.06618022495100379,
-          "worstDD": -0.1766052901201743,
-          "dd20": 0.02825,
-          "targetProb": 0.54625,
-          "lossProb": 0.226
+          "ret": 0.06577828463764268,
+          "vol": 0.09601497703839092,
+          "sharpe": 0.2205727199119643,
+          "sortino": 0.3080229894355449,
+          "var": 0.1089017539441274,
+          "es": 0.1643090754955661,
+          "bhret": 0.06668960917439493,
+          "bhes": 0.1566433028487294,
+          "medianDD": -0.06746262153825222,
+          "worstDD": -0.1790419557905832,
+          "dd20": 0.02975,
+          "targetProb": 0.51525,
+          "lossProb": 0.2435
         }
       }
     },
     "meta": "Data to 2026-12-25  |  Most probable regime today: Slowdown (44%)  |  12-month horizon, 4,000 simulated paths  |  Asset Allocation v3.3, 2026-12-29",
-    "audit": "Audit: 2 note(s)",
+    "audit": "Audit: 1 note(s)",
     "target": 0.0646,
     "horizon": 52,
     "paths": 4000,
@@ -334,27 +334,22 @@
     "mode": "loss-budget",
     "banner": "",
     "objective": "Why this objective: the allocation maximises expected return subject to a loss budget: 95% Expected Shortfall (the average loss in the worst 5% of simulated 12-month outcomes), measured in the regime-switching simulation, of at most 20.0%. You choose how much tail loss you can accept; the model finds the best return available within it. The budget is a setting (max_es in data/asset_config.json; null returns to a return target). It is a design choice, not a finding.",
-    "worthwhile": "Is taking risk worthwhile? The headline portfolio is expected to earn +6.7% over T-bills (4.46%); chance of earning less than T-bills over 12 months 32%; against the 1-year Treasury (4.77%) the excess is +6.4%; Expected Shortfall 17.6% against -3.7% for T-bills. See the 'Is risk worthwhile' sheet.",
+    "worthwhile": "Is taking risk worthwhile? The headline portfolio is expected to earn +3.0% over T-bills (4.46%); chance of earning less than T-bills over 12 months 39%; against the 1-year Treasury (4.77%) the excess is +2.7%; Expected Shortfall 18.7% against -3.7% for T-bills. See the 'Is risk worthwhile' sheet.",
     "modelVersion": "Asset Allocation v3.3",
     "auditChecks": {
       "total": 37,
-      "pass": 35,
-      "note": 2,
+      "pass": 36,
+      "note": 1,
       "fail": 0,
       "flagged": [
         {
-          "name": "Return source in force",
-          "result": "NOTE",
-          "detail": "CAGR (compound annual growth over each asset's own history, no equilibrium prior). S&P 500 expected return used 12.18%; Damodaran forward-looking figure 8.93%; the gold / commodity premium and method settings are NOT used with this source"
-        },
-        {
           "name": "Static headline is not extremely concentrated (at least 3 effective holdings)",
           "result": "NOTE",
-          "detail": "2.0 effective holdings (1 / sum of squared weights); 2 instruments above 0.5%"
+          "detail": "2.5 effective holdings (1 / sum of squared weights); 4 instruments above 0.5%"
         }
       ]
     },
-    "returnSource": "CAGR (compound annual growth of each asset's own history)"
+    "returnSource": "forward-looking (v2.0)"
   },
   "backtest": {
     "filename": "Asset Allocation Backtest.xlsx",
