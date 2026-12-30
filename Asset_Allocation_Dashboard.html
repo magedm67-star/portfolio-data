@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Maged">
+<title>Multi-Asset Portfolio | Allocation &amp; Risk</title>
+<style>
+:root{--navy:#17384e;--ink:#253d4a;--muted:#637581;--teal:#137f75;--rule:#dce5e8;--panel:#fff;--bg:#edf2f4;--light:#f3f7f8;--warn:#9a601e;--warn-bg:#fbf3e5;--shadow:0 2px 12px #18384d0a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.4 Arial,Helvetica,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #72bab5;outline-offset:2px}
+.shell{max-width:1440px;margin:auto;padding:24px 28px 22px}
+.top{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:17px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:700;color:var(--teal);margin:0 0 6px}
+h1{font-size:30px;line-height:1.15;font-weight:750;color:var(--navy);letter-spacing:-.9px;margin:0 0 5px}
+h2{font-size:17px;line-height:1.25;color:var(--navy);margin:0;letter-spacing:-.2px}
+h3{font-size:13px;color:var(--navy);margin:0}.sub{font-size:12px;color:var(--muted);margin:3px 0 0}
+.date{text-align:right;color:var(--muted);font-size:12px;flex-shrink:0}.date strong{display:block;font-size:15px;color:var(--navy)}
+.toolbar{display:flex;align-items:center;gap:8px;justify-content:space-between;border:1px solid var(--rule);background:#fff;padding:12px 14px;border-radius:7px;box-shadow:var(--shadow);margin:0 0 9px;flex-wrap:wrap}
+.select-wrap{display:flex;align-items:center;gap:12px;min-width:0}.select-wrap label{color:var(--navy);font-size:12px;font-weight:700;white-space:nowrap}
+select{appearance:auto;max-width:100%;min-width:270px;border:1px solid #acc1c8;padding:9px 10px;border-radius:5px;background:#fff;color:var(--navy);font-size:13px;font-weight:700}
+.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.btn{padding:8px 11px;border:1px solid #cbd9de;background:#fff;border-radius:5px;color:var(--navy);font-weight:600;font-size:12px;white-space:nowrap}.btn:hover{background:#e9f3f1}.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.primary:hover{background:#265269}
+.status{font-size:11px;color:var(--muted);min-height:17px;padding:0 2px;margin-bottom:8px}.status.success{color:var(--teal)}.status.error{color:#a54335;font-weight:bold}
+.strategy{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:12px 0}.strategy h2{font-size:21px}.role{font-size:11px;font-weight:700;color:var(--teal);border:1px solid #cbe6e1;background:#eaf5f3;padding:5px 10px;border-radius:4px;white-space:nowrap}.context{font-size:11px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}.context strong{color:var(--ink)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.metric-card{min-width:0;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:12px 14px;box-shadow:var(--shadow)}
+.metric-label{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}.metric-value{font-size:29px;line-height:1.05;letter-spacing:-.8px;font-weight:700;color:var(--navy)}.metric-foot{font-size:10px;color:var(--muted);margin-top:6px}
+.kpi-grid .metric-card:first-child .metric-value{color:var(--teal)}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:12px}
+.panel{border:1px solid var(--rule);background:#fff;border-radius:7px;padding:15px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.tag{font-size:11px;color:var(--muted);white-space:nowrap}.allocation-grid{display:grid;grid-template-columns:minmax(135px,30%) minmax(0,1fr);align-items:start;gap:14px}
+.chartbox{padding:13px 0 0;display:flex;flex-direction:column;align-items:center;min-width:0}
+.donut{width:min(100%,222px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #ffffff80}
+.donut-center{display:flex;flex-direction:column;align-items:center;justify-content:center;width:68%;height:68%;border-radius:50%;background:#fff;text-align:center;line-height:1.4;box-shadow:0 0 0 2px #fff}
+.donut-center strong{font-size:24px;color:var(--navy);letter-spacing:-.6px}.donut-center span{font-size:10px;color:var(--muted)}
+.chart-caption{font-size:10.5px;margin-top:10px;text-align:center;color:var(--muted)}
+.bars{min-width:0}.checkbox{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin:0 0 7px;justify-content:flex-end}.checkbox input{accent-color:var(--teal);width:14px;height:14px;margin:0}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:12px;line-height:1.2}th{font-weight:700;color:var(--muted);font-size:10px;background:#f5f8f9;padding:7px 5px}td{border-bottom:1px solid #e8eef0;padding:8px 5px}td.number,th.number{text-align:right;white-space:nowrap}th:first-child,td:first-child{padding-left:6px}td:last-child,th:last-child{padding-right:6px}tfoot td{font-weight:700;color:var(--navy);border-bottom:0;border-top:1px solid #bfcfd4;padding-top:9px}.ticker{display:flex;align-items:center;gap:6px;font-weight:bold;white-space:nowrap;color:var(--navy);font-size:11px}.swatch{width:9px;height:9px;flex-shrink:0;border-radius:2px}.instrument{font-size:11px;line-height:1.2;font-weight:600}.asset-class{font-size:9px;color:var(--muted);margin-top:3px}.barcell{width:21%;min-width:44px}.weight-track{height:7px;background:#edf1f3;border-radius:2px;overflow:hidden}.weight-fill{height:100%;border-radius:2px}.weight{font-size:12px;font-weight:700;color:var(--navy)}
+.prob-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--ink)}.prob-title strong{font-size:21px;color:var(--teal)}.prob-track{height:8px;overflow:hidden;border-radius:3px;margin:7px 0 6px;background:#e5ecee}.prob-track div{height:100%;background:var(--teal);border-radius:3px}.prob-note{font-size:11px;color:var(--muted);margin-bottom:12px}
+.risk-table td{padding:7px 4px}.risk-table td:last-child{font-weight:700;color:var(--navy)}.risk-table tr:last-child td{border-bottom:0}.risk-table th{padding:6px 4px}
+.notice{padding:8px 10px;border-radius:4px;font-size:11px;line-height:1.4;margin-top:9px}.notice.caution{background:var(--warn-bg);color:#815315;border-left:3px solid #d6a456}.notice.ok{background:#e8f4f0;color:#17685f;border-left:3px solid #55a797}
+.about,.tests{margin-top:12px}.about dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:7px 14px;margin:0;font-size:12px;line-height:1.45}.about dt{font-weight:700;color:var(--muted)}.about dd{margin:0}
+.tests h3{font-size:12px;margin:14px 0 5px}.tests .lead{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 6px}.chk td:first-child{width:22px;font-weight:700}.chk .ok{color:#137f75}.chk .no{color:#a5481f}
+.tests tr.sel td{background:#eaf4f3;font-weight:700}.tests td.number,.tests th.number{text-align:right;white-space:nowrap}
+.band{margin:16px 0 8px;padding:9px 12px;border-radius:6px;font-size:12px;line-height:1.4}.band b{font-size:13px;letter-spacing:.03em}.band.fwd{background:#e4eef8;color:#1b3a5c;border-left:4px solid #2e75b6}.band.hist{background:#fbe9dc;color:#7a3b0c;border-left:4px solid #c55a11}.cmp tr.sel td{background:#e4eef8;font-weight:700}.cmp td,.cmp th{white-space:nowrap}.cmp tbody tr{cursor:pointer}.sig tr.rel td{background:#fbf3ea}.hist{margin-top:12px}.backtest-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.backtest-grid .metric-card{padding:10px;background:#f6f8f9;box-shadow:none}.backtest-grid .metric-value{font-size:23px}.empty{grid-column:1/-1;padding:16px;border:1px dashed #c8d6da;border-radius:4px;color:var(--muted);font-size:12px}
+.footer{margin-top:13px;font-size:10.5px;color:var(--muted);line-height:1.5}.footer b{color:var(--ink)}.footer p{margin:4px 0}.static-note{font-size:11px;color:var(--muted);padding-top:11px;line-height:1.45}
+[hidden]{display:none!important}
+.refresh-info{font-size:11px;color:var(--muted);margin:-3px 2px 10px;display:flex;gap:8px 20px;flex-wrap:wrap}.refresh-info strong{color:var(--navy)}
+.setup{background:#fff;border:1px solid var(--rule);border-radius:6px;margin-bottom:10px;padding:8px 12px}.setup summary{font-size:12px;color:var(--navy);font-weight:700;cursor:pointer}.setup-content{padding:10px 0 2px}.setup-content p{margin:0 0 8px;color:var(--muted);font-size:11px;line-height:1.5}.url-row{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 10px}.url-row input{flex:1;min-width:min(240px,100%);padding:9px;border:1px solid #cbd9de;border-radius:5px;color:var(--navy);background:#fff}.setup-label{font-size:11px;font-weight:700;color:var(--navy)}.refresh-age{color:var(--warn);font-weight:700}.setup-actions{display:flex;gap:7px;flex-wrap:wrap}
+@media print{.setup,.refresh-info{display:none!important}}
+@media(max-width:1050px){.main-grid{grid-template-columns:1fr}.allocation-grid{grid-template-columns:minmax(150px,29%) 1fr}.toolbar{justify-content:flex-start}.metric-value{font-size:26px}.shell{padding:19px 20px}}
+@media(max-width:650px){.shell{padding:13px 11px}.top{gap:8px;flex-wrap:wrap}.date{text-align:left}.toolbar{padding:10px}.select-wrap{flex-direction:column;align-items:stretch;gap:5px;width:100%}select{min-width:0;width:100%}.actions{width:100%}.strategy h2{font-size:17px}.strategy{align-items:start}.role{font-size:10px;padding:4px}.kpi-grid{grid-template-columns:1fr 1fr;gap:7px}.metric-card{padding:9px}.metric-value{font-size:24px}.metric-foot{font-size:9px}.allocation-grid{grid-template-columns:1fr}.chartbox{padding:0 0 7px}.donut{width:180px}.backtest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:12px}.barcell{width:15%;min-width:26px}.instrument{font-size:10.5px}h1{font-size:25px}}
+@page{size:A4 landscape;margin:8mm}
+@media print{html,body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.shell{max-width:none;padding:0}.toolbar,.status,.checkbox{display:none}.top{margin-bottom:7px}h1{font-size:25px}.strategy{margin:5px 0}.strategy h2{font-size:17px}.context{margin-bottom:6px}.kpi-grid{gap:6px;margin-bottom:6px;grid-template-columns:repeat(4,minmax(0,1fr))}.metric-card{padding:8px;box-shadow:none}.metric-value{font-size:22px}.main-grid{grid-template-columns:1.38fr 1fr;gap:7px}.panel{padding:9px;box-shadow:none;break-inside:avoid}.panel-head{margin-bottom:7px}.allocation-grid{grid-template-columns:28% 1fr;gap:9px}.donut{width:100%}.donut-center strong{font-size:17px}.donut-center span{font-size:8px}td{padding:4px 3px}.risk-table td{padding:4px 3px}.hist{margin-top:7px}.backtest-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.backtest-grid .metric-card{padding:6px}.backtest-grid .metric-value{font-size:18px}.notice{padding:5px 7px;margin-top:5px}.footer{margin-top:6px;font-size:9px}.static-note{padding-top:6px}.prob-note{margin-bottom:6px}}
+.seg{display:inline-flex;border:1px solid #acc1c8;border-radius:6px;overflow:hidden;flex-shrink:0}.seg button{border:0;background:#fff;padding:9px 15px;font-weight:700;font-size:12px;color:var(--navy)}.seg button.on{background:var(--navy);color:#fff}
+body.simple .rs{display:none!important}body.research .sv{display:none!important}
+body.simple .status:not(.error){display:none}
+.sv h2{font-size:18px}.sv .sec{margin-top:16px}.sv .sec>h2{margin-bottom:3px}.sv .lead{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.45}
+.sv .disc{background:var(--warn-bg);color:#815315;border-left:3px solid #d6a456;border-radius:4px;padding:9px 12px;font-size:12px;line-height:1.45}
+.sv .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}.sv .grid2>.panel{margin:0}
+.sv .alloc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}.sv .alloc svg{width:150px;height:150px}
+.sv .alloc table td{padding:7px 4px}.sv .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+.sv .brow{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:12px;margin:7px 0}.sv .brow .bt{height:14px;background:#e9eff1;border-radius:3px;overflow:hidden}.sv .brow .bt i{display:block;height:100%;background:var(--teal)}.sv .brow .bt i.alt{background:#8aa4b3}.sv .brow .bt i.cash{background:#c9d6db}.sv .brow b{text-align:right;color:var(--navy)}
+.sv .verdict{margin-top:10px;background:#eaf4f3;border-left:3px solid #55a797;border-radius:4px;padding:10px 12px;font-size:13px;line-height:1.5;color:#17493f}
+.sv .verdict.note{background:#f3f7f8;border-left-color:#9fb4bd;color:var(--ink)}
+.sv .conc .brow{grid-template-columns:60px minmax(0,1fr) 205px}.sv .twobar{display:flex;flex-direction:column;gap:3px}.sv .twobar .bt{height:9px}
+.sv .small{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.sv .frz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media(max-width:850px){.sv .grid2{grid-template-columns:1fr}.sv .alloc{grid-template-columns:120px 1fr}.sv .alloc svg{width:120px;height:120px}.sv .frz{grid-template-columns:1fr 1fr}.sv .brow{grid-template-columns:110px minmax(0,1fr) 56px}}
+@media print{body.simple .sharpebars{display:none}body.simple .sv .conc .brow{margin:2px 0}body.simple .sv .lead{font-size:10.5px}body.simple{font-size:10.5px}body.simple .sv .lead{margin-bottom:5px}body.simple .sv .grid2{margin-top:8px;gap:8px}body.simple .sv .panel{padding:10px}body.simple .sv .verdict{margin-top:6px;padding:7px 10px;font-size:11.5px}body.simple .sv .small{margin-top:4px;font-size:10px}body.simple .kpi-grid{margin-bottom:6px}body.simple .metric-card{padding:8px 11px}body.simple .sv .disc{padding:6px 10px;font-size:11px}body.simple .sv td{padding:5px 4px}body.simple .sv .frz{margin-top:4px}body.simple .footer{display:none}body.simple .sv .sec{margin-top:10px;break-inside:avoid}body.simple .sv .panel,body.simple .sv .metric-card{break-inside:avoid;box-shadow:none}body.simple .metric-value{font-size:23px}body.simple h1{font-size:22px}body.simple .top{margin-bottom:5px}body.simple .sv .brow{margin:4px 0}body.simple .sv .alloc svg{width:120px;height:120px}body.simple .sv .alloc{grid-template-columns:120px 1fr}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top">
+<div><p class="kicker">Portfolio research</p><h1>Multi-Asset Allocation &amp; Risk</h1><p class="sub">Select a strategy to inspect its portfolio weights and performance estimates.</p></div>
+<div class="date">Market data through<strong id="asof">2026-12-18</strong>Prepared by Maged</div>
+</header>
+<div class="toolbar">
+<div class="seg" id="viewseg" role="group" aria-label="View"><button type="button" data-v="simple" class="on">Simple view</button><button type="button" data-v="research">Research view</button></div>
+<div class="select-wrap rs"><label for="strategy">Portfolio strategy</label><select id="strategy"><option value="static">Static optimisation (A)</option><option value="regime">Regime-aware optimisation (D)</option><option value="6040">60/40 (SPY / IEF)</option><option value="maxsharpe">Max Sharpe (historical mean-variance)</option><option value="inverse">Inverse volatility</option><option value="equal">Equal weight</option></select></div>
+<div class="actions">
+<button class="btn primary" id="refresh-data">Refresh data</button><button class="btn" id="print">Print / PDF</button>
+</div></div>
+<div class="status" id="status" role="status" aria-live="polite">Opening saved portfolio snapshot…</div>
+<div class="refresh-info rs"><span><strong>Data source:</strong> <span id="connection">raw.githubusercontent.com</span></span><span><strong>Published:</strong> <span id="published">12/22/2026, 6:54:11 PM</span></span><span><strong>Last successful check:</strong> <span id="last-checked">12/22/2026, 7:08:03 PM</span></span><span id="freshness" class=""></span></div>
+<details class="setup rs" id="setup"><summary>Data source setup &amp; offline tools</summary><div class="setup-content">
+<p>Set up once, then save and send the configured HTML file. Your reader can refresh without a spreadsheet. The source must be a direct HTTPS link to the published portfolio JSON file that permits browser cross-origin access. Do not include private credentials or access tokens in the URL.</p>
+<label class="setup-label" for="source-url">Portfolio data URL</label><div class="url-row"><input type="url" id="source-url" placeholder="https://your-data-host.example/portfolio_data.json" autocomplete="off" spellcheck="false"><button class="btn" id="connect-source">Connect &amp; check</button><button class="btn" id="disconnect-source">Disconnect</button></div>
+<p>After a successful check, use Save configured HTML to embed the connection for your reader. If new results are unavailable, the last verified figures remain visible.</p>
+<div class="setup-actions"><button class="btn" id="save-html">Save configured HTML</button><button class="btn" id="export-json">Export portfolio JSON</button><button class="btn" id="import-allocation">Import allocation workbook</button><input type="file" id="allocation-file" accept=".xlsx" hidden=""><button class="btn" id="import-backtest">Import backtest</button><input type="file" id="backtest-file" accept=".xlsx" hidden=""></div>
+<p style="margin-top:8px">Offline imports and JSON export are optional maintenance tools. Refresh never opens a file picker.</p>
+</div></details>
+<div id="simple" class="sv"><div class="disc"><b>Research illustration, not investment advice or an offer.</b> The figures are model estimates and historical simulations, not guaranteed returns. Actual losses can be larger than the estimated losses shown.</div><div id="sv-body"></div></div>
+<div class="band fwd rs"><b>TODAY · FORWARD ESTIMATES</b><br>Everything in this upper part describes <b>today’s weights</b> for every strategy in the dropdown: simulated 12 months ahead from today’s data and yields. None of it is historical. The historical test is in the lower part of the page.</div>
+<section class="strategy rs" aria-live="polite"><div><h2 id="strategy-title">Static optimisation (A)</h2><p class="sub" id="strategy-desc">Uses long-run return and risk estimates to minimise Expected Shortfall subject to the return target and portfolio limits.</p></div><span class="role" id="strategy-role">Headline model</span></section>
+<div class="context rs"><span><strong>Forward simulation:</strong> <span id="simcontext">52 weeks · 4,000 independent evaluation paths</span></span><span><strong id="target-label">Return target:</strong> <span id="target-display">6.00%</span></span><span id="retsrc-wrap" hidden><strong>Return source:</strong> <span id="retsrc-display"></span></span><span><strong>Cash yield (risk-free):</strong> <span id="riskfree-display">1.41%</span></span></div>
+<div class="kpi-grid rs" id="kpis" aria-live="polite"><div class="metric-card"><div class="metric-label">Expected annual return</div><div class="metric-value">5.55%</div><div class="metric-foot">Weekly-rebalanced evaluation</div></div><div class="metric-card"><div class="metric-label">Expected annual volatility</div><div class="metric-value">6.67%</div><div class="metric-foot">Annualised risk</div></div><div class="metric-card"><div class="metric-label">Sharpe ratio</div><div class="metric-value">0.62</div><div class="metric-foot">Risk-adjusted return</div></div><div class="metric-card"><div class="metric-label">Expected Shortfall · 95%</div><div class="metric-value">10.01%</div><div class="metric-foot">Mean loss in worst 5% of outcomes</div></div></div>
+<div class="main-grid rs">
+<section class="panel"><div class="panel-head"><h2>Portfolio weights</h2><span class="tag" id="allocation-count">5 active holdings</span></div>
+<div class="allocation-grid"><div class="chartbox" id="chart"><div class="donut" role="img" aria-label="IEF 36.94%, BIL 26.29%, SPY 22.54%, GLD 9.23%, BTC-USD 5.00%" style="background:conic-gradient(#137f75 0.00000% 36.93782%,#a6bbc6 36.93782% 63.22473%,#236a9a 63.22473% 85.76938%,#c29a45 85.76938% 95.00000%,#9c668a 95.00000% 100.00000%)"><div class="donut-center"><strong>100.00%</strong><span>5 of 14 instruments</span></div></div><div class="chart-caption">Capital allocation by instrument</div></div><div class="bars">
+<label class="checkbox"><input type="checkbox" id="showZero"> Show zero-weight instruments</label>
+<table><thead><tr><th>Ticker</th><th>Instrument</th><th>Weight</th><th class="number">%</th></tr></thead><tbody id="main-weights"><tr><td><div class="ticker"><span class="swatch" style="background:#137f75"></span>IEF</div></td><td><strong class="instrument">US Treasuries, 7-10 years</strong><div class="asset-class">Government bonds</div></td><td class="barcell"><div class="weight-track"><div class="weight-fill" style="width:36.937821325488365%;background:#137f75"></div></div></td><td class="number weight">36.94%</td></tr><tr><td><div class="ticker"><span class="swatch" style="background:#a6bbc6"></span>BIL</div></td><td><strong class="instrument">Cash (1-3 month Treasury bills)</strong><div class="asset-class">Cash</div></td><td class="barcell"><div class="weight-track"><div class="weight-fill" style="width:26.28690978911699%;background:#a6bbc6"></div></div></td><td class="number weight">26.29%</td></tr><tr><td><div class="ticker"><span class="swatch" style="background:#236a9a"></span>SPY</div></td><td><strong class="instrument">US large-cap equities (S&amp;P 500)</strong><div class="asset-class">US equities</div></td><td class="barcell"><div class="weight-track"><div class="weight-fill" style="width:22.54464830602689%;background:#236a9a"></div></div></td><td class="number weight">22.54%</td></tr><tr><td><div class="ticker"><span class="swatch" style="background:#c29a45"></span>GLD</div></td><td><strong class="instrument">Gold</strong><div class="asset-class">Precious metals</div></td><td class="barcell"><div class="weight-track"><div class="weight-fill" style="width:9.23062057936776%;background:#c29a45"></div></div></td><td class="number weight">9.23%</td></tr><tr><td><div class="ticker"><span class="swatch" style="background:#9c668a"></span>BTC-USD</div></td><td><strong class="instrument">Bitcoin</strong><div class="asset-class">Digital assets</div></td><td class="barcell"><div class="weight-track"><div class="weight-fill" style="width:5%;background:#9c668a"></div></div></td><td class="number weight">5.00%</td></tr></tbody><tfoot><tr><td colspan="3">Total</td><td class="number" id="total-weight">100.00%</td></tr></tfoot></table>
+</div></div>
+<div class="static-note" id="static-note">The allocation workbook designates Strategy A as the headline strategy. Historical results below refer to the separately loaded backtest, not today’s portfolio weights.</div>
+<div id="validation"><div class="notice caution">Expected rebalanced return 5.55% is below the 6.00% target.</div></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h2>Forward risk &amp; return</h2><p class="sub">Forward estimate for today’s weights: independent Monte Carlo evaluation, not historical</p></div></div>
+<div id="probability"><div class="prob-title"><span>Chance of meeting the 6.0% annual target</span><strong>47.13%</strong></div><div class="prob-track"><div style="width:47.125%"></div></div><div class="prob-note">Estimated probability of a loss: <b>21.15%</b></div></div>
+<table class="risk-table"><thead><tr><th>Additional metrics</th><th class="number">Estimated</th></tr></thead><tbody id="risk-metrics"><tr><td>Sortino ratio</td><td class="number">0.91</td></tr><tr><td>95% Value at Risk</td><td class="number">6.35%</td></tr><tr><td>Buy-and-hold expected return</td><td class="number">5.92%</td></tr><tr><td>Buy-and-hold Expected Shortfall</td><td class="number">9.29%</td></tr><tr><td>Median maximum drawdown</td><td class="number">-4.48%</td></tr><tr><td>5th-percentile maximum drawdown</td><td class="number">-11.56%</td></tr><tr><td>Probability of drawdown &gt;20%</td><td class="number">0.38%</td></tr></tbody></table>
+</section>
+</div>
+<section class="panel about rs" id="about-panel"><div class="panel-head"><div><h2>About this portfolio</h2><p class="sub" id="about-sub"></p></div></div><dl id="about-body"></dl></section>
+<section class="panel rs" id="compare-panel" style="margin-top:12px"><div class="panel-head"><div><h2>All strategies compared (forward estimates)</h2><p class="sub">Same simulation and the same metrics for every strategy. Click a row to select it.</p></div></div><div style="overflow-x:auto" id="compare-body"></div></section>
+<section class="panel tests rs" id="checks-panel" style="margin-top:12px"><div class="panel-head"><div><h2>Checks on the selected weights</h2><p class="sub">Made in this page, on today’s weights</p></div></div><div id="checks-body"></div></section>
+<div class="band hist rs"><b>HISTORY · WALK-FORWARD TEST OF THE METHODS</b><br>Everything in this lower part is <b>historical</b>: the model was rebuilt at past dates using only the data available then. It tests the <b>methods</b>, not today’s weights. The tests cover all strategies and benchmarks; the method behind the selected strategy is highlighted.</div>
+<section class="panel hist rs"><div class="panel-head"><div><h2>Historical performance of the selected strategy’s method</h2><p class="sub" id="back-date">2012-06-01 – 2026-12-18</p></div></div><div class="backtest-grid" id="backtest-metrics"><div class="metric-card"><div class="metric-label">Annual return · net</div><div class="metric-value">6.58%</div></div><div class="metric-card"><div class="metric-label">Annual volatility</div><div class="metric-value">6.44%</div></div><div class="metric-card"><div class="metric-label">Sharpe ratio</div><div class="metric-value">0.77</div></div><div class="metric-card"><div class="metric-label">Maximum drawdown</div><div class="metric-value">-16.32%</div></div><div class="metric-card"><div class="metric-label">Annual turnover</div><div class="metric-value">109.62%</div></div></div><p class="sub" id="backtest-note">59 historical allocation decisions. Recorded historical strategy returns, not realised returns of today’s weights.</p></section>
+<section class="panel tests rs" id="tests-panel"><div class="panel-head"><div><h2>Model checks and the walk-forward test (all methods)</h2><p class="sub">Workbook audit, then every method and benchmark in the out-of-sample test</p></div></div><div id="tests-body"></div></section>
+<footer class="footer"><p><b>Allocation source:</b> <span id="source-current">Asset Allocation.xlsx · data to 2026-12-18</span> (Dashboard, Allocations, Inputs &amp; Method). <b>Backtest source:</b> <span id="source-backtest">Asset Allocation Backtest.xlsx · through 2026-12-18</span> (Summary).</p><p>Simulation figures are model estimates, not realised returns. Expected Shortfall and Value at Risk are positive loss measures. Refresh retrieves published workbook results; neither refresh nor offline import runs the optimiser or recalculates Excel formulas.</p></footer>
+</main>
+<script id="initial-data" type="application/json">{"schemaVersion": 1, "publishedAt": "2026-12-29T00:00:00+00:00", "allocation": {"filename": "AA.xlsx", "date": "2026-12-25", "assets": [{"ticker": "SPY", "name": "US large-cap equities (S&P 500)", "class": "US equities", "min": 0.3, "max": 1.0}, {"ticker": "IWM", "name": "US small-cap equities (Russell 2000)", "class": "US equities", "min": 0.0, "max": 0.5}, {"ticker": "EFA", "name": "International developed equities", "class": "International equities", "min": 0.0, "max": 0.5}, {"ticker": "EEM", "name": "Emerging-market equities", "class": "International equities", "min": 0.0, "max": 0.15}, {"ticker": "IEF", "name": "US Treasuries, 7-10 years", "class": "Government bonds", "min": 0.0, "max": 0.25}, {"ticker": "TLT", "name": "US Treasuries, 20+ years", "class": "Government bonds", "min": 0.0, "max": 0.25}, {"ticker": "TIP", "name": "Inflation-linked bonds (TIPS)", "class": "Inflation-linked bonds", "min": 0.0, "max": 0.25}, {"ticker": "LQD", "name": "Investment-grade corporate bonds", "class": "Corporate credit", "min": 0.0, "max": 0.25}, {"ticker": "HYG", "name": "High-yield corporate bonds", "class": "Corporate credit", "min": 0.0, "max": 0.25}, {"ticker": "VNQ", "name": "Listed US real estate (REITs)", "class": "Real estate", "min": 0.0, "max": 0.5}, {"ticker": "GLD", "name": "Gold", "class": "Precious metals", "min": 0.0, "max": 0.5}, {"ticker": "DBC", "name": "Diversified commodities", "class": "Commodities", "min": 0.0, "max": 0.5}, {"ticker": "BIL", "name": "Cash (1-3 month Treasury bills)", "class": "Cash", "min": 0.0, "max": 0.1}], "strategies": {"static": {"weights": [0.5833066014567121, 0.0, 0.0, 0.0, 0.0, 0.1660511547243847, 0.0, 0.0, 0.0, 0.0, 0.1757936141922479, 0.0, 0.0748486296266553], "metrics": {"ret": 0.07448865758463041, "vol": 0.1131150736445117, "sharpe": 0.2606960914626182, "sortino": 0.3670361274596447, "var": 0.1215558476667291, "es": 0.1868049746695397, "bhret": 0.0755696517954334, "bhes": 0.1798555433895387, "medianDD": -0.0776788338369031, "worstDD": -0.2025833609864001, "dd20": 0.05275, "targetProb": 0.5375, "lossProb": 0.25475}}, "regime": {"weights": [0.4141473136299402, 0.1513865044753967, 0.0, 0.0, 0.0, 0.04851749589360262, 0.0, 0.0, 0.0, 0.0, 0.2859486860010604, 0.0, 0.1], "metrics": {"ret": 0.07636958080789746, "vol": 0.1184645858790028, "sharpe": 0.2648013376751909, "sortino": 0.3757587297405514, "var": 0.120710282673382, "es": 0.18534093314408, "bhret": 0.077282122564724, "bhes": 0.179425345279951, "medianDD": -0.08277195159612033, "worstDD": -0.2083245736510319, "dd20": 0.061, "targetProb": 0.53375, "lossProb": 0.26375}}, "6040": {"weights": [0.6, 0.0, 0.0, 0.0, 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "metrics": {"ret": 0.07089810860090617, "vol": 0.1083119550179968, "sharpe": 0.2391066489068822, "sortino": 0.3348251457718734, "var": 0.1245769644901285, "es": 0.1872509769404535, "bhret": 0.07178111149599875, "bhes": 0.1784608303151973, "medianDD": -0.07404928748437112, "worstDD": -0.2006924139495896, "dd20": 0.0505, "targetProb": 0.5345, "lossProb": 0.26025}}, "maxsharpe": {"weights": [0.5000916828077108, 0.0, 3.053401308921244e-16, 1.100143332552829e-16, 0.0, 0.006928683001599276, 0.0, 1.11013832133043e-16, 0.0, 0.0, 0.3929796341906894, 0.0, 0.09999999999999992], "metrics": {"ret": 0.0741606847178633, "vol": 0.1183387371800031, "sharpe": 0.2464170686011924, "sortino": 0.3508596482450126, "var": 0.1220846257238539, "es": 0.1825549013796128, "bhret": 0.07502827076465257, "bhes": 0.1781651163393933, "medianDD": -0.08264586169496385, "worstDD": -0.2023000397200644, "dd20": 0.0545, "targetProb": 0.52425, "lossProb": 0.27025}}, "inverse": {"weights": [0.05910809624210927, 0.04602287828560761, 0.0552879474562504, 0.04530055325015651, 0.162823825498693, 0.07589845998490452, 0.1775003363958625, 0.1206270575090565, 0.09746965178197195, 0.04175441925606583, 0.06233170212198882, 0.05587507221733322, 0.0], "metrics": {"ret": 0.05427248616801905, "vol": 0.07347529428027456, "sharpe": 0.1261986938446108, "sortino": 0.174033285378652, "var": 0.07848811642834683, "es": 0.1257506637369618, "bhret": 0.05500239530286, "bhes": 0.1225156739982445, "medianDD": -0.05068270598201224, "worstDD": -0.139873278876874, "dd20": 0.01075, "targetProb": 0.453, "lossProb": 0.23175}}, "equal": {"weights": [0.07692307692307693, 0.07692307692307693, 0.07692307692307693, 0.07692307692307693, 0.07692307692307693, 0.07692307692307693, 0.07692307692307693, 0.07692307692307693, 0.07692307692307693, 0.07692307692307693, 0.07692307692307693, 0.07692307692307693, 0.07692307692307693], "metrics": {"ret": 0.06146325092972171, "vol": 0.09064401131535496, "sharpe": 0.1816253571617132, "sortino": 0.2526020839668982, "var": 0.1010019210146318, "es": 0.1569170572753116, "bhret": 0.06236870070280887, "bhes": 0.1489907413923821, "medianDD": -0.062494789612908, "worstDD": -0.1714237545695725, "dd20": 0.02675, "targetProb": 0.492, "lossProb": 0.244}}, "strategic": {"weights": [0.2499999999999999, 0.04999999999999999, 0.09999999999999998, 0.04999999999999999, 0.15, 0.04999999999999999, 0.04999999999999999, 0.09999999999999998, 0.04999999999999999, 0.04999999999999999, 0.04999999999999999, 0.0, 0.04999999999999999], "metrics": {"ret": 0.06582893326562411, "vol": 0.09601529863181535, "sharpe": 0.2169334841679313, "sortino": 0.3028438115155947, "var": 0.1088588635219198, "es": 0.164270814060232, "bhret": 0.06673942596974713, "bhes": 0.1565983203260472, "medianDD": -0.06745135531023266, "worstDD": -0.1790317465077886, "dd20": 0.02975, "targetProb": 0.514, "lossProb": 0.2435}}}, "meta": "Data to 2026-12-25  |  Most probable regime today: Slowdown (44%)  |  12-month horizon, 4,000 simulated paths  |  Asset Allocation v3.3.1, 2026-12-29", "audit": "Audit: 2 note(s)", "target": 0.065, "horizon": 52, "paths": 4000, "riskFree": 0.045, "equityCap": 1.0, "lossBudget": 0.2, "mode": "loss-budget", "banner": "", "objective": "Why this objective: the allocation maximises expected return subject to a loss budget: 95% Expected Shortfall (the average loss in the worst 5% of simulated 12-month outcomes), measured in the regime-switching simulation, of at most 20.0%. You choose how much tail loss you can accept; the model finds the best return available within it. The budget is a setting (max_es in data/asset_config.json; null returns to a return target). It is a design choice, not a finding.", "worthwhile": "Is taking risk worthwhile? The headline portfolio is expected to earn +2.9% over T-bills (4.50%); chance of earning less than T-bills over 12 months 39%; against the 1-year Treasury (4.75%) the excess is +2.7%; Expected Shortfall 18.7% against -3.8% for T-bills. See the 'Is risk worthwhile' sheet.", "modelVersion": "Asset Allocation v3.3.1", "auditChecks": {"total": 37, "pass": 35, "note": 2, "fail": 0, "flagged": [{"name": "Return source in force", "result": "NOTE", "detail": "50/50 blend of forward-looking assumptions and history + equilibrium (cash at the current yield). S&P 500 expected return used 8.93%; Damodaran forward-looking figure 8.93%"}, {"name": "Static headline is not extremely concentrated (at least 3 effective holdings)", "result": "NOTE", "detail": "2.5 effective holdings (1 / sum of squared weights); 4 instruments above 0.5%"}]}, "returnSource": "50/50 blend of forward-looking and history + equilibrium, cash at the current yield (v3.2)", "riskShare": [{"ticker": "SPY", "weight": 0.5833066014567121, "share": 0.8614605320736414}, {"ticker": "TLT", "weight": 0.1660511547243847, "share": 0.0291791684130291}, {"ticker": "GLD", "weight": 0.1757936141922479, "share": 0.1092714256412908}, {"ticker": "BIL", "weight": 0.0748486296266553, "share": 8.887387203873932e-05}], "prospective": [{"recorded": "2026-12-25", "status": "matches the methodology frozen on 2026-12-29", "weeks": 0.5714285714285714, "headline": -0.007890574950363506, "sixty": -0.004179697658349224, "policy": -0.003848411980170097, "sp": -0.005349635980688494, "reading": "Too early to judge (under 13 weeks)"}]}, "backtest": {"filename": "BT.xlsx", "meta": "First decision made on the close of 2012-05-25; returns measured from the week ending 2012-06-01 to 2026-12-25  (14.6 years)  |  59 decisions every 13 weeks, each using only data available at the time  |  costs 10 bp per unit of turnover  |  Asset Allocation v3.3.1, 2026-12-29", "start": "2012-06-01", "end": "2026-12-25", "decisions": "59", "strategies": {"static": {"ret": 0.08292450898112502, "vol": 0.1233067179108665, "sharpe": 0.5787690206732674, "sortino": 0.8133725034279868, "drawdown": -0.2747072899048713, "worst": -0.2307700777004018, "weeklyES": 0.03928876284082167, "turnover": 1.528265917908743, "cost": 0.001656698699265879, "calmar": 0.3018649742052388}, "regime": {"ret": 0.07378574080328604, "vol": 0.1132224504334647, "sharpe": 0.544773795580795, "sortino": 0.764095387978561, "drawdown": -0.2782658255425442, "worst": -0.203715055452811, "weeklyES": 0.03588342120351732, "turnover": 1.983549349084018, "cost": 0.002132685935437584, "calmar": 0.2651627833185175}, "6040": {"ret": 0.09188153108195007, "vol": 0.09370129847969307, "sharpe": 0.8149525096324591, "sortino": 1.186463391560231, "drawdown": -0.2107353983021105, "worst": -0.1820867138925231, "weeklyES": 0.02984865897335957, "turnover": 0.1090685010021505, "cost": 0.0001190990316168872, "calmar": 0.4360042585262709}, "maxsharpe": {"ret": 0.05891932005712097, "vol": 0.07572923736705368, "sharpe": 0.5828472611260173, "sortino": 0.8387796739463627, "drawdown": -0.2102565154597771, "worst": -0.2011545938540426, "weeklyES": 0.02325543194099458, "turnover": 0.2264779216742333, "cost": 0.0002398605494413619, "calmar": 0.2802258942048931}, "equal": {"ret": 0.05798227030168368, "vol": 0.08963202549849102, "sharpe": 0.495523821676721, "sortino": 0.7006347522784676, "drawdown": -0.1975782480563429, "worst": -0.1820135255080887, "weeklyES": 0.0275047416926648, "turnover": 0.1580570337417898, "cost": 0.0001672389643652128, "calmar": 0.2934648468243782}, "strategic": {"ret": 0.07007711106407388, "vol": 0.08904265843670908, "sharpe": 0.6259519512448689, "sortino": 0.9003392798783452, "drawdown": -0.2153594718540577, "worst": -0.1947856538996718, "weeklyES": 0.02738858055958582, "turnover": 0.1325563097031845, "cost": 0.0001418579645984241, "calmar": 0.3253960016746462}, "policy": {"ret": 0.09257994902790423, "vol": 0.09586653326793641, "sharpe": 0.8054121886755313, "sortino": 1.164410031462407, "drawdown": -0.203382967201028, "worst": -0.1725728388403126, "weeklyES": 0.03074317846029347, "turnover": 0.1029721685366674, "cost": 0.0001125134010921958, "calmar": 0.4552001099305246}}, "arms": [{"label": "A: static returns, static risk", "ret": 0.08292450898112502, "vol": 0.1233067179108665, "sharpe": 0.5787690206732674, "sortino": 0.8133725034279868, "drawdown": -0.2747072899048713, "worst": -0.2307700777004018, "weeklyES": 0.03928876284082167, "turnover": 1.528265917908743, "cost": 0.001656698699265879, "calmar": 0.3018649742052388}, {"label": "B: static returns, regime risk", "ret": 0.0845816387140681, "vol": 0.1287232005535756, "sharpe": 0.5717403560793691, "sortino": 0.8003420426396145, "drawdown": -0.3048878891639287, "worst": -0.250260578504515, "weeklyES": 0.0413133793370931, "turnover": 1.46786237791112, "cost": 0.001593554497431926, "calmar": 0.2774188208853097}, {"label": "C: regime returns, static risk", "ret": 0.08401909727829127, "vol": 0.1083361323442813, "sharpe": 0.6518848660291939, "sortino": 0.926187486239944, "drawdown": -0.2385384776401154, "worst": -0.1990637732679023, "weeklyES": 0.03426842045070122, "turnover": 1.77818227947434, "cost": 0.001929902309222742, "calmar": 0.3522245052852708}, {"label": "D: regime returns, regime risk", "ret": 0.07378574080328604, "vol": 0.1132224504334647, "sharpe": 0.544773795580795, "sortino": 0.764095387978561, "drawdown": -0.2782658255425442, "worst": -0.203715055452811, "weeklyES": 0.03588342120351732, "turnover": 1.983549349084018, "cost": 0.002132685935437584, "calmar": 0.2651627833185175}, {"label": "E: minimum variance (static)", "ret": 0.054139062521398, "vol": 0.06046145716518733, "sharpe": 0.6379189356284473, "sortino": 0.9166950505832359, "drawdown": -0.180064620720627, "worst": -0.1690393425869809, "weeklyES": 0.01869413382955908, "turnover": 0.1211147618497586, "cost": 0.0001276820134927803, "calmar": 0.3006646297575334}, {"label": "F: risk parity (static)", "ret": 0.067146563635341, "vol": 0.07913259846815253, "sharpe": 0.6590953355020258, "sortino": 0.9434210829295361, "drawdown": -0.1878929129608582, "worst": -0.1676327497209382, "weeklyES": 0.02465697665478396, "turnover": 0.1331774067667882, "cost": 0.0001421323790871121, "calmar": 0.357366132533849}, {"label": "G: maximum Sharpe (static estimates)", "ret": 0.07831566911601273, "vol": 0.08803086619420805, "sharpe": 0.7193179863505961, "sortino": 1.044556239194806, "drawdown": -0.2112142141957447, "worst": -0.1941410168181134, "weeklyES": 0.02787038480532772, "turnover": 0.4589116983108399, "cost": 0.0004950417304243615, "calmar": 0.3707878724650272}, {"label": "60/40", "ret": 0.09188153108195007, "vol": 0.09370129847969307, "sharpe": 0.8149525096324591, "sortino": 1.186463391560231, "drawdown": -0.2107353983021105, "worst": -0.1820867138925231, "weeklyES": 0.02984865897335957, "turnover": 0.1090685010021505, "cost": 0.0001190990316168872, "calmar": 0.4360042585262709}, {"label": "Strategic reference", "ret": 0.07007711106407388, "vol": 0.08904265843670908, "sharpe": 0.6259519512448689, "sortino": 0.9003392798783452, "drawdown": -0.2153594718540577, "worst": -0.1947856538996718, "weeklyES": 0.02738858055958582, "turnover": 0.1325563097031845, "cost": 0.0001418579645984241, "calmar": 0.3253960016746462}, {"label": "Equal weight (risky assets)", "ret": 0.05798227030168368, "vol": 0.08963202549849102, "sharpe": 0.495523821676721, "sortino": 0.7006347522784676, "drawdown": -0.1975782480563429, "worst": -0.1820135255080887, "weeklyES": 0.0275047416926648, "turnover": 0.1580570337417898, "cost": 0.0001672389643652128, "calmar": 0.2934648468243782}, {"label": "Mean-variance (historical)", "ret": 0.05891932005712097, "vol": 0.07572923736705368, "sharpe": 0.5828472611260173, "sortino": 0.8387796739463627, "drawdown": -0.2102565154597771, "worst": -0.2011545938540426, "weeklyES": 0.02325543194099458, "turnover": 0.2264779216742333, "cost": 0.0002398605494413619, "calmar": 0.2802258942048931}, {"label": "Policy (limits-compliant)", "ret": 0.09257994902790423, "vol": 0.09586653326793641, "sharpe": 0.8054121886755313, "sortino": 1.164410031462407, "drawdown": -0.203382967201028, "worst": -0.1725728388403126, "weeklyES": 0.03074317846029347, "turnover": 0.1029721685366674, "cost": 0.0001125134010921958, "calmar": 0.4552001099305246}, {"label": "Policy, closest ex-ante risk match", "ret": 0.09169625717110508, "vol": 0.09568534593115173, "sharpe": 0.7982863802067569, "sortino": 1.152926269543674, "drawdown": -0.2033829672010273, "worst": -0.1725728388403119, "weeklyES": 0.03072695419771914, "turnover": 0.1448092047146858, "cost": 0.0001581062845787962, "calmar": 0.4508551450155158}, {"label": "T: tilt around policy (benchmark-relative)", "ret": 0.0929814263091091, "vol": 0.1113914294676422, "sharpe": 0.7111005884346536, "sortino": 1.010364077625508, "drawdown": -0.2466767270992694, "worst": -0.1932201171682357, "weeklyES": 0.03545896546513205, "turnover": 0.5893486576101333, "cost": 0.0006443987329682876, "calmar": 0.3769363547283116}], "significance": [{"name": "Regime risk only vs static (B - A)", "retDiff": 0.002230140152470279, "sharpeDiff": -0.007028664593898282, "sharpeLo": -0.09779569043405212, "sharpeHi": 0.1143182223537761, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Regime returns only vs static (C - A)", "retDiff": -0.0007434232483342351, "sharpeDiff": 0.07311584535592652, "sharpeLo": -0.04377626413833233, "sharpeHi": 0.2014506510287402, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Full regime model vs static (D - A)", "retDiff": -0.009685484300110084, "sharpeDiff": -0.03399522509247244, "sharpeLo": -0.1614924739279623, "sharpeHi": 0.1170476301653092, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Regime returns on top of regime risk (D - B)", "retDiff": -0.01191562445258036, "sharpeDiff": -0.02696656049857415, "sharpeLo": -0.1716984610147443, "sharpeHi": 0.1068678115995258, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Full regime model vs 60/40 (D - 60/40)", "retDiff": -0.01468148428424899, "sharpeDiff": -0.2701787140516642, "sharpeLo": -0.4574814985109549, "sharpeHi": -0.04614572861936164, "verdict": "Distinguishable", "holm": 0.2464, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Full regime model vs strategic reference", "retDiff": 0.005944198275108557, "sharpeDiff": -0.08117815566407394, "sharpeLo": -0.2597721188499539, "sharpeHi": 0.1347948124441802, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Full regime model vs historical mean-variance", "retDiff": 0.0175420454810477, "sharpeDiff": -0.03807346554522228, "sharpeLo": -0.3744632723434629, "sharpeHi": 0.3398620364140008, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Minimum variance vs static Expected Shortfall (arm A)", "retDiff": -0.03279659996634582, "sharpeDiff": 0.05914991495517985, "sharpeLo": -0.2262005450934023, "sharpeHi": 0.3211414249832966, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Risk parity vs static Expected Shortfall (arm A)", "retDiff": -0.01921018183119298, "sharpeDiff": 0.0803263148287584, "sharpeLo": -0.1043617125989323, "sharpeHi": 0.2514137529341781, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Maximum Sharpe (static estimates) vs static Expected Shortfall (arm A)", "retDiff": -0.008043922960190571, "sharpeDiff": 0.1405489656773287, "sharpeLo": -0.09964132053846748, "sharpeHi": 0.3771742379658071, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Minimum variance vs 60/40", "retDiff": -0.03779259995048473, "sharpeDiff": -0.1770335740040119, "sharpeLo": -0.4206281404867059, "sharpeHi": 0.04625656430758018, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Risk parity vs 60/40", "retDiff": -0.02420618181533189, "sharpeDiff": -0.1558571741304333, "sharpeLo": -0.2984938429034668, "sharpeHi": -0.001773155393202703, "verdict": "Distinguishable", "holm": 0.5760000000000001, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Maximum Sharpe (static estimates) vs 60/40", "retDiff": -0.01303992294432948, "sharpeDiff": -0.09563452328186306, "sharpeLo": -0.3714928041093007, "sharpeHi": 0.1572290547168085, "verdict": "Cannot be distinguished from zero", "holm": 1.0, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Static Expected Shortfall (arm A, the headline) vs 60/40", "retDiff": -0.004995999984138911, "sharpeDiff": -0.2361834889591917, "sharpeLo": -0.4114850092274077, "sharpeHi": -0.04686410230698071, "verdict": "Distinguishable", "holm": 0.2464, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Static headline (arm A) vs limits-compliant policy portfolio", "retDiff": -0.005845966012357227, "sharpeDiff": -0.2266431680022639, "sharpeLo": -0.4000615461881462, "sharpeHi": -0.0491609984347334, "verdict": "Distinguishable", "holm": 0.2074, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Benchmark-relative tilt vs the policy portfolio it starts from", "retDiff": 0.001998436660953294, "sharpeDiff": -0.0943116002408777, "sharpeLo": -0.1732070762122801, "sharpeHi": -0.004312548720580693, "verdict": "Distinguishable", "holm": 0.507, "adjVerdict": "Cannot be distinguished from zero"}, {"name": "Static headline (arm A) vs policy portfolio at the closest risk match within the limits", "retDiff": -0.005018200074503371, "sharpeDiff": -0.2195173595334895, "sharpeLo": -0.3891960714326547, "sharpeHi": -0.0364964190884188, "verdict": "Distinguishable", "holm": 0.294, "adjVerdict": "Cannot be distinguished from zero"}]}, "selected": "static", "sourceUrl": "https://raw.githubusercontent.com/magedm67-star/portfolio-data/main/portfolio_data.json"}</script>
+<script>const STRATEGIES = [
+ {id:"static", name:"Static optimisation (A)", match:/^static optimised/i, back:/^A:/, role:"Headline model", desc:"Uses long-run return and risk estimates to minimise Expected Shortfall subject to the return target and portfolio limits."},
+ {id:"regime", name:"Regime-aware optimisation (D)", match:/^regime-aware optimised/i, back:/^D:/, role:"Regime comparison", desc:"Uses regime-dependent returns, volatilities and correlations in the same minimum Expected Shortfall optimisation."},
+ {id:"6040", name:"60/40 (SPY / IEF)", match:/^60\/40/i, back:/^60\/40/i, role:"Benchmark", desc:"Allocates 60% to US large-cap equities and 40% to intermediate US Treasury bonds."},
+ {id:"strategic", name:"Strategic reference", optional:true, match:/^strategic reference/i, back:/^strategic reference/i, role:"Benchmark", desc:"The fixed long-run policy weights used as the neutral reference portfolio."},
+ {id:"policy", name:"Policy 60/20/20 (limits-compliant)", optional:true, match:/^policy 60\/20\/20/i, back:/^policy \(limits-compliant\)/i, role:"Benchmark", desc:"A simple research benchmark that respects the position limits: 60% S&P 500, 20% intermediate Treasuries and 20% TIPS. It is not an optimised or recommended allocation."},
+ {id:"maxsharpe", name:"Max Sharpe (historical mean-variance)", match:/^mean-variance/i, back:/^mean-variance/i, role:"Alternative optimisation", desc:"Maximises the Sharpe ratio using historical returns and covariance, subject to the model's limits."},
+ {id:"inverse", name:"Inverse volatility", match:/^inverse volatility/i, back:null, role:"Alternative", desc:"Gives more capital to lower-volatility instruments within the workbook's allocation rule."},
+ {id:"equal", name:"Equal weight", match:/^equal weight/i, back:/^equal weight/i, role:"Benchmark", desc:"Uses equal allocations to the instruments in the current workbook."}
+];
+const METRICS=[
+ {id:"ret",row:/^expected annualised return$/i,label:"Expected annual return",fmt:"pct"},
+ {id:"vol",row:/^expected volatility/i,label:"Expected annual volatility",fmt:"pct"},
+ {id:"sharpe",row:/^sharpe ratio$/i,label:"Sharpe ratio",fmt:"num"},
+ {id:"sortino",row:/^sortino ratio$/i,label:"Sortino ratio",fmt:"num"},
+ {id:"var",row:/^VaR 95%/i,label:"95% Value at Risk",fmt:"pct"},
+ {id:"es",row:/^Expected Shortfall 95%/i,label:"95% Expected Shortfall",fmt:"pct"},
+ {id:"bhret",row:/^Memo: expected return if not rebalanced/i,label:"Buy-and-hold expected return",fmt:"pct"},
+ {id:"bhes",row:/^Memo: Expected Shortfall/i,label:"Buy-and-hold Expected Shortfall",fmt:"pct"},
+ {id:"medianDD",row:/^Median maximum drawdown/i,label:"Median maximum drawdown",fmt:"pct"},
+ {id:"worstDD",row:/^Maximum drawdown, worst 5%/i,label:"5th-percentile maximum drawdown",fmt:"pct"},
+ {id:"dd20",row:/^Probability of a drawdown worse than/i,label:"Probability of drawdown >20%",fmt:"pct"},
+ {id:"targetProb",row:/^Probability of (meeting the.*return target|earning at least cash)/i,label:"Probability of reaching target",fmt:"pct"},
+ {id:"lossProb",row:/^Probability of a loss over/i,label:"Probability of a 12-month loss",fmt:"pct"}
+];
+const $ = s => document.querySelector(s);
+const text = x => String(x ?? "").trim();
+const esc = x => String(x ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n,f="pct",digits=2) => Number.isFinite(n)?(f==="num"?n.toFixed(digits):f==="pct"?(n*100).toFixed(digits)+"%":n.toFixed(digits)):"—";
+const get = (row,index) => (row||[])[index];
+const fail = msg => {throw Error(msg)};
+const findRow = (rows,regex) => rows.find(row=>regex.test(text(row?.[0])));
+const value = (v,label) => typeof v==="number"&&Number.isFinite(v)?v:fail("Missing or invalid cached numeric value: "+label+". Recalculate and save the workbook in Excel first.");
+function getMatrix(workbook,name){if(!workbook[name])fail("Workbook must contain a '"+name+"' sheet.");return workbook[name]}
+
+function extractAllocation(workbook,filename){
+ const dash=getMatrix(workbook,"Dashboard"), alloc=getMatrix(workbook,"Allocations"), input=getMatrix(workbook,"Inputs & Method");
+ const headerD=findRow(dash,/^Metric$/i), headerA=findRow(alloc,/^Ticker$/i);
+ if(!headerD||!headerA)fail("Could not find the strategy tables in Dashboard and Allocations.");
+ const dCols={},aCols={};
+ for(const s of STRATEGIES){
+  dCols[s.id]=headerD.findIndex(v=>s.match.test(text(v)));
+  aCols[s.id]=headerA.findIndex(v=>s.match.test(text(v)));
+  if(dCols[s.id]<0||aCols[s.id]<0){if(s.optional){delete dCols[s.id];continue}fail("Strategy column missing: "+s.name)}
+ }
+ const totalIdx=alloc.findIndex((r,i)=>i>alloc.indexOf(headerA)&&text(r[1]).toLowerCase()==="total");
+ if(totalIdx<0)fail("Allocation table has no Total row.");
+ const lines=alloc.slice(alloc.indexOf(headerA)+1,totalIdx).filter(r=>text(r[0]));
+ if(lines.length<2||lines.length>100)fail("Allocation table contains an unexpected number of instruments.");
+ const assets=lines.map(r=>({ticker:text(r[0]),name:text(r[1]),class:text(r[2]),min:value(r[3],r[0]+" minimum"),max:value(r[4],r[0]+" maximum")}));
+ if(new Set(assets.map(a=>a.ticker)).size!==assets.length)fail("Duplicate ticker in allocation table.");
+ const target=value(get(findRow(input,/^Return target \(annual\)$/i),1),"annual return target");
+ const horizon=value(get(findRow(input,/^Horizon \(weeks\)$/i),1),"horizon");
+ const paths=value(get(findRow(input,/^Simulated paths \(per set\)$/i),1),"paths");
+ const riskFree=value(get(findRow(input,/^Risk-free rate used \(annual\)$/i),1),"risk-free rate");
+ const equityCap=value(get(findRow(input,/^Maximum equity weight$/i),1),"maximum equity weight");
+ const meta=text(dash[1]?.[0]), date=meta.match(/Data to\s+(\d{4}-\d{2}-\d{2})/i)?.[1];
+ if(!date)fail("Dashboard data date not found.");
+ const strategies={};
+ for(const s of STRATEGIES){
+  if(!(s.id in dCols))continue;
+  const weights=lines.map(r=>value(r[aCols[s.id]],s.name+" / "+r[0]));
+  const sum=weights.reduce((a,b)=>a+b,0);
+  if(Math.abs(sum-1)>0.0001 || weights.some(n=>n< -1e-8||n>1+1e-8)) fail("Weights are not valid for "+s.name+" (total "+fmt(sum)+").");
+  const metrics={};
+  for(const m of METRICS) metrics[m.id]=value(get(findRow(dash,m.row),dCols[s.id]),s.name+" / "+m.label);
+  strategies[s.id]={weights,metrics};
+ }
+ const lb=input.find(r=>/^Loss budget: maximum 95%/i.test(text(r?.[0])));
+ const lbm=lb?text(lb[1]).match(/([\d.]+)\s*%/):null, lossBudget=lbm?Number(lbm[1])/100:null;
+ const note=re=>text((dash.find(r=>re.test(text(r?.[0])))||[])[0]);
+ return {filename,date,horizon,paths,target,riskFree,equityCap,assets,strategies,meta,audit:text(dash[1]?.[7]),lossBudget,mode:lossBudget!=null?"loss-budget":"return-target",banner:note(/^NO PORTFOLIO MEETS/i),objective:note(/^Why this objective/i),worthwhile:note(/^Is taking risk worthwhile/i),modelVersion:(meta.match(/Asset Allocation v[\d.]+/)||[""])[0],returnSource:text((input.find(r=>/^Return source$/i.test(text(r?.[0])))||[])[1])};
+}
+function extractBacktest(workbook,filename){
+ const summary=getMatrix(workbook,"Summary");
+ const header=findRow(summary,/^Strategy$/i);if(!header)fail("Backtest Summary strategy table missing.");
+ const keys=[[/^Annualised return/i,"ret"],[/^Volatility$/i,"vol"],[/^Sharpe ratio$/i,"sharpe"],[/^Sortino ratio$/i,"sortino"],[/^Maximum drawdown$/i,"drawdown"],[/^Worst 12 months$/i,"worst"],[/^Weekly Expected Shortfall/i,"weeklyES"],[/^Turnover/i,"turnover"],[/^Cost drag/i,"cost"],[/^Calmar ratio$/i,"calmar"]];
+ const columns=keys.map(([regex,key])=>[header.findIndex(x=>regex.test(text(x))),key]);
+ if(columns.some(([i])=>i<0))fail("Backtest Summary is missing metrics.");
+ const strategies={};
+ for(const s of STRATEGIES){
+  if(!s.back)continue;
+  const r=findRow(summary,s.back);if(!r){if(s.optional)continue;fail("Backtest row missing: "+s.name)}
+  strategies[s.id]=Object.fromEntries(columns.map(([i,k])=>[k,value(r[i],s.name+" / "+k)]));
+ }
+ let meta=text(summary[1]?.[0]);
+ const end=meta.match(/to (\d{4}-\d{2}-\d{2})\s*\(/i)?.[1] ?? "";
+ const start=meta.match(/week ending (\d{4}-\d{2}-\d{2})/i)?.[1] ?? "";
+ const decisions=meta.match(/(\d+) decisions/i)?.[1]??"";
+ return{filename,meta,start,end,decisions,strategies};
+}
+function portfolioView(data,id,showZero){
+ const s=STRATEGIES.find(s=>s.id===id); if(!s)fail("Unknown strategy");
+ const p=data.allocation.strategies[id],a=data.allocation;
+ const assets=a.assets.map((x,i)=>({...x,w:Math.max(0,p.weights[i]),i})).sort((x,y)=>y.w-x.w);
+ const active=assets.filter(x=>x.w>1e-8);
+ const rows=showZero?assets:active;
+ const eq=assets.filter(x=>/equities/i.test(x.class)).reduce((t,x)=>t+x.w,0);
+ const violations=assets.filter(x=>x.w>x.max+1e-7||x.w<x.min-1e-7).map(x=>x.ticker+" "+fmt(x.w)+" (max "+fmt(x.max)+")");
+ if(eq>a.equityCap+1e-7)violations.push("Total equities "+fmt(eq)+" (cap "+fmt(a.equityCap)+")");
+ const total=p.weights.reduce((x,y)=>x+y,0);
+ return{s,p,a,assets,active,rows,total,violations,back:data.backtest?.strategies?.[id]};
+}
+// Standalone .xlsx import: read only named workbook XML parts, never execute macros or spreadsheet code.
+function xmlParse(source){const doc=new DOMParser().parseFromString(source,"application/xml");if(doc.getElementsByTagName("parsererror").length)fail("Invalid workbook XML.");return doc}
+const elems=(doc,name)=>Array.from(doc.getElementsByTagNameNS("*",name));
+const first=(doc,name)=>elems(doc,name)[0];
+function normPath(path){let parts=[];for(const p of path.split("/")){if(!p||p===".")continue;if(p==="..")parts.pop();else parts.push(p)}return parts.join("/")}
+async function zipReader(buffer){
+ const bytes=new Uint8Array(buffer),dv=new DataView(buffer),u32=o=>dv.getUint32(o,true),u16=o=>dv.getUint16(o,true);
+ if(bytes.length<22||bytes.length>50*1024*1024)fail("Workbook is too small or exceeds the 50 MB import limit.");
+ let end=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(u32(i)===0x06054b50 && i+22+u16(i+20)===bytes.length){end=i;break}}
+ if(end<0)fail("Not a valid .xlsx ZIP workbook.");
+ const count=u16(end+10), entries=new Map();let pos=u32(end+16);
+ for(let i=0;i<count;i++){
+  if(pos+46>bytes.length||u32(pos)!==0x02014b50)fail("Invalid ZIP central directory.");
+  const compressed=u32(pos+20),size=u32(pos+24),nameLen=u16(pos+28),extra=u16(pos+30),comment=u16(pos+32),offset=u32(pos+42),method=u16(pos+10);
+  const name=new TextDecoder().decode(bytes.slice(pos+46,pos+46+nameLen));
+  entries.set(name,{compressed,size,offset,method,flags:u16(pos+8)});pos+=46+nameLen+extra+comment;
+ }
+ return async name=>{
+  const e=entries.get(name);if(!e)fail("Missing workbook part: "+name);
+  if(e.size>30*1024*1024||e.flags&1||e.offset+30>bytes.length||u32(e.offset)!==0x04034b50)fail("Unsupported or invalid ZIP entry.");
+  const start=e.offset+30+u16(e.offset+26)+u16(e.offset+28);
+  if(start+e.compressed>bytes.length)fail("Truncated workbook entry.");
+  let raw=bytes.slice(start,start+e.compressed);
+  if(e.method===8){
+   if(typeof DecompressionStream==="undefined")fail("This browser cannot inflate Excel files. Open the HTML in a recent Chrome, Edge or Safari.");
+   const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+   raw=new Uint8Array(await new Response(stream).arrayBuffer());
+  }else if(e.method!==0)fail("Unsupported XLSX compression.");
+  if(raw.length!==e.size)fail("Workbook entry length mismatch.");
+  return new TextDecoder().decode(raw);
+ };
+}
+function colIndex(ref){let m=ref.match(/^[A-Z]+/i);if(!m)fail("Invalid worksheet cell reference");let a=0;for(const c of m[0].toUpperCase())a=a*26+c.charCodeAt(0)-64;return a-1}
+async function readWorkbook(buffer,wanted){
+ const getZip=await zipReader(buffer);
+ const work=xmlParse(await getZip("xl/workbook.xml"));
+ const rel=xmlParse(await getZip("xl/_rels/workbook.xml.rels"));
+ const relations=new Map(elems(rel,"Relationship").map(r=>[r.getAttribute("Id"),r.getAttribute("Target")]));
+ const sheets=new Map(elems(work,"sheet").map(s=>[s.getAttribute("name"),s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id")||s.getAttribute("r:id")]));
+ let strings=[];
+ const ss=elems(rel,"Relationship").find(r=>text(r.getAttribute("Type")).endsWith("/sharedStrings"));
+ if(ss){let target=ss.getAttribute("Target");let path=normPath(target.startsWith("/")?target:"xl/"+target);const doc=xmlParse(await getZip(path));strings=elems(doc,"si").map(si=>elems(si,"t").map(t=>t.textContent).join(""));}
+ const result={};
+ for(const name of wanted){
+  if(!sheets.has(name))fail("Wrong workbook: missing '"+name+"' sheet.");
+  const target=relations.get(sheets.get(name));if(!target)fail("Worksheet relationship missing.");
+  const path=normPath(target.startsWith("/")?target:"xl/"+target);const doc=xmlParse(await getZip(path));
+  const rows=[];
+  for(const r of elems(doc,"row")){
+   const row=[];
+   for(const c of elems(r,"c")){
+    const ref=c.getAttribute("r");let idx=colIndex(ref),t=c.getAttribute("t"),v=first(c,"v")?.textContent;
+    if(t==="inlineStr") row[idx]=elems(c,"t").map(t=>t.textContent).join("");
+    else if(t==="s")row[idx]=strings[Number(v)];
+    else if(t==="str"||t==="e"||t==="d")row[idx]=v;
+    else if(t==="b")row[idx]=v==="1";
+    else if(v!=null&&v!=="")row[idx]=Number(v);
+   }
+   rows[Number(r.getAttribute("r"))-1]=row;
+  }
+  result[name]=Array.from(rows,r=>r||[]);
+ }
+ return result;
+}
+</script>
+<script>function svgDonut(items,total){
+ let at=0;const R=46,parts=items.map(x=>{const len=x.w/total*100,s=at;at+=len;return '<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="'+color(x.i)+'" stroke-width="20" pathLength="100" stroke-dasharray="'+Math.max(0,len-0.3).toFixed(3)+' 100" stroke-dashoffset="'+(-s).toFixed(3)+'" transform="rotate(-90 60 60)"/>'}).join("");
+ return '<svg viewBox="0 0 120 120" role="img" aria-label="'+esc(items.map(x=>x.ticker+" "+fmt(x.w)).join(", "))+'"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="#e9eff1" stroke-width="20"/>'+parts+'<text x="60" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#17384e">'+items.length+'</text><text x="60" y="71" text-anchor="middle" font-size="7.5" fill="#637581">holdings</text></svg>';
+}
+function renderSimple(){
+ const box=$("#sv-body");if(!box)return;
+ try{
+ const a=DATA.allocation,bk=DATA.backtest,S=a.strategies,H=S.static,m=H.metrics,pol=S.policy||null,six=S["6040"]||null,ref=pol||six,refName=pol?"the simple 60/20/20 policy":"a 60/40 portfolio";
+ const p1=x=>fmt(x,"pct",1),p2=x=>fmt(x,"pct",2),pp=x=>(x*100).toFixed(1)+" percentage points",budget=Number.isFinite(a.lossBudget)?a.lossBudget:null;
+ const view=portfolioView(DATA,"static",false);
+ let h='<section class="sec"><h2>12-month outlook</h2><p class="lead">Model estimates for the next 12 months, simulated from today’s market data and yields.</p><div class="kpi-grid">'
+  +card("Expected return",m.ret,"pct","Estimated yearly return")+card("Treasury-bill yield",a.riskFree,"pct","What cash earns today")
+  +card("Estimated chance of a loss",m.lossProb,"pct","Over the next 12 months")+card("Average loss in the worst 5%",m.es,"pct",budget!=null?(m.es<=budget+5e-4?"Within the "+fmt(budget,"pct",0)+" limit set for this portfolio":"Above the "+fmt(budget,"pct",0)+" limit"):"Of simulated 12-month outcomes")+'</div></section>';
+ h+='<div class="grid2"><section class="panel"><div class="panel-head"><h2>What the portfolio holds</h2><span class="tag">As of '+esc(a.date)+'</span></div><div class="alloc"><div>'+svgDonut(view.active,view.total)+'</div><table><tbody>'
+  +view.active.map(x=>'<tr><td><span class="sw" style="background:'+color(x.i)+'"></span><b>'+esc(x.ticker)+'</b> <span style="color:var(--muted)">'+esc(x.name)+'</span></td><td class="number"><b>'+p1(x.w)+'</b></td></tr>').join("")+'</tbody></table></div></section>';
+ const rows=[["This portfolio",m.ret,""]];if(pol)rows.push(["60/20/20 policy",pol.metrics.ret,"alt"]);if(six)rows.push(["60/40 (SPY/IEF)",six.metrics.ret,"alt"]);rows.push(["Treasury bills",a.riskFree,"cash"]);
+ const mx=Math.max(...rows.map(r=>r[1]))*1.1;
+ h+='<section class="panel"><div class="panel-head"><h2>Expected reward for taking risk</h2><span class="tag">Forward estimates</span></div>'+rows.map(r=>'<div class="brow"><span>'+esc(r[0])+'</span><span class="bt"><i class="'+r[2]+'" style="width:'+(r[1]/mx*100).toFixed(1)+'%"></i></span><b>'+p2(r[1])+'</b></div>').join("");
+ let txt="The portfolio is expected to earn "+pp(m.ret-a.riskFree)+" a year more than Treasury bills, with estimated volatility of "+p1(m.vol)+" and an average loss in the worst 5% of outcomes of "+p1(m.es)+".";
+ if(ref){const r=ref.metrics,d=m.ret-r.ret;txt+=" Against "+refName+" (expected return "+p1(r.ret)+", volatility "+p1(r.vol)+", worst-5% loss "+p1(r.es)+"), the expected return is "+(Math.abs(d)<0.0005?"about the same":pp(Math.abs(d))+(d>0?" higher":" lower"))+" and the estimated risk is similar. The forward difference is small.";}
+ h+='<div class="verdict note">'+esc(txt)+'</div><p class="small">Higher expected return comes with the chance of loss: the model puts the chance of a loss over 12 months at '+p1(m.lossProb)+' for this portfolio.</p></section></div>';
+ const B=bk&&bk.strategies?bk.strategies:null;
+ if(B&&B.static){
+  const list=[["static","This portfolio’s method (optimised)"],["policy","60/20/20 policy"],["6040","60/40 (SPY/IEF)"]].filter(x=>B[x[0]]);
+  const yrs=bk.start&&bk.end?((Date.parse(bk.end)-Date.parse(bk.start))/31557600000):null,mxS=Math.max(...list.map(x=>B[x[0]].sharpe));
+  h+='<section class="sec hist-sec"><h2>How the method has done historically</h2><p class="lead">A simulation of the method as it would have been run at each past date, using only the data then available, after trading costs. '+esc(bk.start||"")+' to '+esc(bk.end||"")+'. This is a test of the method, not a record of today’s holdings.</p><div class="panel"><table><thead><tr><th>Portfolio</th><th class="number">Yearly return</th><th class="number">Volatility</th><th class="number">Return per unit of risk (Sharpe)</th><th class="number">Worst fall from a peak</th></tr></thead><tbody>'
+   +list.map(([id,nm])=>{const b=B[id];return '<tr'+(id==="static"?' class="sel"':'')+'><td><b>'+esc(nm)+'</b></td><td class="number">'+p2(b.ret)+'</td><td class="number">'+p2(b.vol)+'</td><td class="number">'+b.sharpe.toFixed(2)+'</td><td class="number">'+p1(b.drawdown)+'</td></tr>'}).join("")+'</tbody></table>'
+   +'<div class="sharpebars" style="margin-top:12px">'+list.map(([id,nm])=>'<div class="brow"><span>'+esc(nm.replace(" (optimised)",""))+'</span><span class="bt"><i class="'+(id==="static"?"":"alt")+'" style="width:'+(B[id].sharpe/mxS*100).toFixed(1)+'%"></i></span><b>'+B[id].sharpe.toFixed(2)+'</b></div>').join("")+'<p class="small" style="margin-top:2px">Bars: return per unit of risk (Sharpe ratio); longer is better.</p></div></div>';
+  const bref=B.policy||B["6040"];
+  if(bref){const s=B.static,r=bref,rn=B.policy?"the simple 60/20/20 policy":"the simple 60/40 portfolio",gap=s.sharpe-r.sharpe;
+   let v=gap<-0.05?"Historically, the optimised method has not beaten "+rn+": its return per unit of risk was "+s.sharpe.toFixed(2)+" against "+r.sharpe.toFixed(2)+", with a deeper worst fall ("+p1(s.drawdown)+" against "+p1(r.drawdown)+")."
+     :gap>0.05?"Historically, the optimised method did better than "+rn+" on return per unit of risk ("+s.sharpe.toFixed(2)+" against "+r.sharpe.toFixed(2)+")."
+     :"Historically, the optimised method and "+rn+" earned a similar return per unit of risk ("+s.sharpe.toFixed(2)+" against "+r.sharpe.toFixed(2)+").";
+   v+=" The test covers "+(yrs?"about "+yrs.toFixed(1)+" years":"a limited period")+", mostly a rising market, so differences are hard to confirm: this is why simple portfolios deserve as much attention as optimised ones.";
+   h+='<div class="verdict">'+esc(v)+'</div>';}
+  h+='<p class="small">Backtest returns cover years when cash paid little, so the forward Sharpe ratios above (cash now pays '+p2(a.riskFree)+') are not comparable with these.</p></section>';
+ }
+ const rsk=a.riskShare;
+ if(Array.isArray(rsk)&&rsk.length){
+  const top=[...rsk].sort((x,y)=>y.share-x.share)[0],mx2=Math.max(...rsk.map(x=>Math.max(x.weight,x.share)));
+  h+='<section class="sec conc"><h2>Where the risk comes from</h2><p class="lead">Money invested is not the same as risk taken: a volatile holding contributes more risk than its share of capital.</p><div class="panel">'
+   +rsk.sort((x,y)=>y.share-x.share).map(x=>'<div class="brow"><b style="text-align:left">'+esc(x.ticker)+'</b><span class="twobar"><span class="bt"><i class="alt" style="width:'+(x.weight/mx2*100).toFixed(1)+'%"></i></span><span class="bt"><i style="width:'+(x.share/mx2*100).toFixed(1)+'%"></i></span></span><span>'+p1(x.weight)+' capital · '+p1(x.share)+' risk</span></div>').join("")
+   +'<p class="small">Grey bar: share of capital. Green bar: share of the portfolio’s risk (contribution to variance in the simulation).</p><div class="verdict note">'+esc(top.ticker+" is "+p1(top.weight)+" of the capital but "+p1(top.share)+" of the risk. A portfolio can look diversified by holdings and still depend on one asset.")+'</div></div></section>';
+ }
+ const pr=Array.isArray(a.prospective)?a.prospective:[],rec=pr.find(r=>/matches/i.test(r.status||""))||pr[0];
+ h+='<section class="sec"><h2>Performance since the method was frozen</h2><p class="lead">Out-of-sample record: results after the method was fixed, so they cannot be improved by hindsight.</p>';
+ if(rec&&Number.isFinite(rec.weeks)){const early=rec.weeks<13;
+  h+='<div class="frz">'+card("This portfolio",rec.headline,"pct","Since "+rec.recorded)+(pol?card("60/20/20 policy",rec.policy,"pct","Same period"):"")+card("60/40",rec.sixty,"pct","Same period")+card("Weeks elapsed",rec.weeks,"num","Record starts "+rec.recorded)+'</div>'
+   +'<div class="verdict note">'+(early?"Too early to judge: only "+rec.weeks.toFixed(1)+" weeks of out-of-sample record, and a few weeks say little about a method. A fair reading needs at least a year.":esc(rec.reading||""))+'</div>';
+ }else h+='<div class="verdict note">No out-of-sample record yet. It builds up as the model is updated each week.</div>';
+ h+='</section><p class="small">Allocation: '+esc(a.filename)+' · data to '+esc(a.date)+(a.modelVersion?' · '+esc(a.modelVersion):'')+'. Sources: Yahoo Finance prices, FRED yields, Damodaran return estimates. Switch to <b>Research view</b> for the full strategy comparison, statistical tests, audit checks and methodology.</p>';
+ box.innerHTML=h;
+ }catch(e){box.innerHTML='<div class="notice caution">The simple view could not be drawn ('+esc(e.message)+'). Use the Research view.</div>';}
+}
+function setView(v){
+ const simple=v!=="research";document.body.classList.toggle("simple",simple);document.body.classList.toggle("research",!simple);
+ document.querySelectorAll("#viewseg button").forEach(b=>b.classList.toggle("on",(b.dataset.v==="simple")===simple));
+ const sub=$(".top .sub");if(sub)sub.textContent=simple?"What a research portfolio holds, what it might earn, how much it could lose, and how the method has done historically.":"Select a strategy to inspect its portfolio weights and performance estimates.";
+ try{history.replaceState(null,"",simple?location.pathname+location.search:"#research")}catch(e){}
+}
+
+const PALETTE=["#236a9a","#5577a5","#588eb6","#7ba3c7","#137f75","#309989","#60b3a4","#657a9a","#9274a6","#9b825a","#c29a45","#be7852","#9c668a","#a6bbc6"];
+function color(i){return PALETTE[i%PALETTE.length]}
+let DATA,selected="static",busy=false,refreshing=false,sourceUrl="",lastChecked=null;
+const SCHEMA_VERSION=1;
+const BACK_METRICS=["ret","vol","sharpe","sortino","drawdown","worst","weeklyES","turnover","cost","calmar"];
+const validDate=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+const validTime=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
+const finite=x=>typeof x==="number"&&Number.isFinite(x);
+const remoteUrl=x=>{let u;try{u=new URL(x)}catch(e){fail("Enter a valid direct HTTPS data URL.")}if(u.protocol!=="https:"||u.username||u.password||u.hash)fail("Use a direct HTTPS URL without credentials or a fragment.");return u.href;};
+function validateFeed(feed){
+ if(!feed||feed.schemaVersion!==SCHEMA_VERSION||!validTime(feed.publishedAt))fail("Unsupported or incomplete portfolio data file.");
+ const a=feed.allocation;
+ if(!a||!validDate(a.date)||typeof a.filename!=="string"||!Array.isArray(a.assets)||a.assets.length<2||a.assets.length>100)fail("The allocation metadata is incomplete.");
+ if(![a.horizon,a.paths,a.target,a.riskFree,a.equityCap].every(finite)||!Number.isInteger(a.horizon)||a.horizon<=0||!Number.isInteger(a.paths)||a.paths<=0||a.equityCap<0||a.equityCap>1)fail("Invalid model assumptions.");
+ if(a.lossBudget!=null&&(!finite(a.lossBudget)||a.lossBudget<=0||a.lossBudget>=1))fail("Invalid loss budget.");
+ if(a.assets.some(x=>!x||typeof x.ticker!=="string"||!x.ticker||typeof x.name!=="string"||typeof x.class!=="string"||!finite(x.min)||!finite(x.max)||x.min<0||x.max>1||x.min>x.max)||new Set(a.assets.map(x=>x.ticker)).size!==a.assets.length)fail("Invalid or duplicate instruments.");
+ for(const s of STRATEGIES){
+  const v=a.strategies?.[s.id];
+  if(!v&&s.optional)continue;
+  if(!v||!Array.isArray(v.weights)||v.weights.length!==a.assets.length||v.weights.some(x=>!finite(x)||x< -1e-8||x>1+1e-8)||Math.abs(v.weights.reduce((sum,x)=>sum+x,0)-1)>0.0001)fail("Invalid weights for "+s.name+".");
+  if(!v.metrics||METRICS.some(m=>!finite(v.metrics[m.id]))||v.metrics.vol<0||["dd20","targetProb","lossProb"].some(k=>v.metrics[k]<0||v.metrics[k]>1))fail("Invalid performance metrics for "+s.name+".");
+ }
+ const b=feed.backtest;
+ if(b!=null){
+  if(typeof b.filename!=="string"||!validDate(b.start)||!validDate(b.end)||b.start>b.end||b.end>a.date)fail("Invalid or mismatched backtest dates.");
+  for(const s of STRATEGIES.filter(s=>s.back)){if(!b.strategies?.[s.id]&&s.optional)continue;if(!b.strategies?.[s.id]||BACK_METRICS.some(k=>!finite(b.strategies[s.id][k])))fail("Incomplete backtest metrics for "+s.name+".");}
+ }
+ return feed;
+}
+function acceptFeed(feed){
+ validateFeed(feed);
+ if(feed.allocation.date<DATA.allocation.date)fail("The online data is older than the displayed market-data date.");
+ if(feed.allocation.date===DATA.allocation.date&&DATA.publishedAt&&Date.parse(feed.publishedAt)<Date.parse(DATA.publishedAt))fail("The online publication is older than the displayed results.");
+ const back=feed.backtest??DATA.backtest??null;
+ if(back?.end>feed.allocation.date)fail("The backtest date is later than the allocation data.");
+ if(feed.backtest&&DATA.backtest?.end>feed.backtest.end)fail("The online backtest is older than the displayed backtest.");
+ DATA={...DATA,allocation:feed.allocation,backtest:back,publishedAt:feed.publishedAt};
+}
+function dateText(s){return s?new Date(s).toLocaleString():"Not available";}
+function renderConnection(){
+ let label="Offline snapshot";
+ if(sourceUrl){try{label=new URL(sourceUrl).hostname}catch(e){label="Unconfigured source"}}
+ $("#connection").textContent=label;
+ $("#published").textContent=dateText(DATA.publishedAt);
+ $("#last-checked").textContent=lastChecked?dateText(lastChecked):"Not checked";
+ const days=Math.max(0,Math.floor((Date.now()-Date.parse(DATA.allocation.date))/86400000));
+ $("#freshness").textContent=days>10?"Market data is "+days+" calendar days old.":"";
+ $("#freshness").className=days>10?"refresh-age":"";
+}
+function setBusy(){
+ for(const id of ["refresh-data","connect-source","disconnect-source","import-allocation","import-backtest","export-json","save-html"])$("#"+id).disabled=busy||refreshing;
+}
+function cacheKey(){return "asset-allocation-cache-v1:"+sourceUrl;}
+function saveCache(){try{localStorage.setItem(cacheKey(),JSON.stringify({schemaVersion:SCHEMA_VERSION,publishedAt:DATA.publishedAt,allocation:DATA.allocation,backtest:DATA.backtest,lastChecked}))}catch(e){/* file:// storage may be disabled; the embedded snapshot is still available */}}
+function loadCache(){try{const raw=localStorage.getItem(cacheKey());if(raw){const c=JSON.parse(raw);acceptFeed(c);lastChecked=validTime(c.lastChecked)?c.lastChecked:null;}}catch(e){/* ignore invalid/stale cache */}}
+async function refreshData(automatic=false){
+ if(busy||refreshing)return;
+ if(!sourceUrl){setStatus("No online data source configured. Open setup to enter the shared data URL.");if(!automatic)$("#setup").open=true;return;}
+ refreshing=true;setBusy();setStatus("Checking published portfolio results…");
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+  const response=await fetch(sourceUrl,{cache:"no-store",credentials:"omit",mode:"cors",signal:controller.signal});
+  if(!response.ok)fail("Data source returned HTTP "+response.status+".");
+  const payload=await response.text();
+  if(payload.length>2000000)fail("The published data file exceeds the 2 MB limit.");
+  let feed;try{feed=JSON.parse(payload)}catch(e){fail("The URL did not return valid JSON. Use the direct data file, not a preview page.")}
+  const prior=DATA.allocation.date, priorPub=DATA.publishedAt;
+  acceptFeed(feed);lastChecked=new Date().toISOString();saveCache();
+  buildSelector();renderStrategy();renderConnection();
+  setStatus((prior!==DATA.allocation.date||priorPub!==DATA.publishedAt?"Updated":"Already up to date")+" · market data through "+DATA.allocation.date+".","success");
+ }catch(e){
+  renderConnection();
+  const detail=e.name==="AbortError"?"The request timed out.":(e instanceof TypeError?"Network unavailable or the host does not permit browser access.":e.message);
+  setStatus("Refresh unavailable: "+detail+" Showing the last verified snapshot ("+DATA.allocation.date+").","error");
+ }finally{clearTimeout(timeout);refreshing=false;setBusy();}
+}
+async function connectSource(){
+ try{const url=remoteUrl($("#source-url").value.trim());
+  if(url!==sourceUrl){sourceUrl=url;lastChecked=null;}
+  $("#source-url").value=sourceUrl;renderConnection();await refreshData();
+ }catch(e){setStatus(e.message,"error")}
+}
+function disconnectSource(){sourceUrl="";lastChecked=null;$("#source-url").value="";renderConnection();setStatus("Disconnected. Showing the saved snapshot; no online requests will be made.")}
+function downloadBlob(content,type,filename){
+ const blob=new Blob([content],{type}),link=document.createElement("a"),url=URL.createObjectURL(blob);
+ link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportJSON(){
+ const feed={schemaVersion:SCHEMA_VERSION,publishedAt:new Date().toISOString(),allocation:DATA.allocation,backtest:DATA.backtest??null};
+ try{validateFeed(feed);downloadBlob(JSON.stringify(feed,null,2)+"\n","application/json;charset=utf-8","portfolio_data.json");
+ setStatus("Downloaded portfolio_data.json. Publish it to your shared data URL to make it available to readers.","success");}catch(e){setStatus("Export not completed: "+e.message,"error");}
+}
+function card(label,n,form="pct",foot=""){return '<div class="metric-card"><div class="metric-label">'+esc(label)+'</div><div class="metric-value">'+fmt(n,form)+'</div>'+(foot?'<div class="metric-foot">'+esc(foot)+'</div>':'')+'</div>'}
+function barChart(v){
+ return '<div style="width:min(100%,222px)">'+svgDonut(v.active,v.total)+'</div><div class="chart-caption">Capital allocation by instrument · '+v.active.length+' of '+v.assets.length+' instruments</div>';
+}
+function weightRows(v){
+ return v.rows.map(x=>'<tr><td><div class="ticker"><span class="swatch" style="background:'+color(x.i)+'"></span>'+esc(x.ticker)+'</div></td><td><strong class="instrument">'+esc(x.name)+'</strong><div class="asset-class">'+esc(x.class)+'</div></td><td class="barcell"><div class="weight-track"><div class="weight-fill" style="width:'+Math.min(100,x.w*100)+'%;background:'+color(x.i)+'"></div></div></td><td class="number weight">'+fmt(x.w)+'</td></tr>').join("");
+}
+function renderStrategy(){
+ const v=portfolioView(DATA,selected,$("#showZero").checked),m=v.p.metrics,a=v.a;
+ const budget=Number.isFinite(a.lossBudget)?a.lossBudget:null,bound=selected==="static"||selected==="regime",pc=(x,d=1)=>fmt(x,"pct",d);
+ let desc=v.s.desc;
+ if(budget!=null&&selected==="static")desc="Maximises expected return using long-run return and risk estimates, subject to the loss budget (95% Expected Shortfall) and the position limits.";
+ if(budget!=null&&selected==="regime")desc="Same objective, using regime-dependent returns, volatilities and correlations.";
+ $("#strategy-title").textContent=v.s.name;$("#strategy-desc").textContent=desc;
+ $("#strategy-role").textContent=v.s.role;$("#asof").textContent=a.date;
+ $("#simcontext").textContent=a.horizon+" weeks · "+a.paths.toLocaleString("en-US")+" independent evaluation paths";
+ $("#target-label").textContent=budget!=null?"Loss budget (max 95% Expected Shortfall):":"Return target:";$("#target-display").textContent=budget!=null?pc(budget):fmt(a.target);$("#riskfree-display").textContent=fmt(a.riskFree);$("#retsrc-display").textContent=a.returnSource||"";$("#retsrc-wrap").hidden=!a.returnSource;
+ $("#source-current").textContent=a.filename+" · data to "+a.date+(a.modelVersion?" · "+a.modelVersion:"");
+ $("#main-weights").innerHTML=weightRows(v);$("#total-weight").textContent=fmt(v.total);
+ $("#chart").innerHTML=barChart(v);
+ $("#allocation-count").textContent=v.active.length+" active holdings";
+ $("#kpis").innerHTML=card("Expected annual return",m.ret,"pct","Weekly-rebalanced evaluation")+card("Expected annual volatility",m.vol,"pct","Annualised risk")+card("Sharpe ratio",m.sharpe,"num","Risk-adjusted return")+card("Expected Shortfall · 95%",m.es,"pct",budget==null?"Mean loss in worst 5% of outcomes":(bound?(m.es<=budget+5e-4?"Within the "+pc(budget)+" loss budget":"Above the "+pc(budget)+" loss budget"):"Not bound by the "+pc(budget)+" loss budget"));
+ $("#probability").innerHTML='<div class="prob-title"><span>'+(budget!=null?'Chance of earning at least cash + '+((a.target-a.riskFree)*100).toFixed(1)+'% ('+fmt(a.target)+')':'Chance of meeting the '+fmt(a.target,"pct",1)+' annual target')+'</span><strong>'+fmt(m.targetProb)+'</strong></div><div class="prob-track"><div style="width:'+Math.max(0,Math.min(100,m.targetProb*100))+'%"></div></div><div class="prob-note">Estimated probability of a loss: <b>'+fmt(m.lossProb)+'</b></div>';
+ const rows=METRICS.filter(x=>!["ret","vol","sharpe","es","targetProb","lossProb"].includes(x.id));
+ $("#risk-metrics").innerHTML=rows.map(x=>'<tr><td>'+esc(x.label)+'</td><td class="number">'+fmt(m[x.id],x.fmt)+'</td></tr>').join("");
+ let alerts=[];
+ if(budget!=null){
+  const met=m.es<=budget+5e-4;
+  if(bound){
+   if(selected==="static"&&a.banner)alerts.push([a.banner,"caution"]);
+   else if(met)alerts.push(["Expected Shortfall "+fmt(m.es)+" is within the "+pc(budget)+" loss budget.","ok"]);
+   else alerts.push(["Expected Shortfall "+fmt(m.es)+" is above the "+pc(budget)+" loss budget in the independent evaluation.","caution"]);
+  }else alerts.push(["This portfolio is not constrained by the loss budget: its Expected Shortfall is "+fmt(m.es)+" against a budget of "+pc(budget)+".",met?"ok":"caution"]);
+  alerts.push(["Expected return "+fmt(m.ret)+" against a cash yield of "+fmt(a.riskFree)+" (excess "+fmt(m.ret-a.riskFree)+").","ok"]);
+ }else if(m.ret<a.target-1e-10)alerts.push(["Expected rebalanced return "+fmt(m.ret)+" is below the "+fmt(a.target)+" target.","caution"]);
+ else alerts.push(["Expected rebalanced return "+fmt(m.ret)+" meets or exceeds the "+fmt(a.target)+" target; realised returns may differ.","ok"]);
+ if(v.violations.length)alerts.push(["Benchmark / limit exception: "+v.violations.join("; ")+". The alternatives are not necessarily subject to the optimiser’s limits.","caution"]);
+ $("#validation").innerHTML=alerts.map(([z,k])=>'<div class="notice '+k+'">'+esc(z)+'</div>').join("");
+ const sn=$("#static-note");sn.textContent=(budget!=null&&a.objective?a.objective+" ":"The allocation workbook designates Strategy A as the headline strategy. ")+"Historical results below refer to the separately loaded backtest, not today’s portfolio weights.";
+ const b=v.back, back=DATA.backtest;
+ $("#back-date").textContent=back?(back.start&&back.end?back.start+" – "+back.end:(back.meta||"Historical results")):"No backtest loaded";
+ if(back&&back.end&&back.end!==a.date)$("#back-date").textContent+=" · separate sample date";
+ if(b){
+  $("#backtest-metrics").innerHTML=card("Annual return · net",b.ret)+card("Annual volatility",b.vol)+card("Sharpe ratio",b.sharpe,"num")+card("Maximum drawdown",b.drawdown)+card("Annual turnover",b.turnover);
+  $("#backtest-note").textContent=(back.decisions?back.decisions+" historical allocation decisions. ":"")+"Recorded historical strategy returns, not realised returns of today’s weights."+(selected==="equal"?" In the backtest, equal weight excludes BIL; today’s portfolio includes cash.":"");
+ }else{
+  $("#backtest-metrics").innerHTML='<div class="empty">'+(selected==="inverse"?"Inverse volatility was not included in the supplied walk-forward backtest.":"No historical figures have been loaded for this strategy.")+'</div>';
+  $("#backtest-note").textContent="No historical performance has been inferred from the simulation.";
+ }
+ $("#source-backtest").textContent=back?back.filename+(back.end?" · through "+back.end:""):"Not loaded";
+ $("#static-note").hidden=selected!=="static";
+ renderAbout(v,a);renderCompare(a);renderTests(v,a,back);renderSimple();
+}
+const ABOUT={
+ static:{arm:"A",sig:/arm A|\(B - A\)|\(C - A\)|\(D - A\)/,
+  obj:(b,a)=>b!=null?"Maximise expected return, subject to the loss budget (95% Expected Shortfall at most "+fmt(b,"pct",1)+") and your position limits.":"Minimise 95% Expected Shortfall, subject to the return target and your position limits.",
+  diff:"Uses one set of long-run returns and risks (a single regime), so it does not react to the current regime. It is the only portfolio built to use the whole loss allowance.",
+  est:"Long-run expected returns (see Return source) and the full-history covariance of returns.",bound:"Bound by the loss budget, position limits and equity cap."},
+ regime:{arm:"D",sig:/Full regime model|D - B|\(D - A\)/,
+  obj:(b,a)=>b!=null?"Same objective as Static (A): maximise expected return within the loss budget and limits.":"Same objective as Static (A): minimise Expected Shortfall for the return target.",
+  diff:"Returns, volatilities and correlations depend on the market regime (Expansion, Slowdown, Stress, Recovery), weighted by today’s regime probabilities. The walk-forward test checks whether that adds value.",
+  est:"Regime-specific expected returns and covariances, shrunk toward the long-run estimates, from a four-state regime model fitted to history.",bound:"Bound by the loss budget, position limits and equity cap."},
+ "6040":{arm:"60/40",sig:/60\/40/,obj:()=>"No optimisation: hold 60% S&P 500 (SPY) and 40% 7–10 year Treasuries (IEF), rebalanced.",
+  diff:"The conventional reference. Any optimised portfolio should beat it after costs to justify its complexity.",est:"None: fixed weights.",bound:"Not bound by the loss budget or by the position limits."},
+ strategic:{arm:"Strategic reference",sig:/strategic reference/i,obj:()=>"Hold fixed long-run policy weights set in the model.",
+  diff:"A neutral multi-asset reference that does not respond to current conditions.",est:"None: fixed weights. They also anchor the equilibrium prior used by the history method.",bound:"Not bound by the loss budget."},
+ policy:{arm:"Policy (limits-compliant)",sig:/policy/i,obj:()=>"No optimisation: hold fixed weights of 60% S&P 500, 20% 7–10 year Treasuries and 20% inflation-linked bonds.",
+  diff:"A limits-compliant benchmark. In the walk-forward test it was hard to beat on risk-adjusted return, so any optimised portfolio should be judged against it, not only against 60/40.",est:"None: fixed weights.",bound:"Respects the position limits; not bound by the loss budget."},
+ maxsharpe:{arm:"Mean-variance (historical)",sig:/historical mean-variance/i,obj:()=>"Maximise the Sharpe ratio (excess return per unit of volatility) using classical mean-variance optimisation.",
+  diff:"Uses historical average returns and covariance only, with no forward-looking views, within the position limits. The walk-forward table also shows a version with the model’s own estimates (G).",est:"Historical average returns and the full-history covariance (re-estimated on an expanding window in the backtest).",bound:"Bound by the position limits; not by the loss budget."},
+ inverse:{arm:null,sig:null,obj:()=>"Weight the risky assets in inverse proportion to their volatility, subject to maximum weights.",
+  diff:"Simple risk-based weighting; needs no return forecasts. Cash gets no weight.",est:"Volatility only.",bound:"Capped by the maximum weights; not bound by the loss budget. Not included in the walk-forward test."},
+ equal:{arm:"Equal weight (risky assets)",sig:null,obj:()=>"Hold every instrument at the same weight (1/N), cash included.",
+  diff:"The naive diversification reference. In the walk-forward test it covers the risky assets only (no cash).",est:"None: fixed weights.",bound:"Not bound by the loss budget or position limits."}};
+function armOf(s,arms){const m=s.back;return m&&arms?arms.find(x=>m.test(x.label)):null}
+function renderAbout(v,a){
+ const ab=ABOUT[selected]||{};const budget=Number.isFinite(a.lossBudget)?a.lossBudget:null;
+ $("#about-sub").textContent="What it is built to do and how it differs from the others";
+ const rows=[["Objective",ab.obj?ab.obj(budget,a):v.s.desc],["How it differs",ab.diff||""],["Estimates used",ab.est||""],["Constraints",ab.bound||""],
+  ["Return source",a.returnSource||"Not recorded in this workbook"],["Walk-forward arm",ab.arm?(ab.arm.length<3?"Arm "+ab.arm:ab.arm):"Not tested"]];
+ $("#about-body").innerHTML=rows.map(([k,t])=>'<dt>'+esc(k)+'</dt><dd>'+esc(t)+'</dd>').join("");
+}
+function renderCompare(a){
+ const ids=STRATEGIES.filter(s=>a.strategies[s.id]),budget=Number.isFinite(a.lossBudget)?a.lossBudget:null;
+ const rows=ids.map(s=>{const m=a.strategies[s.id].metrics,w=a.strategies[s.id].weights||[];let bi=0;w.forEach((x,i)=>{if(x>w[bi])bi=i});
+  const top=a.assets&&a.assets[bi]?a.assets[bi].ticker+" "+fmt(w[bi],"pct",0):"";
+  const bound=s.id==="static"||s.id==="regime";
+  const bud=budget==null?"":bound?(m.es<=budget+5e-4?"Within budget":"Above budget"):"Not bound";
+  return '<tr data-id="'+s.id+'"'+(s.id===selected?' class="sel"':'')+'><td>'+esc(s.name)+'</td><td class="number">'+fmt(m.ret)+'</td><td class="number">'+fmt(m.vol)+'</td><td class="number">'+m.sharpe.toFixed(2)+'</td><td class="number">'+fmt(m.es)+'</td><td>'+bud+'</td><td class="number">'+(m.lossProb!=null?fmt(m.lossProb):"")+'</td><td>'+esc(top)+'</td></tr>'}).join("");
+ $("#compare-body").innerHTML='<table class="cmp"><thead><tr><th>Strategy</th><th class="number">Expected return</th><th class="number">Volatility</th><th class="number">Sharpe</th><th class="number">Expected Shortfall 95%</th><th>Loss budget'+(budget!=null?' ('+fmt(budget,"pct",1)+')':'')+'</th><th class="number">Probability of a loss</th><th>Largest position</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ $("#compare-body").querySelectorAll("tbody tr").forEach(tr=>tr.addEventListener("click",()=>{const sel=$("#strategy");sel.value=tr.dataset.id;sel.dispatchEvent(new Event("change"))}));
+}
+function renderTests(v,a,back){
+ const m=v.s&&a.strategies[selected].metrics,budget=Number.isFinite(a.lossBudget)?a.lossBudget:null,bound=selected==="static"||selected==="regime",rows=[];
+ const chk=(ok,t)=>rows.push('<tr><td class="'+(ok?"ok":"no")+'">'+(ok?"✓":"!")+'</td><td>'+esc(t)+'</td></tr>');
+ chk(Math.abs(v.total-1)<1e-4,"Weights sum to 100% ("+fmt(v.total)+")");
+ const lim=v.violations.filter(x=>!/^Total equities/.test(x));chk(!lim.length,lim.length?"Outside position limits: "+lim.join("; "):"Every position is within its minimum and maximum");
+ const eq=v.violations.find(x=>/^Total equities/.test(x));chk(!eq,eq?eq:"Total equities within the "+fmt(a.equityCap,"pct",0)+" cap");
+ if(budget!=null){const met=m.es<=budget+5e-4;if(bound)chk(met&&!(selected==="static"&&a.banner),met?"Expected Shortfall "+fmt(m.es)+" is within the "+fmt(budget,"pct",1)+" loss budget":"Expected Shortfall "+fmt(m.es)+" is above the "+fmt(budget,"pct",1)+" loss budget");else rows.push('<tr><td></td><td>Not bound by the loss budget: Expected Shortfall is '+esc(fmt(m.es))+' against a budget of '+esc(fmt(budget,"pct",1))+'</td></tr>')}
+ chk(m.ret>a.riskFree,"Expected return "+fmt(m.ret)+(m.ret>a.riskFree?" is above":" is not above")+" the cash yield of "+fmt(a.riskFree));
+ $("#checks-body").innerHTML='<table class="chk"><tbody>'+rows.join("")+'</tbody></table>';let h='';
+ const au=a.auditChecks;
+ h+='<h3>Model checks (made when the workbook was built)</h3>';
+ if(au){h+='<p class="lead">'+au.total+' checks: <b>'+au.pass+' passed</b>, '+au.note+' with a note, '+au.fail+' failed. They cover weights, limits, data dates, optimiser results, the loss budget, and plausibility of the expected returns.</p>';
+  if(au.flagged&&au.flagged.length)h+='<table class="chk"><tbody>'+au.flagged.map(x=>'<tr><td class="'+(x.result==="FAIL"?"no":"")+'">'+(x.result==="FAIL"?"✗":"•")+'</td><td><b>'+esc(x.result)+':</b> '+esc(x.name)+'<br><span class="sub">'+esc(x.detail)+'</span></td></tr>').join("")+'</tbody></table>'}
+ else h+='<p class="lead">Not available in this data file.</p>';
+ h+='<h3>Walk-forward test (out of sample)</h3>';
+ h+='<div class="notice caution" style="margin:6px 0 10px"><b>How this connects to the upper part.</b> The highlighted row is the same method as the selected strategy, run on its past weights, so it is evidence about the method and not a track record of today’s weights. Sharpe ratios differ because the forward figure uses today’s cash yield ('+esc(fmt(a.riskFree))+') while the backtest covers years when cash paid close to zero.</div>';
+ const arm=back&&armOf(v.s,back.arms);
+ if(!back)h+='<p class="lead">No backtest has been loaded.</p>';
+ else{h+='<p class="lead">At each of '+esc(back.decisions||"many")+' dates the model is rebuilt using only data available then, held for the next 13 weeks and charged 10 bp per unit of turnover. Period '+esc(back.start||"")+' to '+esc(back.end||"")+'. This tests the method, not today’s exact weights.</p>';
+  const arms=back.arms||[];
+  if(arms.length){const rank=arm?[...arms].sort((x,y)=>y.sharpe-x.sharpe).findIndex(x=>x===arm)+1:0;
+   if(arm)h+='<p class="lead"><b>'+esc(arm.label)+'</b>: Sharpe '+arm.sharpe.toFixed(2)+', ranked '+rank+' of '+arms.length+' by Sharpe; return '+fmt(arm.ret)+', volatility '+fmt(arm.vol)+', maximum drawdown '+fmt(arm.drawdown)+'.</p>';
+   h+='<table><thead><tr><th>Portfolio in the test</th><th class="number">Return</th><th class="number">Volatility</th><th class="number">Sharpe</th><th class="number">Max drawdown</th></tr></thead><tbody>'+arms.map(x=>'<tr'+(x===arm?' class="sel"':'')+'><td>'+esc(x.label)+'</td><td class="number">'+fmt(x.ret)+'</td><td class="number">'+fmt(x.vol)+'</td><td class="number">'+x.sharpe.toFixed(2)+'</td><td class="number">'+fmt(x.drawdown)+'</td></tr>').join("")+'</tbody></table>';}
+  const sg=(back.significance||[]),ab=ABOUT[selected]||{},rel=sg;
+  h+='<p class="lead" style="margin-top:10px"><b>Is the difference real?</b> Paired block-bootstrap of weekly returns. “Adjusted” allows for the '+(sg.length||"several")+' comparisons made.</p>';
+  if(rel.length)h+='<table class="sig"><thead><tr><th>Comparison</th><th class="number">Sharpe difference</th><th class="number">95% interval</th><th>Unadjusted</th><th>After adjustment</th></tr></thead><tbody>'+rel.map(x=>'<tr'+(ab.sig&&ab.sig.test(x.name)?' class="rel"':'')+'><td>'+esc(x.name)+'</td><td class="number">'+(x.sharpeDiff>=0?"+":"")+x.sharpeDiff.toFixed(2)+'</td><td class="number">'+(x.sharpeLo!=null?x.sharpeLo.toFixed(2)+" to "+x.sharpeHi.toFixed(2):"")+'</td><td>'+esc(x.verdict)+'</td><td>'+esc(x.adjVerdict)+(x.holm!=null?' (p '+x.holm.toFixed(2)+')':'')+'</td></tr>').join("")+'</tbody></table>';
+  else h+='<p class="lead">'+(ab.sig?'No comparison involving this portfolio is in the test file.':'This portfolio was not one of the statistically tested comparisons.')+'</p>';
+  h+='<p class="lead" style="margin-top:8px">Caution: the sample (about 14 years) was a long bull market, so only large Sharpe differences can be detected, and the same history was used to choose the model design. A difference whose interval contains zero cannot be separated from luck.</p>';}
+ $("#tests-body").innerHTML=h;
+}
+function buildSelector(){
+ const sel=$("#strategy"),ok=STRATEGIES.filter(s=>DATA.allocation.strategies[s.id]);
+ if(!ok.some(s=>s.id===selected))selected="static";
+ sel.innerHTML=ok.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join("");sel.value=selected;
+}
+function wire(){
+ const selector=$("#strategy");
+ buildSelector();
+ selector.addEventListener("change",()=>{selected=selector.value;renderStrategy()});
+ $("#showZero").addEventListener("change",renderStrategy);
+ $("#import-allocation").addEventListener("click",()=>$("#allocation-file").click());
+ $("#import-backtest").addEventListener("click",()=>$("#backtest-file").click());
+ $("#allocation-file").addEventListener("change",e=>importFile(e.target,"allocation"));
+ $("#backtest-file").addEventListener("change",e=>importFile(e.target,"backtest"));
+ $("#save-html").addEventListener("click",saveSnapshot);
+ $("#print").addEventListener("click",()=>window.print());
+ document.querySelectorAll("#viewseg button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.v)));
+ $("#refresh-data").addEventListener("click",()=>refreshData());
+ $("#connect-source").addEventListener("click",connectSource);
+ $("#disconnect-source").addEventListener("click",disconnectSource);
+ $("#export-json").addEventListener("click",exportJSON);
+ $("#source-url").value=sourceUrl;
+ renderStrategy();renderConnection();setBusy();
+}
+function setStatus(msg,kind=""){const el=$("#status");el.textContent=msg;el.className="status"+(kind?" "+kind:"");}
+async function importFile(input,kind){
+ if(!input.files?.length||busy||refreshing)return;
+ const file=input.files[0];busy=true;setBusy();
+ setStatus("Reading "+file.name+"…");
+ try{
+  const wb=await readWorkbook(await file.arrayBuffer(),kind==="allocation"?["Dashboard","Allocations","Inputs & Method"]:["Summary"]);
+  const next=kind==="allocation"?extractAllocation(wb,file.name):extractBacktest(wb,file.name);
+  if(kind==="allocation"&&next.date<DATA.allocation.date)fail("Workbook is older than the displayed snapshot.");
+  if(kind==="backtest"&&(!validDate(next.end)||next.end>DATA.allocation.date||DATA.backtest?.end>next.end))fail("Backtest is older than the displayed backtest or newer than the allocation. Import the latest allocation first.");
+  DATA={...DATA,[kind]:next,publishedAt:null};lastChecked=null;
+  buildSelector();renderStrategy();renderConnection();setStatus("Updated locally from "+file.name+". Export portfolio JSON to publish, or save an offline HTML snapshot.","success");
+ }catch(e){setStatus("Import not applied: "+e.message,"error")}
+ finally{input.value="";busy=false;setBusy();}
+}
+function snapshotJSON(){return JSON.stringify({...DATA,selected,sourceUrl}).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029")}
+function saveSnapshot(){
+ if(sourceUrl&&!lastChecked){setStatus("The online source has not been verified. Connect successfully before saving the configured HTML, or disconnect to save an offline copy.","error");return;}
+ const copy=document.documentElement.cloneNode(true);
+ copy.querySelector("#initial-data").textContent=snapshotJSON();
+ copy.querySelector("#status").textContent="Opening saved portfolio snapshot…";
+ copy.querySelector("#status").className="status";
+ copy.querySelector("#setup").removeAttribute("open");
+ copy.querySelector("#source-url").removeAttribute("value");
+ downloadBlob("<!DOCTYPE html>\n"+copy.outerHTML,"text/html;charset=utf-8","Asset_Allocation_Dashboard.html");
+ setStatus(sourceUrl?"Configured dashboard saved. The reader can check the published results when opening it or pressing Refresh.":"Offline dashboard saved. Connect a data source to enable remote refresh.","success");
+}
+function start(){
+ DATA=JSON.parse($("#initial-data").textContent);selected=STRATEGIES.some(s=>s.id===DATA.selected)?DATA.selected:"static";
+ try{sourceUrl=DATA.sourceUrl?remoteUrl(DATA.sourceUrl):""}catch(e){sourceUrl=""}
+ if(sourceUrl)loadCache();
+ const checkbox=$("#showZero");checkbox.checked=false;
+ wire();setView(location.hash==="#research"?"research":"simple");
+ if(sourceUrl)refreshData(true);else setStatus("Saved workbook snapshot. Connect a data source once to enable remote refresh.");
+ setInterval(()=>{if(sourceUrl&&!document.hidden)refreshData(true)},15*60*1000);
+}
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",start);
+</script>
+
+</body></html>
