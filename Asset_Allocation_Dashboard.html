@@ -371,10 +371,10 @@ function renderSimple(){
  }
  const pr=Array.isArray(a.prospective)?a.prospective:[],rec=pr.find(r=>/matches/i.test(r.status||""))||pr[0];
  h+='<section class="sec"><h2>Performance since the method was frozen</h2><p class="lead">Out-of-sample record: results after the method was fixed, so they cannot be improved by hindsight.</p>';
- if(rec&&Number.isFinite(rec.weeks)){const early=rec.weeks<13;
+ if(rec&&Number.isFinite(rec.weeks)&&rec.weeks>0){const early=rec.weeks<13;
   h+='<div class="frz">'+card("This portfolio",rec.headline,"pct","Since "+rec.recorded)+(pol?card("60/20/20 policy",rec.policy,"pct","Same period"):"")+card("60/40",rec.sixty,"pct","Same period")+card("Weeks elapsed",rec.weeks,"num","Record starts "+rec.recorded)+'</div>'
    +'<div class="verdict note">'+(early?"Too early to judge: only "+rec.weeks.toFixed(1)+" weeks of out-of-sample record, and a few weeks say little about a method. A fair reading needs at least a year.":esc(rec.reading||""))+'</div>';
- }else h+='<div class="verdict note">No out-of-sample record yet. It builds up as the model is updated each week.</div>';
+ }else{const lastr=pr.length?pr[pr.length-1]:null;h+='<div class="verdict note">'+(pr.length?"The record has started (first entry "+esc(String(pr[0].recorded))+") but no full week has elapsed yet. "+((lastr&&/^Not started/i.test(lastr.reading||""))?esc(lastr.reading)+".":"Measurement begins with the first price after the record date."):"No out-of-sample record yet. It builds up as the model is updated each week.")+'</div>';}
  h+='</section>'+hr+'<p class="small">Allocation: '+esc(a.filename)+' · data to '+esc(a.date)+(a.modelVersion?' · '+esc(a.modelVersion):'')+'. Sources: Yahoo Finance prices, FRED yields, Damodaran return estimates. Switch to <b>Research view</b> for the full strategy comparison, statistical tests, audit checks and methodology.</p>';
  box.innerHTML=h;
  }catch(e){box.innerHTML='<div class="notice caution">The simple view could not be drawn ('+esc(e.message)+'). Use the Research view.</div>';}
