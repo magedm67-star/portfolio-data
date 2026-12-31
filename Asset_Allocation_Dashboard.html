@@ -64,6 +64,8 @@ body.simple .status:not(.error){display:none}
 .sv .verdict.note{background:#f3f7f8;border-left-color:#9fb4bd;color:var(--ink)}
 .sv .conc .brow{grid-template-columns:60px minmax(0,1fr) 205px}.sv .twobar{display:flex;flex-direction:column;gap:3px}.sv .twobar .bt{height:9px}
 .sv .small{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.sv .rrow{display:grid;grid-template-columns:44px minmax(0,1fr) 128px;gap:8px;align-items:center;font-size:12px;margin:7px 0}.sv .rtrack{position:relative;height:14px;background:#e9eff1;border-radius:3px}.sv .rbar{position:absolute;top:0;bottom:0;background:#9fd0c7;border-radius:3px}.sv .rtick{position:absolute;top:-3px;bottom:-3px;width:3px;background:#17493f;border-radius:1px;text-decoration:none}.sv .rtxt{text-align:right;font-variant-numeric:tabular-nums}.sv .rtxt small{display:block;color:var(--muted);font-size:10.5px}
+@media print{body.simple .sv .rob{break-inside:avoid;break-before:page}body.simple .sv .rrow{margin:3px 0}}
 .sv .frz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
 @media(max-width:850px){.sv .grid2{grid-template-columns:1fr}.sv .alloc{grid-template-columns:120px 1fr}.sv .alloc svg{width:120px;height:120px}.sv .frz{grid-template-columns:1fr 1fr}.sv .brow{grid-template-columns:110px minmax(0,1fr) 56px}}
 @media print{body.simple .sharpebars{display:none}body.simple .sv .conc .brow{margin:2px 0}body.simple .sv .lead{font-size:10.5px}body.simple{font-size:10.5px}body.simple .sv .lead{margin-bottom:5px}body.simple .sv .grid2{margin-top:8px;gap:8px}body.simple .sv .panel{padding:10px}body.simple .sv .verdict{margin-top:6px;padding:7px 10px;font-size:11.5px}body.simple .sv .small{margin-top:4px;font-size:10px}body.simple .kpi-grid{margin-bottom:6px}body.simple .metric-card{padding:8px 11px}body.simple .sv .disc{padding:6px 10px;font-size:11px}body.simple .sv td{padding:5px 4px}body.simple .sv .frz{margin-top:4px}body.simple .footer{display:none}body.simple .sv .sec{margin-top:10px;break-inside:avoid}body.simple .sv .panel,body.simple .sv .metric-card{break-inside:avoid;box-shadow:none}body.simple .metric-value{font-size:23px}body.simple h1{font-size:22px}body.simple .top{margin-bottom:5px}body.simple .sv .brow{margin:4px 0}body.simple .sv .alloc svg{width:120px;height:120px}body.simple .sv .alloc{grid-template-columns:120px 1fr}}
@@ -330,13 +332,50 @@ function renderSimple(){
    +rsk.sort((x,y)=>y.share-x.share).map(x=>'<div class="brow"><b style="text-align:left">'+esc(x.ticker)+'</b><span class="twobar"><span class="bt"><i class="alt" style="width:'+(x.weight/mx2*100).toFixed(1)+'%"></i></span><span class="bt"><i style="width:'+(x.share/mx2*100).toFixed(1)+'%"></i></span></span><span>'+p1(x.weight)+' capital · '+p1(x.share)+' risk</span></div>').join("")
    +'<p class="small">Grey bar: share of capital. Green bar: share of the portfolio’s risk (contribution to variance in the simulation).</p><div class="verdict note">'+esc(top.ticker+" is "+p1(top.weight)+" of the capital but "+p1(top.share)+" of the risk. A portfolio can look diversified by holdings and still depend on one asset.")+'</div></div></section>';
  }
+ let hr="";
+ const rb=a.robustness;
+ if(rb&&Array.isArray(rb.weights)&&rb.weights.length){
+  const tcard=(l,v,f)=>'<div class="metric-card"><div class="metric-label">'+esc(l)+'</div><div class="metric-value">'+esc(v)+'</div>'+(f?'<div class="metric-foot">'+esc(f)+'</div>':'')+'</div>';
+  const stale=rb.asof&&a.date&&rb.asof!==a.date,W=[...rb.weights].sort((x,y)=>y.today-x.today||y.p90-x.p90),sc=Math.max(0.1,...W.map(x=>Math.max(x.p90,x.today)))*1.05;
+  const F=rb.fixed||{},gc=(Array.isArray(rb.goldCurve)?rb.goldCurve:[]).filter(x=>Number.isFinite(x.goldReturn)&&Number.isFinite(x.goldWeight)).sort((x,y)=>x.goldReturn-y.goldReturn),pc=x=>(x*100).toFixed(0)+"%",pc1=x=>(x*100).toFixed(1)+"%";
+  hr+='<section class="sec rob"><h2>How much does the allocation depend on the assumptions?</h2><p class="lead">The optimiser needs an expected return for every holding, and those are uncertain. This test re-ran it '+esc(String(rb.draws))+' times with plausible errors in the expected returns (equity premium, interest-rate view, credit, gold, commodities) and recorded the weights it chose.</p>'
+   +(stale?'<div class="notice caution">This test was run on market data of '+esc(rb.asof)+', not '+esc(a.date)+'. Re-run the robustness test to refresh it.</div>':'')
+   +'<div class="grid2"><section class="panel"><div class="panel-head"><h2>Weight range by holding</h2><span class="tag">Middle 80% of scenarios</span></div>'
+   +W.map(x=>'<div class="rrow"><b>'+esc(x.ticker)+'</b><span class="rtrack"><i class="rbar" style="left:'+(x.p10/sc*100).toFixed(1)+'%;width:'+Math.max(0.8,(x.p90-x.p10)/sc*100).toFixed(1)+'%"></i><u class="rtick" style="left:calc('+(x.today/sc*100).toFixed(1)+'% - 1px)"></u></span><span class="rtxt"><b>'+pc1(x.today)+'</b> today<small>range '+pc(x.p10)+" to "+pc(x.p90)+'</small></span></div>').join("")
+   +'<p class="small">Dark tick: weight today. Green bar: range of weights chosen when the expected returns change.</p></section>';
+  if(gc.length>1){
+   const GW=340,GH=214,ml=40,mr=12,mt=12,mb=30,x0=gc[0].goldReturn,x1=gc[gc.length-1].goldReturn,ym=Math.max(0.2,...gc.map(p=>p.goldWeight))*1.08,X=v=>ml+(v-x0)/(x1-x0)*(GW-ml-mr),Y=v=>mt+(1-v/ym)*(GH-mt-mb);
+   const gn=Number.isFinite(rb.goldNow)?rb.goldNow:null;
+   let svg='<svg viewBox="0 0 '+GW+' '+GH+'" role="img" aria-label="Gold weight against its assumed return" style="width:100%;height:auto">';
+   [0,ym/2,ym].forEach(t=>{svg+='<line x1="'+ml+'" x2="'+(GW-mr)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'" stroke="#e3ebee"/><text x="'+(ml-5)+'" y="'+(Y(t)+3).toFixed(1)+'" font-size="9" text-anchor="end" fill="#667a85">'+pc(t)+'</text>'});
+   svg+='<polyline fill="none" stroke="#1d8a7c" stroke-width="2.2" points="'+gc.map(p=>X(p.goldReturn).toFixed(1)+","+Y(p.goldWeight).toFixed(1)).join(" ")+'"/>'+gc.map(p=>'<circle cx="'+X(p.goldReturn).toFixed(1)+'" cy="'+Y(p.goldWeight).toFixed(1)+'" r="2.6" fill="#1d8a7c"/><text x="'+X(p.goldReturn).toFixed(1)+'" y="'+(GH-20)+'" font-size="9" text-anchor="middle" fill="#667a85">'+pc(p.goldReturn)+'</text>').join("");
+   if(gn!==null&&gn>=x0&&gn<=x1){svg+='<line x1="'+X(gn).toFixed(1)+'" x2="'+X(gn).toFixed(1)+'" y1="'+mt+'" y2="'+(GH-mb)+'" stroke="#17493f" stroke-dasharray="4 3"/><text x="'+(X(gn)+4).toFixed(1)+'" y="'+(mt+9)+'" font-size="9" fill="#17493f">model today '+pc1(gn)+'</text>'}
+   svg+='<text x="'+((ml+GW-mr)/2)+'" y="'+(GH-4)+'" font-size="9" text-anchor="middle" fill="#667a85">Assumed yearly return on gold</text></svg>';
+   hr+='<section class="panel"><div class="panel-head"><h2>Gold weight against its assumed return</h2><span class="tag">Everything else unchanged</span></div>'+svg+'<p class="small">The portfolio is re-optimised at each assumed gold return.</p></section>';
+  }
+  hr+='</div><div class="kpi-grid" style="margin-top:12px">'
+   +(rb.realloc?tcard("Typical reallocation",pc(rb.realloc.median),"of the capital sits in different holdings (about "+pc(rb.realloc.p90)+" in the more extreme cases)"):"")
+   +(F.sharpe?tcard("Return per unit of risk if weights stay fixed",F.sharpe.worst.toFixed(2)+" to "+F.sharpe.best.toFixed(2),"Middle 80% of scenarios; median "+F.sharpe.median.toFixed(2)+", base case "+F.sharpe.base.toFixed(2)):"")
+   +(Number.isFinite(rb.breach)?tcard("Scenarios above the loss limit",pc(rb.breach),"Share of the tested scenarios, not a probability"):"")
+   +(rb.regret?tcard("Gain from re-optimising",pc1(rb.regret.median),"Extra expected return at the median, against an expected premium over cash of "+pc1(rb.regret.premium)):"")+'</div>';
+  let vt="";
+  if(gc.length>1&&Number.isFinite(rb.goldNow)){
+   const near=t=>gc.reduce((b,p)=>Math.abs(p.goldReturn-t)<Math.abs(b.goldReturn-t)?p:b),lo=near(rb.goldNow-0.01),hi=near(rb.goldNow+0.01),G=W.find(x=>x.ticker==="GLD");
+   const sl=(hi.goldReturn>lo.goldReturn)?(hi.goldWeight-lo.goldWeight)/((hi.goldReturn-lo.goldReturn)*100)*100:0;
+   if(G&&sl>=1)vt+="Gold is the clearest case: at the model’s assumed return of "+pc1(rb.goldNow)+" it holds "+pc(G.today)+", and each extra percentage point of assumed return adds roughly "+sl.toFixed(0)+" points of weight. That assumption has not been independently validated. ";
+  }
+  const all=W.filter(x=>x.held>=0.995).map(x=>x.ticker);
+  vt+=(all.length?"Only "+all.join(", ")+" appear"+(all.length===1?"s":"")+" in every scenario, which may simply reflect a minimum-weight limit rather than conviction. ":"No holding appears in every scenario. ");
+  if(F.ret&&F.ret.worst!=null)vt+="If today’s weights are simply kept, the expected return ranges from "+pc1(F.ret.worst)+" to "+pc1(F.ret.best)+" across the tested scenarios.";
+  hr+='<div class="verdict">'+esc(vt)+'</div><p class="small">Allocation sensitivity is not the same as portfolio risk: weights can swing a lot while the portfolio’s expected outcome moves much less. The ranges depend on the size of the errors assumed (they are not statistical confidence intervals) and volatilities and correlations were held fixed. Model output for illustration, not advice.</p></section>';
+ }
  const pr=Array.isArray(a.prospective)?a.prospective:[],rec=pr.find(r=>/matches/i.test(r.status||""))||pr[0];
  h+='<section class="sec"><h2>Performance since the method was frozen</h2><p class="lead">Out-of-sample record: results after the method was fixed, so they cannot be improved by hindsight.</p>';
  if(rec&&Number.isFinite(rec.weeks)){const early=rec.weeks<13;
   h+='<div class="frz">'+card("This portfolio",rec.headline,"pct","Since "+rec.recorded)+(pol?card("60/20/20 policy",rec.policy,"pct","Same period"):"")+card("60/40",rec.sixty,"pct","Same period")+card("Weeks elapsed",rec.weeks,"num","Record starts "+rec.recorded)+'</div>'
    +'<div class="verdict note">'+(early?"Too early to judge: only "+rec.weeks.toFixed(1)+" weeks of out-of-sample record, and a few weeks say little about a method. A fair reading needs at least a year.":esc(rec.reading||""))+'</div>';
  }else h+='<div class="verdict note">No out-of-sample record yet. It builds up as the model is updated each week.</div>';
- h+='</section><p class="small">Allocation: '+esc(a.filename)+' · data to '+esc(a.date)+(a.modelVersion?' · '+esc(a.modelVersion):'')+'. Sources: Yahoo Finance prices, FRED yields, Damodaran return estimates. Switch to <b>Research view</b> for the full strategy comparison, statistical tests, audit checks and methodology.</p>';
+ h+='</section>'+hr+'<p class="small">Allocation: '+esc(a.filename)+' · data to '+esc(a.date)+(a.modelVersion?' · '+esc(a.modelVersion):'')+'. Sources: Yahoo Finance prices, FRED yields, Damodaran return estimates. Switch to <b>Research view</b> for the full strategy comparison, statistical tests, audit checks and methodology.</p>';
  box.innerHTML=h;
  }catch(e){box.innerHTML='<div class="notice caution">The simple view could not be drawn ('+esc(e.message)+'). Use the Research view.</div>';}
 }
