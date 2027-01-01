@@ -134,7 +134,7 @@ body.v-risk .r2{display:none!important}body.v-evidence .r1{display:none!importan
 <section class="panel about rs r1" id="about-panel"><div class="panel-head"><div><h2>About this portfolio</h2><p class="sub" id="about-sub"></p></div></div><dl id="about-body"></dl></section>
 <div class="sv rs r1" id="cma-body"></div><div class="sv rs r1" id="rc-body"></div>
 <section class="panel rs r1" id="compare-panel" style="margin-top:12px"><div class="panel-head"><div><h2>All strategies compared (forward estimates)</h2><p class="sub">Same simulation and the same metrics for every strategy. Click a row to select it.</p></div></div><div style="overflow-x:auto" id="compare-body"></div></section>
-<div class="sv rs r1" id="rob-body"></div><div class="sv rs r1" id="stress-body"></div>
+<div class="sv rs r1" id="rob-body"></div><div class="sv rs r1" id="stress-body"></div><div class="sv rs r1" id="risk-body"></div>
 <section class="panel tests rs r1" id="checks-panel" style="margin-top:12px"><div class="panel-head"><div><h2>Checks on the selected weights</h2><p class="sub">Made in this page, on today’s weights</p></div></div><div id="checks-body"></div></section>
 <div class="sv rs r2" id="find-body"></div>
 <div class="band hist rs r2"><b>HISTORY · WALK-FORWARD SIMULATION OF THE METHODS</b><br>The simulations on this tab are <b>historical</b>: the model was rebuilt at past dates using only the data available then. The audit checks and the record since the freeze are the exceptions. It tests the <b>methods</b>, not today’s weights. The tests cover all strategies and benchmarks; the method behind the selected strategy is highlighted.</div>
@@ -447,6 +447,48 @@ function renderStress(a){
   +'<p class="sub2">The no-shock row is the weighted expected return before any shock (the blended-return basis), not the simulated 12-month figure shown on the overview. '+esc(st.note||"")+' Shock sizes are simple illustrations, not forecasts.</p></details></section>';
  box.innerHTML=h;
 }
+function renderRisk(a){
+ const box=$("#risk-body");if(!box)return;const k=a.risk;
+ if(!k||!Array.isArray(k.estimators)||!k.estimators.length||!k.modelled||!k.historical){box.innerHTML="";return}
+ const P=x=>Number.isFinite(x)?(x*100).toFixed(1)+"%":"–",P2=x=>Number.isFinite(x)?(x*100).toFixed(2)+"%":"–",PP=x=>Number.isFinite(x)?(x>=0?"+":"")+(x*100).toFixed(1)+" pp":"–",C2=x=>Number.isFinite(x)?x.toFixed(2):"–";
+ const stale=k.asof&&a.date&&k.asof!==a.date,m=k.modelled,h=k.historical,bud=k.budget,rg=k.regimes||[];
+ const T=(hd,rows,cls)=>'<div class="tw"><table class="tbl"><thead><tr>'+hd.map((x,i)=>'<th'+(i?' class="number"':'')+'>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>'<td'+(i?' class="number"':'')+'>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+ let o='<section class="panel" style="margin-top:12px"><details class="cma" open><summary>How expected risk is estimated, and how it compares with history</summary>';
+ if(stale)o+='<div class="notice caution">This risk check was run on market data of '+esc(k.asof)+', not '+esc(a.date)+'. Re-run the risk check to refresh it.</div>';
+ o+='<p class="lead">The risk figures on this page come from a simulation, not from a single historical number. Weekly returns since 2007 are sorted into four market regimes (Expansion, Slowdown, Stress, Recovery). Each regime has its own volatilities and correlations. The model simulates 4,000 possible years, starting from today’s regime probabilities, and reads the outcomes off the simulated paths.</p>';
+ o+='<div class="flow" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0">'+["Weekly history since 2007","Four market regimes","Volatility and correlation in each regime","4,000 simulated years","Volatility, Expected Shortfall, Value at Risk"].map(x=>'<span class="chip" style="border:1px solid #c9d2e3;border-radius:8px;padding:6px 10px;background:#f5f7fb">'+esc(x)+'</span>').join('<span>→</span>')+'</div>';
+ o+='<p class="sub2"><b>Expected Shortfall (95%)</b> is the average loss in the worst 5% of simulated years, about 200 of the 4,000 paths. The optimiser’s loss budget is applied on a buy-and-hold basis; the figures shown on the overview are for weights rebalanced weekly. A risk share is a share of portfolio variance, not a share of crisis losses.</p>';
+ o+='<h4 style="margin:14px 0 4px">1. Modelled risk against history (today’s weights)</h4>';
+ o+=T(["Measure","Modelled","Historical"],[["Annual volatility",P(m.vol),P(h.vol_full)],["12-month Expected Shortfall (95%)",P(m.es),P(h.es12)+(h.es12_post2012!=null?" ("+P(h.es12_post2012)+" since mid-2012)":"")],["12-month Value at Risk (95%)",P(m.var),P(h.var12)],["Volatility, last 1 / 3 / 5 years","–",[h.vol_1y,h.vol_3y,h.vol_5y].map(P).join(" / ")],["Worst 12 months / worst fall from a peak","–",P(h.worst12)+" / "+P(h.worst_dd)]]);
+ o+='<p class="sub2">Historical figures apply today’s weights to '+esc(String(h.weeks))+' weeks of past returns ('+esc(h.start)+' to '+esc(h.end)+'; '+esc(String(h.windows))+' overlapping 12-month windows, which are not independent). They are not the strategy backtest. The simulation deliberately includes regimes that are rarer than the history average.</p>';
+ o+='<h4 style="margin:14px 0 4px">2. Volatility and correlation by regime</h4>';
+ const av=Object.entries(k.asset_vol||{}).map(([t,v])=>[esc(t)].concat(v.map(P)));
+ o+=T(["Asset volatility"].concat(rg).concat(["Full history"]),av);
+ o+=T(["Correlation"].concat(rg).concat(["Full history","Last 26 wks","Last 52 wks"]),(k.corr||[]).map(c=>[esc(c.pair)].concat(c.by_regime.map(C2)).concat([C2(c.full),C2(c.rolling&&c.rolling["26"]),C2(c.rolling&&c.rolling["52"])])));
+ o+=T(["Portfolio volatility in each regime","Probability today","Volatility"],(k.regime_vol||[]).map(r=>[esc(r.regime),(r.prob_today*100).toFixed(0)+"%",P(r.portfolio_vol)]));
+ o+='<h4 style="margin:14px 0 4px">3. Would a different risk estimate change the answer?</h4><p class="sub2">Same weights, same expected returns; only the risk estimate changes. Short windows are noisy.</p>';
+ const rcn=Object.keys((k.estimators[0]||{}).rc||{});
+ o+=T(["Risk model","Volatility","Expected Shortfall","Probability of loss"].concat(rcn.map(t=>"Risk share "+t)),k.estimators.map(e=>[esc(e.label),P(e.vol),P(e.es),P(e.p_loss)].concat(rcn.map(t=>P((e.rc||{})[t])))));
+ o+='<h4 style="margin:14px 0 4px">4. If the risk assumptions are wrong (weights held fixed)</h4><p class="sub2">These are documented tests with round-number sizes, not statistical estimates. The loss budget is '+(bud==null?"not set":P(bud))+'.</p>';
+ o+=T(["Test","Volatility","Expected Shortfall","Change","Above the budget?"],(k.sensitivity||[]).map(r=>['<b>'+esc(r.label)+'</b><br><span class="sub2">'+esc(r.note||"")+'</span>',P(r.vol),P(r.es),r.label.indexOf("Base")===0?"–":PP(r.d_es),r.breach?'<b style="color:#b3261e">yes</b>':"no"]));
+ const mo=k.monitor;
+ if(mo&&Array.isArray(mo.dates)&&mo.dates.length>2){
+  const W=640,H=170,L=40,R=10,Tp=10,B=22,n=mo.dates.length,cols={"13":"#9aa7c2","26":"#3b6fb6","52":"#1f3864",ewma:"#d9822b"};
+  const chart=(series,lo,hi,ref,fmt,title)=>{const X=i=>L+i*(W-L-R)/(n-1),Y=v=>Tp+(hi-v)*(H-Tp-B)/(hi-lo);let g='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(title)+'" style="max-width:720px">';
+   for(let t=0;t<=4;t++){const v=lo+(hi-lo)*t/4;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e3e7ef"/><text x="'+(L-4)+'" y="'+(Y(v)+3)+'" font-size="9" text-anchor="end" fill="#555">'+fmt(v)+'</text>'}
+   if(ref!=null&&ref>=lo&&ref<=hi)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(ref)+'" y2="'+Y(ref)+'" stroke="#888" stroke-dasharray="4 3"/>';
+   series.forEach(s=>{const pts=s.v.map((v,i)=>v==null?null:X(i).toFixed(1)+","+Y(Math.min(hi,Math.max(lo,v))).toFixed(1)).filter(Boolean).join(" ");g+='<polyline fill="none" stroke="'+s.c+'" stroke-width="1.6" points="'+pts+'"/>'});
+   g+='<text x="'+L+'" y="'+(H-6)+'" font-size="9" fill="#555">'+esc(mo.dates[0])+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" font-size="9" text-anchor="end" fill="#555">'+esc(mo.dates[n-1])+'</text></svg>';
+   return g+'<div class="sub2" style="margin-bottom:8px">'+series.map(s=>'<span style="color:'+s.c+'">■</span> '+esc(s.n)).join(" &nbsp; ")+(ref!=null?' &nbsp; <span style="color:#888">- - -</span> full-history level':'')+'</div>'};
+  const vs=[["13","13 weeks"],["26","26 weeks"],["52","52 weeks"],["ewma","EWMA"]].filter(z=>mo.vol&&mo.vol[z[0]]).map(z=>({n:z[1],c:cols[z[0]],v:mo.vol[z[0]]}));
+  const allv=[].concat(...vs.map(s=>s.v.filter(x=>x!=null)),[mo.full_vol]),vhi=Math.ceil(Math.max(...allv)*100/2+0.5)*2/100;
+  o+='<h4 style="margin:14px 0 4px">5. Risk monitor: portfolio volatility and correlations through time</h4><p class="sub2">Volatility of today’s weights over the last '+n+' weeks. This is a monitoring view; it does not change the allocation.</p>'+chart(vs,0,vhi,mo.full_vol,x=>(x*100).toFixed(0)+"%","Rolling portfolio volatility");
+  const cs=["SPY/TLT 52w","SPY/TLT 26w"].filter(z=>mo.corr&&mo.corr[z]).map((z,i)=>({n:z.replace("/"," / ").replace("w"," weeks"),c:i?"#3b6fb6":"#1f3864",v:mo.corr[z]}));
+  if(cs.length){const pc=(k.corr||[]).find(c=>c.pair==="SPY / TLT");o+='<p class="sub2">Correlation between equities and long Treasuries (below zero = Treasuries have been cushioning equity falls).</p>'+chart(cs,-1,1,pc?pc.full:null,x=>x.toFixed(1),"Rolling SPY / TLT correlation")}
+ }
+ o+='<p class="sub2">Risk forecasting, risk budgeting and portfolio construction are separate decisions. Better risk estimates are used here for monitoring and for judging how much to trust the risk budget; the allocation still comes from the frozen method. Not investment advice.</p></details></section>';
+ box.innerHTML=o;
+}
 function renderFindings(a,bk){
  const box=$("#find-body");if(!box)return;
  const B=bk&&bk.strategies?bk.strategies:null,sg=(bk&&Array.isArray(bk.significance))?bk.significance:[],rb=a.robustness,pc=x=>(x*100).toFixed(0)+"%",pc1=x=>(x*100).toFixed(1)+"%";
@@ -455,6 +497,8 @@ function renderFindings(a,bk){
  const R=[];
  R.push(["Return estimation","Does blending forward-looking and historical return estimates help?","The frozen method (D2) averages forward-looking return assumptions with history + equilibrium estimates. Anchoring the equilibrium prior on today’s cash yield instead (D3) moved the walk-forward Sharpe ratio from 0.56 to 0.57, within run-to-run noise of about 0.02, so D2 was kept. No variant tested produced a reliable advantage over the simple policy.","Experiment workbook, reported 2026-12-31; "+per]);
  R.push(["Forecast accuracy","How good were the expected-return estimates?","Across 55 decision dates (715 asset forecasts, 52-week horizon), the frozen blend (D2) ranked assets correctly more often than not: mean rank correlation between expected and realised returns 0.33 (t-statistic 3.5; positive at 84% of dates). History + equilibrium alone scored 0.28. The blend’s squared forecast error was significantly lower than history + equilibrium alone (Holm-adjusted p 0.02) and not distinguishable from D3. In this sample equities and gold earned more than forecast and long Treasuries less. Better rankings did not translate into a portfolio that beat the simple policy (see below).","Experiment workbook, Forecast Validation sheet; 55 dates, 715 forecasts"]);
+ const rk=a.risk;if(rk&&rk.modelled&&rk.historical&&rk.sensitivity&&rk.sensitivity.length){const sm=rk.sensitivity[rk.sensitivity.length-1],b0=rk.sensitivity[0],bu=rk.budget;
+  R.push(["Risk estimation","Are the risk estimates reasonable against history, and how sensitive are they?","For today’s weights the model’s annual volatility is "+pc1(rk.modelled.vol)+" against "+pc1(rk.historical.vol_full)+" on past weekly returns, and its 12-month Expected Shortfall is "+pc1(rk.modelled.es)+(rk.historical.es12!=null?" against "+pc1(rk.historical.es12)+" historically":"")+". If volatilities, the equity-Treasury correlation and the Stress probability were all set adversely at once, Expected Shortfall would be "+pc1(sm.es)+" (base "+pc1(b0.es)+")"+(bu!=null?(sm.es>bu+0.0005?", above the "+pc1(bu)+" budget.":", still within the "+pc1(bu)+" budget."):".")+" Test sizes are round-number assumptions.","Risk check, data to "+rk.asof]);}
  const reg=sg.filter(x=>/\((B|C|D) - A\)/.test(x.name));
  R.push(["Market regimes","Does adjusting to economic and market regimes improve performance?",reg.length?"Adding regime-dependent risk, returns or both changed the walk-forward Sharpe ratio by "+reg.map(sd).join(", ")+" against the static method. "+(reg.every(x=>/cannot/i.test(x.adjVerdict||""))?"None was distinguishable from zero after adjustment.":"At least one remained distinguishable after adjustment; see the table below."):"See the comparison table below.","Walk-forward test; "+per]);
  const pol=sg.find(x=>/limits-compliant policy portfolio$/i.test(x.name)||/vs limits-compliant policy/i.test(x.name));
@@ -528,7 +572,7 @@ function renderSimple(){
  h+='<p class="small">Allocation: '+esc(a.filename)+' · data to '+esc(a.date)+(a.modelVersion?' · '+esc(a.modelVersion):'')+'. Sources: Yahoo Finance prices, FRED yields, Damodaran return estimates. See <b>Portfolio &amp; risk analysis</b> for assumptions, risk contributions and sensitivity, and <b>Historical evidence</b> for the statistical tests, audit checks and methodology.</p>';
  box.innerHTML=h;
  const gb=$("#goto-risk");if(gb)gb.addEventListener("click",()=>{setView("risk");const t=$("#rob-body");if(t)t.scrollIntoView();else window.scrollTo(0,0)});
- renderRobustPanel(a);renderRiskContrib(a,view);renderCMA(a,view,bk);renderFindings(a,bk);renderStress(a);
+ renderRobustPanel(a);renderRiskContrib(a,view);renderCMA(a,view,bk);renderFindings(a,bk);renderStress(a);renderRisk(a);
  const pb=$("#pros-body");if(pb)pb.innerHTML=prosHTML(a,pol);
  }catch(e){box.innerHTML='<div class="notice caution">The overview could not be drawn ('+esc(e.message)+'). Use the other tabs.</div>';}
 }
