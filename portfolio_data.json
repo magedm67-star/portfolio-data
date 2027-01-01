@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2027-01-01T03:44:56.345415+00:00",
+  "publishedAt": "2027-01-01T09:30:39.126490+00:00",
   "allocation": {
     "filename": "Asset Allocation.xlsx",
     "date": "2027-01-01",
@@ -910,6 +910,197 @@
         }
       ],
       "eqNote": "Equilibrium note: the equilibrium prior is the return that would justify the strategic reference portfolio at a Sharpe ratio of 0.30, added to a risk-free anchor. That anchor is the historical average cash return in the model's own sample (1.43%), not today's cash yield (4.46%). With a prior weight of 50%, the gap lowers the history + equilibrium column by roughly 1.5% and, with a forward-looking weight of 50%, the final expected return of risky assets by roughly 0.8%. This is disclosed, not changed, in the frozen methodology; a recalibrated variant is a separate research question."
+    },
+    "stress": {
+      "title": "4. Stress test of fixed weights: 12-month return if a shock arrives (no re-optimisation)",
+      "scen": [
+        "Yields +100bp (real and nominal; breakevens unchanged)",
+        "Yields -100bp",
+        "Equities -20%",
+        "Equities -20% and yields +100bp",
+        "Equities -20% and yields -100bp",
+        "Gold -10%",
+        "Gold -20%",
+        "Equities -20% and gold -20% together",
+        "Inflation shock: equities -10%, nominal yields +100bp, real yields +50bp",
+        "Credit deterioration: IG spreads +100bp, HY +300bp",
+        "Combined: equities -20%, gold -20%, yields +100bp, IG +100bp, HY +300bp"
+      ],
+      "rows": [
+        {
+          "label": "Static optimised (headline)",
+          "exp": 0.07300562346553535,
+          "vals": [
+            0.04532764683633955,
+            0.1006836000947312,
+            -0.088432840189323,
+            -0.1161108168185188,
+            -0.06075486356012718,
+            0.04607069239753079,
+            0.02864835664849807,
+            -0.1327901070063603,
+            -0.06030768385797323,
+            0.07300562346553535,
+            -0.1604680836355561
+          ]
+        },
+        {
+          "label": "Regime-aware optimised",
+          "exp": 0.07293699268447645,
+          "vals": [
+            0.06708067420052741,
+            0.0787933111684255,
+            -0.07958350739408171,
+            -0.08543982587803076,
+            -0.07372718891013268,
+            0.03460141749526462,
+            0.009804797062397966,
+            -0.1427157030161602,
+            -0.03253413597351477,
+            0.06173421803372187,
+            -0.1597747961508638
+          ]
+        },
+        {
+          "label": "60/40 (SPY/IEF)",
+          "exp": 0.07338,
+          "vals": [
+            0.04337999999999999,
+            0.10338,
+            -0.1002,
+            -0.1302,
+            -0.07019999999999998,
+            0.07338,
+            0.07338,
+            -0.1002,
+            -0.0702,
+            0.07338,
+            -0.1302
+          ]
+        },
+        {
+          "label": "100% T-bills (BIL)",
+          "exp": 0.0446,
+          "vals": [
+            0.0446,
+            0.0446,
+            0.0446,
+            0.0446,
+            0.0446,
+            0.0446,
+            0.0446,
+            0.0446,
+            0.0446,
+            0.0446,
+            0.0446
+          ]
+        },
+        {
+          "label": "100% Treasuries 7-10y (IEF)",
+          "exp": 0.0495,
+          "vals": [
+            -0.02549999999999999,
+            0.1245,
+            0.0495,
+            -0.02549999999999999,
+            0.1245,
+            0.0495,
+            0.0495,
+            0.0495,
+            -0.02549999999999999,
+            0.0495,
+            -0.02549999999999999
+          ]
+        },
+        {
+          "label": "100% investment-grade credit (LQD)",
+          "exp": 0.0589,
+          "vals": [
+            -0.02610000000000001,
+            0.1439,
+            0.0589,
+            -0.02610000000000001,
+            0.1439,
+            0.0589,
+            0.0589,
+            0.0589,
+            -0.02610000000000001,
+            -0.02610000000000001,
+            -0.1111
+          ]
+        }
+      ],
+      "note": "Simple, transparent shocks on today's weights: a yield change moves each bond fund by duration x change (plus its yield); an equity shock moves each equity-like asset by shock x beta. Gold, credit spreads and equities are shocked only in the scenarios that name them (gold: 12-month total return set to the shock; credit: spread change x duration; TIPS move with real yields); commodities are never shocked. In the equity-only scenarios gold keeps its expected return, so a gold-heavy portfolio is flattered there: read the gold, combined and credit columns too. How gold reacts to real yields is not assumed, because no validated sensitivity exists. Shock sizes are settings (stress_shocks in data/asset_config.json). This is different from the Sensitivity sheet, where each scenario re-optimises the weights."
+    },
+    "reconcile": {
+      "asof": "2027-01-01",
+      "weights": {
+        "SPY": 0.5580313296054553,
+        "TLT": 0.16774531290421543,
+        "GLD": 0.1742233574903293,
+        "BIL": 0.10000000000000003
+      },
+      "steps": [
+        {
+          "key": "W0",
+          "label": "Weighted blended return (input)",
+          "value": 0.0734433447586211,
+          "delta": null,
+          "note": "The arithmetic weighted average of each asset's blended expected annual return (the \"final blended return\" in the Capital Market Assumptions). It is an input, not a simulation result."
+        },
+        {
+          "key": "B",
+          "label": "Simulation: one regime, no rebalancing",
+          "value": 0.07526156124490302,
+          "delta": 0.001818216486281915,
+          "note": "A simulation with ONE regime, using the static blended returns and covariance, and no rebalancing. In theory it reproduces the weighted blended return exactly; the difference is sampling error and the -95% floor on weekly returns.",
+          "sd": 0.0022301619805854237
+        },
+        {
+          "key": "D",
+          "label": "Regime-dependent returns, long-run regime mix",
+          "value": 0.07527944001392184,
+          "delta": 1.7878769018819796e-05,
+          "note": "Switch on the four-state regime model: returns and covariances depend on the regime, and regimes follow the fitted transition matrix, starting from the long-run regime mix. Regime-specific returns are shrunk toward long-run estimates and moved by the equilibrium prior, so their average need not equal the static blend.",
+          "sd": 0.0028331181023871603
+        },
+        {
+          "key": "E",
+          "label": "Start from today's regime probabilities (buy-and-hold)",
+          "value": 0.06773061943877878,
+          "delta": -0.007548820575143056,
+          "note": "Start the same simulation from today's regime probabilities instead of the long-run mix. This is the dashboard's buy-and-hold figure. It is lower or higher depending on whether today's regime has weaker or stronger expected returns for the holdings.",
+          "sd": 0.002447378669039893
+        },
+        {
+          "key": "F",
+          "label": "Rebalanced weekly (dashboard expected return)",
+          "value": 0.06652731718781246,
+          "delta": -0.0012033022509663205,
+          "note": "Rebalance to the headline weights every week (the dashboard's expected return). Rebalancing to constant weights changes the expected compound return slightly, in either direction.",
+          "sd": 0.002360846127730405
+        }
+      ],
+      "total": -0.006916027570808642,
+      "static_rebalance_effect": -0.00018900226751150662,
+      "median_path": 0.06683867042431269,
+      "mean_minus_median": -0.0003113532365002225,
+      "cost": 0.0,
+      "paths": 4000,
+      "seeds": 5,
+      "largest": "E",
+      "p0": {
+        "Expansion": 0.0022918936262551447,
+        "Slowdown": 0.982796505625962,
+        "Stress": 0.0015070940633062169,
+        "Recovery": 0.013404506684476656
+      },
+      "stationary": {
+        "Expansion": 0.384734012378031,
+        "Slowdown": 0.2665858829070465,
+        "Stress": 0.06360961593210211,
+        "Recovery": 0.2850704887828204
+      }
     }
   },
   "backtest": {
