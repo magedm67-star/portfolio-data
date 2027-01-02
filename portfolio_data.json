@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2027-01-02T14:13:12.529056+00:00",
+  "publishedAt": "2027-01-02T14:30:37.787248+00:00",
   "allocation": {
     "filename": "Asset Allocation.xlsx",
     "date": "2027-01-01",
@@ -5513,6 +5513,196 @@
           "simulated": 0.04463811440800125
         }
       ],
+      "asset_bridge": [
+        {
+          "ticker": "SPY",
+          "blended": 0.09230473307217846,
+          "full_history": 0.12055442736493815,
+          "regime_returns": {
+            "Expansion": 0.19069664986838042,
+            "Slowdown": 0.09203907493312724,
+            "Stress": -0.1796392383378418,
+            "Recovery": 0.03634363717122224
+          },
+          "today_regimes": 0.09102075113991193,
+          "with_transitions": 0.0932963295874405,
+          "simulated": 0.0935864856823545,
+          "steps": [
+            {
+              "label": "Use today's regime probabilities and each regime's return",
+              "delta": -0.0012839819322665313
+            },
+            {
+              "label": "Let the market regime change during the year",
+              "delta": 0.00227557844752857
+            },
+            {
+              "label": "Compounding, volatility, the -95% floor and sampling",
+              "delta": 0.00029015609491400696
+            }
+          ]
+        },
+        {
+          "ticker": "IEF",
+          "blended": 0.03760911337191675,
+          "full_history": 0.03318935181946592,
+          "regime_returns": {
+            "Expansion": 0.054071930865105644,
+            "Slowdown": -0.0623395785713855,
+            "Stress": 0.033832435371005554,
+            "Recovery": 0.11746263235180066
+          },
+          "today_regimes": -0.059737339672817136,
+          "with_transitions": 0.023357786968491334,
+          "simulated": 0.02508325290513347,
+          "steps": [
+            {
+              "label": "Use today's regime probabilities and each regime's return",
+              "delta": -0.09734645304473388
+            },
+            {
+              "label": "Let the market regime change during the year",
+              "delta": 0.08309512664130847
+            },
+            {
+              "label": "Compounding, volatility, the -95% floor and sampling",
+              "delta": 0.0017254659366421343
+            }
+          ]
+        },
+        {
+          "ticker": "TLT",
+          "blended": 0.041974468245034924,
+          "full_history": 0.03718380186666681,
+          "regime_returns": {
+            "Expansion": 0.09095395120937022,
+            "Slowdown": -0.15147701102962252,
+            "Stress": 0.032150928735686035,
+            "Recovery": 0.18854090127927225
+          },
+          "today_regimes": -0.14687832870853101,
+          "with_transitions": 0.013450453564929132,
+          "simulated": 0.017202438174482637,
+          "steps": [
+            {
+              "label": "Use today's regime probabilities and each regime's return",
+              "delta": -0.18885279695356594
+            },
+            {
+              "label": "Let the market regime change during the year",
+              "delta": 0.16032878227346015
+            },
+            {
+              "label": "Compounding, volatility, the -95% floor and sampling",
+              "delta": 0.0037519846095535048
+            }
+          ]
+        },
+        {
+          "ticker": "TIP",
+          "blended": 0.03876404477481876,
+          "full_history": 0.034354754730299586,
+          "regime_returns": {
+            "Expansion": 0.06226867669396419,
+            "Slowdown": -0.036249422800098796,
+            "Stress": -0.01001006701498719,
+            "Recovery": 0.09261479404777995
+          },
+          "today_regimes": -0.0343701018756003,
+          "with_transitions": 0.02828026009496587,
+          "simulated": 0.029622231985985348,
+          "steps": [
+            {
+              "label": "Use today's regime probabilities and each regime's return",
+              "delta": -0.07313414665041906
+            },
+            {
+              "label": "Let the market regime change during the year",
+              "delta": 0.06265036197056617
+            },
+            {
+              "label": "Compounding, volatility, the -95% floor and sampling",
+              "delta": 0.0013419718910194778
+            }
+          ]
+        },
+        {
+          "ticker": "GLD",
+          "blended": 0.05988530439057049,
+          "full_history": 0.10082366399437692,
+          "regime_returns": {
+            "Expansion": 0.06945343803391957,
+            "Slowdown": -0.04112779138205902,
+            "Stress": 0.11550763820193,
+            "Recovery": 0.13671297070056232
+          },
+          "today_regimes": -0.03847455060489746,
+          "with_transitions": 0.04549799375603536,
+          "simulated": 0.046819409887320695,
+          "steps": [
+            {
+              "label": "Use today's regime probabilities and each regime's return",
+              "delta": -0.09835985499546795
+            },
+            {
+              "label": "Let the market regime change during the year",
+              "delta": 0.08397254436093282
+            },
+            {
+              "label": "Compounding, volatility, the -95% floor and sampling",
+              "delta": 0.0013214161312853356
+            }
+          ]
+        },
+        {
+          "ticker": "BIL",
+          "blended": 0.0445999999999962,
+          "full_history": 0.0445999999999962,
+          "regime_returns": {
+            "Expansion": 0.0445999999999962,
+            "Slowdown": 0.0445999999999962,
+            "Stress": 0.0445999999999962,
+            "Recovery": 0.0445999999999962
+          },
+          "today_regimes": 0.0445999999999962,
+          "with_transitions": 0.0445999999999962,
+          "simulated": 0.04463811440800125,
+          "steps": [
+            {
+              "label": "Use today's regime probabilities and each regime's return",
+              "delta": 0.0
+            },
+            {
+              "label": "Let the market regime change during the year",
+              "delta": 0.0
+            },
+            {
+              "label": "Compounding, volatility, the -95% floor and sampling",
+              "delta": 3.811440800505217e-05
+            }
+          ]
+        }
+      ],
+      "bridge_regimes": {
+        "names": [
+          "Expansion",
+          "Slowdown",
+          "Stress",
+          "Recovery"
+        ],
+        "today": {
+          "Expansion": 0.002291909532965728,
+          "Slowdown": 0.9827955419125092,
+          "Stress": 0.0015070707648501159,
+          "Recovery": 0.013405477789674975
+        },
+        "average_over_year": {
+          "Expansion": 0.3417850670945921,
+          "Slowdown": 0.3632113893692556,
+          "Stress": 0.055808162328142265,
+          "Recovery": 0.23919538120800773
+        }
+      },
       "risk_rows": [
         {
           "label": "Base case (same simulation seed)",
@@ -6635,6 +6825,87 @@
           "ret_per_es": 0.08658829998565334
         }
       ],
+      "feasibility": [
+        {
+          "name": "Headline (frozen D2 methodology)",
+          "limits": true,
+          "base": true,
+          "moderate": false,
+          "severe": false,
+          "all": false
+        },
+        {
+          "name": "Policy 60/20/20 (control)",
+          "limits": true,
+          "base": true,
+          "moderate": false,
+          "severe": false,
+          "all": false
+        },
+        {
+          "name": "Tactical 1: 5 points SPY to T-bills",
+          "limits": false,
+          "base": true,
+          "moderate": false,
+          "severe": false,
+          "all": false
+        },
+        {
+          "name": "Tactical 2: 10 points SPY to T-bills",
+          "limits": false,
+          "base": true,
+          "moderate": true,
+          "severe": false,
+          "all": false
+        },
+        {
+          "name": "Tactical 3: half of TLT to IEF (shorter duration)",
+          "limits": true,
+          "base": true,
+          "moderate": false,
+          "severe": false,
+          "all": false
+        },
+        {
+          "name": "Tactical 4: all of TLT to IEF",
+          "limits": true,
+          "base": true,
+          "moderate": false,
+          "severe": false,
+          "all": false
+        },
+        {
+          "name": "Tactical 5: 5 points SPY to T-bills and half of TLT to IEF",
+          "limits": false,
+          "base": true,
+          "moderate": false,
+          "severe": false,
+          "all": false
+        }
+      ],
+      "gold_breakeven": [
+        {
+          "scenario": "Temporary energy disruption",
+          "skey": "temp",
+          "breakeven": 0.03392101702496147
+        },
+        {
+          "scenario": "Persistent energy supply shock",
+          "skey": "pers",
+          "breakeven": 0.04660715885975532
+        },
+        {
+          "scenario": "Severe stagflation",
+          "skey": "sev",
+          "breakeven": 0.04024685008984392
+        },
+        {
+          "scenario": "Energy shock with recession (yields fall)",
+          "skey": "rec",
+          "breakeven": 0.04393614895164074
+        }
+      ],
+      "gold_weight": 0.17422514995662974,
       "monitor": {
         "prices_to": "2027-01-01",
         "yields_to": "2026-12-30",
@@ -6682,18 +6953,22 @@
             "unit": "yield, change in bp"
           },
           {
-            "indicator": "Investment-grade yield minus 10-year Treasury (spread proxy)",
-            "now": 0.009300000000000003,
-            "chg4": 1.0000000000000286,
-            "chg13": 20.00000000000009,
-            "unit": "yield, change in bp"
+            "indicator": "Investment-grade option-adjusted spread (ICE BofA)",
+            "now": 0.0096,
+            "chg4": 0.999999999999994,
+            "chg13": 11.999999999999996,
+            "unit": "spread, bp",
+            "kind": "spread",
+            "as_of": "2026-12-30"
           },
           {
-            "indicator": "High-yield yield minus 10-year Treasury (spread proxy)",
-            "now": 0.033400000000000006,
-            "chg4": 1.0000000000000286,
-            "chg13": 47.00000000000003,
-            "unit": "yield, change in bp"
+            "indicator": "High-yield option-adjusted spread (ICE BofA)",
+            "now": 0.0356,
+            "chg4": 5.000000000000004,
+            "chg13": 47.999999999999986,
+            "unit": "spread, bp",
+            "kind": "spread",
+            "as_of": "2026-12-30"
           }
         ],
         "returns": [
