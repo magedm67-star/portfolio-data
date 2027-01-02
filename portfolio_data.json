@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "publishedAt": "2027-01-02T14:30:37.787248+00:00",
+  "publishedAt": "2027-01-02T19:52:51.104123+00:00",
   "allocation": {
     "filename": "Asset Allocation.xlsx",
     "date": "2027-01-01",
@@ -7020,6 +7020,2225 @@
           "gold": 1.5,
           "corr": 0.3
         }
+      ]
+    },
+    "regimes": {
+      "asof": "2027-01-01",
+      "regimes": [
+        "Expansion",
+        "Slowdown",
+        "Stress",
+        "Recovery"
+      ],
+      "features": [
+        "SPY",
+        "IEF",
+        "HYG-IEF"
+      ],
+      "weeks": 1022,
+      "first_week": "2007-06-08",
+      "definitions": [
+        {
+          "regime": "Expansion",
+          "weeks": 415,
+          "effective_weeks": 392.8342448145859,
+          "share": 0.4060665362035225,
+          "features": {
+            "SPY": {
+              "mean_annual": 0.23603415460574606,
+              "vol_annual": 0.08998886430559674
+            },
+            "IEF": {
+              "mean_annual": 0.05118690028371575,
+              "vol_annual": 0.050580547881392705
+            },
+            "HYG-IEF": {
+              "mean_annual": 0.0412247788080955,
+              "vol_annual": 0.06459966163618402
+            }
+          }
+        },
+        {
+          "regime": "Slowdown",
+          "weeks": 258,
+          "effective_weeks": 273.3163992322536,
+          "share": 0.25244618395303325,
+          "features": {
+            "SPY": {
+              "mean_annual": 0.1273974097385695,
+              "vol_annual": 0.15720436654965328
+            },
+            "IEF": {
+              "mean_annual": -0.07484133098285284,
+              "vol_annual": 0.06797601339438217
+            },
+            "HYG-IEF": {
+              "mean_annual": 0.10530028066910435,
+              "vol_annual": 0.055627889014148925
+            }
+          }
+        },
+        {
+          "regime": "Stress",
+          "weeks": 62,
+          "effective_weeks": 64.93051508716779,
+          "share": 0.060665362035225046,
+          "features": {
+            "SPY": {
+              "mean_annual": -0.24364339361471976,
+              "vol_annual": 0.460065466952995
+            },
+            "IEF": {
+              "mean_annual": 0.028601076779066315,
+              "vol_annual": 0.11968197355586177
+            },
+            "HYG-IEF": {
+              "mean_annual": -0.1644128399171415,
+              "vol_annual": 0.3560319965330541
+            }
+          }
+        },
+        {
+          "regime": "Recovery",
+          "weeks": 287,
+          "effective_weeks": 290.9188408659927,
+          "share": 0.2808219178082192,
+          "features": {
+            "SPY": {
+              "mean_annual": 0.06492299356219511,
+              "vol_annual": 0.18678341997599768
+            },
+            "IEF": {
+              "mean_annual": 0.1206504586811552,
+              "vol_annual": 0.06429089842506348
+            },
+            "HYG-IEF": {
+              "mean_annual": -0.041732860217523315,
+              "vol_annual": 0.14750141751806384
+            }
+          }
+        }
+      ],
+      "labelling_rule": "Lowest S&P 500 volatility = Expansion; highest volatility with a negative mean = Stress; strongest of the remaining high-volatility states = Recovery; the remaining state = Slowdown.",
+      "current": {
+        "regime": "Slowdown",
+        "since": "2026-12-04",
+        "weeks": 5,
+        "probabilities": {
+          "Expansion": 0.002291909532965728,
+          "Slowdown": 0.9827955419125092,
+          "Stress": 0.0015070707648501159,
+          "Recovery": 0.013405477789674975
+        }
+      },
+      "by_year": [
+        {
+          "year": 2007,
+          "weeks": 30,
+          "share": {
+            "Expansion": 0.0,
+            "Slowdown": 0.06666666666666667,
+            "Stress": 0.0,
+            "Recovery": 0.9333333333333333
+          }
+        },
+        {
+          "year": 2008,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.0,
+            "Slowdown": 0.0,
+            "Stress": 0.28846153846153844,
+            "Recovery": 0.7115384615384616
+          }
+        },
+        {
+          "year": 2009,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.0,
+            "Slowdown": 0.0,
+            "Stress": 0.40384615384615385,
+            "Recovery": 0.5961538461538461
+          }
+        },
+        {
+          "year": 2010,
+          "weeks": 53,
+          "share": {
+            "Expansion": 0.1509433962264151,
+            "Slowdown": 0.05660377358490566,
+            "Stress": 0.0,
+            "Recovery": 0.7924528301886793
+          }
+        },
+        {
+          "year": 2011,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.40384615384615385,
+            "Slowdown": 0.0,
+            "Stress": 0.019230769230769232,
+            "Recovery": 0.5769230769230769
+          }
+        },
+        {
+          "year": 2012,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.75,
+            "Slowdown": 0.0,
+            "Stress": 0.0,
+            "Recovery": 0.25
+          }
+        },
+        {
+          "year": 2013,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.5961538461538461,
+            "Slowdown": 0.40384615384615385,
+            "Stress": 0.0,
+            "Recovery": 0.0
+          }
+        },
+        {
+          "year": 2014,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.5961538461538461,
+            "Slowdown": 0.15384615384615385,
+            "Stress": 0.0,
+            "Recovery": 0.25
+          }
+        },
+        {
+          "year": 2015,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.34615384615384615,
+            "Slowdown": 0.19230769230769232,
+            "Stress": 0.0,
+            "Recovery": 0.46153846153846156
+          }
+        },
+        {
+          "year": 2016,
+          "weeks": 53,
+          "share": {
+            "Expansion": 0.3018867924528302,
+            "Slowdown": 0.24528301886792453,
+            "Stress": 0.018867924528301886,
+            "Recovery": 0.4339622641509434
+          }
+        },
+        {
+          "year": 2017,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.9615384615384616,
+            "Slowdown": 0.038461538461538464,
+            "Stress": 0.0,
+            "Recovery": 0.0
+          }
+        },
+        {
+          "year": 2018,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.5,
+            "Slowdown": 0.3076923076923077,
+            "Stress": 0.0,
+            "Recovery": 0.19230769230769232
+          }
+        },
+        {
+          "year": 2019,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.9423076923076923,
+            "Slowdown": 0.019230769230769232,
+            "Stress": 0.0,
+            "Recovery": 0.038461538461538464
+          }
+        },
+        {
+          "year": 2020,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.3076923076923077,
+            "Slowdown": 0.057692307692307696,
+            "Stress": 0.17307692307692307,
+            "Recovery": 0.46153846153846156
+          }
+        },
+        {
+          "year": 2021,
+          "weeks": 53,
+          "share": {
+            "Expansion": 0.5471698113207547,
+            "Slowdown": 0.4528301886792453,
+            "Stress": 0.0,
+            "Recovery": 0.0
+          }
+        },
+        {
+          "year": 2022,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.0,
+            "Slowdown": 0.7307692307692307,
+            "Stress": 0.19230769230769232,
+            "Recovery": 0.07692307692307693
+          }
+        },
+        {
+          "year": 2023,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.09615384615384616,
+            "Slowdown": 0.7884615384615384,
+            "Stress": 0.0,
+            "Recovery": 0.11538461538461539
+          }
+        },
+        {
+          "year": 2024,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.36538461538461536,
+            "Slowdown": 0.6346153846153846,
+            "Stress": 0.0,
+            "Recovery": 0.0
+          }
+        },
+        {
+          "year": 2025,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.6730769230769231,
+            "Slowdown": 0.2692307692307692,
+            "Stress": 0.057692307692307696,
+            "Recovery": 0.0
+          }
+        },
+        {
+          "year": 2026,
+          "weeks": 52,
+          "share": {
+            "Expansion": 0.4230769230769231,
+            "Slowdown": 0.5384615384615384,
+            "Stress": 0.038461538461538464,
+            "Recovery": 0.0
+          }
+        },
+        {
+          "year": 2027,
+          "weeks": 1,
+          "share": {
+            "Expansion": 0.0,
+            "Slowdown": 1.0,
+            "Stress": 0.0,
+            "Recovery": 0.0
+          }
+        }
+      ],
+      "spells": [
+        {
+          "regime": "Slowdown",
+          "start": "2007-06-08",
+          "end": "2007-06-15",
+          "weeks": 2
+        },
+        {
+          "regime": "Recovery",
+          "start": "2007-06-22",
+          "end": "2008-09-12",
+          "weeks": 65
+        },
+        {
+          "regime": "Stress",
+          "start": "2008-09-19",
+          "end": "2009-03-27",
+          "weeks": 28
+        },
+        {
+          "regime": "Recovery",
+          "start": "2009-04-03",
+          "end": "2009-05-08",
+          "weeks": 6
+        },
+        {
+          "regime": "Stress",
+          "start": "2009-05-15",
+          "end": "2009-06-05",
+          "weeks": 4
+        },
+        {
+          "regime": "Recovery",
+          "start": "2009-06-12",
+          "end": "2009-07-17",
+          "weeks": 6
+        },
+        {
+          "regime": "Stress",
+          "start": "2009-07-24",
+          "end": "2009-08-14",
+          "weeks": 4
+        },
+        {
+          "regime": "Recovery",
+          "start": "2009-08-21",
+          "end": "2010-10-01",
+          "weeks": 59
+        },
+        {
+          "regime": "Expansion",
+          "start": "2010-10-08",
+          "end": "2010-10-29",
+          "weeks": 4
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2010-11-05",
+          "end": "2010-11-19",
+          "weeks": 3
+        },
+        {
+          "regime": "Recovery",
+          "start": "2010-11-26",
+          "end": "2010-12-03",
+          "weeks": 2
+        },
+        {
+          "regime": "Expansion",
+          "start": "2010-12-10",
+          "end": "2011-05-27",
+          "weeks": 25
+        },
+        {
+          "regime": "Recovery",
+          "start": "2011-06-03",
+          "end": "2011-11-25",
+          "weeks": 26
+        },
+        {
+          "regime": "Stress",
+          "start": "2011-12-02",
+          "end": "2011-12-02",
+          "weeks": 1
+        },
+        {
+          "regime": "Recovery",
+          "start": "2011-12-09",
+          "end": "2012-01-27",
+          "weeks": 8
+        },
+        {
+          "regime": "Expansion",
+          "start": "2012-02-03",
+          "end": "2012-04-27",
+          "weeks": 13
+        },
+        {
+          "regime": "Recovery",
+          "start": "2012-05-04",
+          "end": "2012-06-29",
+          "weeks": 9
+        },
+        {
+          "regime": "Expansion",
+          "start": "2012-07-06",
+          "end": "2013-04-26",
+          "weeks": 43
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2013-05-03",
+          "end": "2013-09-20",
+          "weeks": 21
+        },
+        {
+          "regime": "Expansion",
+          "start": "2013-09-27",
+          "end": "2014-07-25",
+          "weeks": 44
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2014-08-01",
+          "end": "2014-09-19",
+          "weeks": 8
+        },
+        {
+          "regime": "Recovery",
+          "start": "2014-09-26",
+          "end": "2014-12-19",
+          "weeks": 13
+        },
+        {
+          "regime": "Expansion",
+          "start": "2014-12-26",
+          "end": "2015-02-27",
+          "weeks": 10
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2015-03-06",
+          "end": "2015-03-27",
+          "weeks": 4
+        },
+        {
+          "regime": "Expansion",
+          "start": "2015-04-03",
+          "end": "2015-05-29",
+          "weeks": 9
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2015-06-05",
+          "end": "2015-07-10",
+          "weeks": 6
+        },
+        {
+          "regime": "Recovery",
+          "start": "2015-07-17",
+          "end": "2016-05-06",
+          "weeks": 43
+        },
+        {
+          "regime": "Expansion",
+          "start": "2016-05-13",
+          "end": "2016-06-17",
+          "weeks": 6
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2016-06-24",
+          "end": "2016-07-15",
+          "weeks": 4
+        },
+        {
+          "regime": "Expansion",
+          "start": "2016-07-22",
+          "end": "2016-08-26",
+          "weeks": 6
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2016-09-02",
+          "end": "2016-10-28",
+          "weeks": 9
+        },
+        {
+          "regime": "Recovery",
+          "start": "2016-11-04",
+          "end": "2016-11-04",
+          "weeks": 1
+        },
+        {
+          "regime": "Stress",
+          "start": "2016-11-11",
+          "end": "2016-11-11",
+          "weeks": 1
+        },
+        {
+          "regime": "Recovery",
+          "start": "2016-11-18",
+          "end": "2016-12-02",
+          "weeks": 3
+        },
+        {
+          "regime": "Expansion",
+          "start": "2016-12-09",
+          "end": "2017-03-03",
+          "weeks": 13
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2017-03-10",
+          "end": "2017-03-17",
+          "weeks": 2
+        },
+        {
+          "regime": "Expansion",
+          "start": "2017-03-24",
+          "end": "2018-01-05",
+          "weeks": 42
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2018-01-12",
+          "end": "2018-04-06",
+          "weeks": 13
+        },
+        {
+          "regime": "Expansion",
+          "start": "2018-04-13",
+          "end": "2018-09-28",
+          "weeks": 25
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2018-10-05",
+          "end": "2018-10-19",
+          "weeks": 3
+        },
+        {
+          "regime": "Recovery",
+          "start": "2018-10-26",
+          "end": "2019-01-11",
+          "weeks": 12
+        },
+        {
+          "regime": "Expansion",
+          "start": "2019-01-18",
+          "end": "2019-05-31",
+          "weeks": 20
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2019-06-07",
+          "end": "2019-06-07",
+          "weeks": 1
+        },
+        {
+          "regime": "Expansion",
+          "start": "2019-06-14",
+          "end": "2020-02-21",
+          "weeks": 37
+        },
+        {
+          "regime": "Stress",
+          "start": "2020-02-28",
+          "end": "2020-04-24",
+          "weeks": 9
+        },
+        {
+          "regime": "Recovery",
+          "start": "2020-05-01",
+          "end": "2020-10-09",
+          "weeks": 24
+        },
+        {
+          "regime": "Expansion",
+          "start": "2020-10-16",
+          "end": "2020-10-23",
+          "weeks": 2
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2020-10-30",
+          "end": "2020-11-13",
+          "weeks": 3
+        },
+        {
+          "regime": "Expansion",
+          "start": "2020-11-20",
+          "end": "2021-01-15",
+          "weeks": 9
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2021-01-22",
+          "end": "2021-03-26",
+          "weeks": 10
+        },
+        {
+          "regime": "Expansion",
+          "start": "2021-04-02",
+          "end": "2021-09-24",
+          "weeks": 26
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2021-10-01",
+          "end": "2022-02-18",
+          "weeks": 21
+        },
+        {
+          "regime": "Recovery",
+          "start": "2022-02-25",
+          "end": "2022-03-04",
+          "weeks": 2
+        },
+        {
+          "regime": "Stress",
+          "start": "2022-03-11",
+          "end": "2022-03-25",
+          "weeks": 3
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2022-04-01",
+          "end": "2022-05-06",
+          "weeks": 6
+        },
+        {
+          "regime": "Recovery",
+          "start": "2022-05-13",
+          "end": "2022-05-20",
+          "weeks": 2
+        },
+        {
+          "regime": "Stress",
+          "start": "2022-05-27",
+          "end": "2022-07-08",
+          "weeks": 7
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2022-07-15",
+          "end": "2023-02-24",
+          "weeks": 33
+        },
+        {
+          "regime": "Recovery",
+          "start": "2023-03-03",
+          "end": "2023-04-07",
+          "weeks": 6
+        },
+        {
+          "regime": "Expansion",
+          "start": "2023-04-14",
+          "end": "2023-05-12",
+          "weeks": 5
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2023-05-19",
+          "end": "2024-01-26",
+          "weeks": 37
+        },
+        {
+          "regime": "Expansion",
+          "start": "2024-02-02",
+          "end": "2024-03-08",
+          "weeks": 6
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2024-03-15",
+          "end": "2024-05-10",
+          "weeks": 9
+        },
+        {
+          "regime": "Expansion",
+          "start": "2024-05-17",
+          "end": "2024-08-09",
+          "weeks": 13
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2024-08-16",
+          "end": "2025-01-17",
+          "weeks": 23
+        },
+        {
+          "regime": "Expansion",
+          "start": "2025-01-24",
+          "end": "2025-02-21",
+          "weeks": 5
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2025-02-28",
+          "end": "2025-03-28",
+          "weeks": 5
+        },
+        {
+          "regime": "Stress",
+          "start": "2025-04-04",
+          "end": "2025-04-18",
+          "weeks": 3
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2025-04-25",
+          "end": "2025-05-30",
+          "weeks": 6
+        },
+        {
+          "regime": "Expansion",
+          "start": "2025-06-06",
+          "end": "2026-02-27",
+          "weeks": 39
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2026-03-06",
+          "end": "2026-06-12",
+          "weeks": 15
+        },
+        {
+          "regime": "Expansion",
+          "start": "2026-06-19",
+          "end": "2026-07-31",
+          "weeks": 7
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2026-08-07",
+          "end": "2026-08-07",
+          "weeks": 1
+        },
+        {
+          "regime": "Expansion",
+          "start": "2026-08-14",
+          "end": "2026-08-28",
+          "weeks": 3
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2026-09-04",
+          "end": "2026-10-02",
+          "weeks": 5
+        },
+        {
+          "regime": "Expansion",
+          "start": "2026-10-09",
+          "end": "2026-10-23",
+          "weeks": 3
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2026-10-30",
+          "end": "2026-11-13",
+          "weeks": 3
+        },
+        {
+          "regime": "Stress",
+          "start": "2026-11-20",
+          "end": "2026-11-27",
+          "weeks": 2
+        },
+        {
+          "regime": "Slowdown",
+          "start": "2026-12-04",
+          "end": "2027-01-01",
+          "weeks": 5
+        }
+      ],
+      "durations": [
+        {
+          "regime": "Expansion",
+          "spells": 25,
+          "mean_weeks": 16.6,
+          "median_weeks": 10.0,
+          "longest_weeks": 44,
+          "model_expected_weeks": 13.411080442835917,
+          "stay_probability": 0.9254347922031747
+        },
+        {
+          "regime": "Slowdown",
+          "spells": 27,
+          "mean_weeks": 9.555555555555555,
+          "median_weeks": 6.0,
+          "longest_weeks": 37,
+          "model_expected_weeks": 9.224160415730497,
+          "stay_probability": 0.8915890493085266
+        },
+        {
+          "regime": "Stress",
+          "spells": 10,
+          "mean_weeks": 6.2,
+          "median_weeks": 3.5,
+          "longest_weeks": 28,
+          "model_expected_weeks": 6.439438827985128,
+          "stay_probability": 0.8447069648904646
+        },
+        {
+          "regime": "Recovery",
+          "spells": 17,
+          "mean_weeks": 16.88235294117647,
+          "median_weeks": 8.0,
+          "longest_weeks": 65,
+          "model_expected_weeks": 16.151522922408628,
+          "stay_probability": 0.9380863337281589
+        }
+      ],
+      "transitions": {
+        "matrix": [
+          [
+            0.9254347922031747,
+            0.06319702843791275,
+            0.003421055786062515,
+            0.007947123572850035
+          ],
+          [
+            0.06292759108326047,
+            0.8915890493085266,
+            0.010779593744383241,
+            0.034703765863829554
+          ],
+          [
+            2.423949884106435e-28,
+            0.07133550576931982,
+            0.8447069648904646,
+            0.08395752934021553
+          ],
+          [
+            0.04178620026616704,
+            0.0001744200565937342,
+            0.019953045949080355,
+            0.9380863337281589
+          ]
+        ],
+        "names": [
+          "Expansion",
+          "Slowdown",
+          "Stress",
+          "Recovery"
+        ],
+        "stationary": {
+          "Expansion": 0.38473400828443816,
+          "Slowdown": 0.266590096096715,
+          "Stress": 0.06360813055914381,
+          "Recovery": 0.285067765059703
+        },
+        "today": {
+          "Expansion": 0.002291909532965728,
+          "Slowdown": 0.9827955419125092,
+          "Stress": 0.0015070707648501159,
+          "Recovery": 0.013405477789674975
+        },
+        "average_over_year": {
+          "Expansion": 0.3417850670945921,
+          "Slowdown": 0.3632113893692556,
+          "Stress": 0.055808162328142265,
+          "Recovery": 0.23919538120800773
+        },
+        "probability_in_regime_after": {
+          "13": {
+            "Expansion": 0.35053371392513166,
+            "Slowdown": 0.36248750791283485,
+            "Stress": 0.05666439178158734,
+            "Recovery": 0.23031438638044494
+          },
+          "26": {
+            "Expansion": 0.38413875780950907,
+            "Slowdown": 0.2827114198325671,
+            "Stress": 0.062032633439310744,
+            "Recovery": 0.27111718891861125
+          },
+          "52": {
+            "Expansion": 0.38531399516883175,
+            "Slowdown": 0.2676152339405357,
+            "Stress": 0.06341798592630214,
+            "Recovery": 0.28365278496432744
+          }
+        }
+      },
+      "conditional": [
+        {
+          "ticker": "SPY",
+          "raw": {
+            "Expansion": 0.2360346439233152,
+            "Slowdown": 0.1274000608201551,
+            "Stress": -0.24359190053029522,
+            "Recovery": 0.06490776370266294
+          },
+          "model": {
+            "Expansion": 0.19069664986838042,
+            "Slowdown": 0.09203907493312724,
+            "Stress": -0.1796392383378418,
+            "Recovery": 0.03634363717122224
+          },
+          "vol": {
+            "Expansion": 0.08995981599410165,
+            "Slowdown": 0.15718848662478377,
+            "Stress": 0.4600554387314392,
+            "Recovery": 0.18676654268080492
+          },
+          "full_history": 0.12055442736493815
+        },
+        {
+          "ticker": "IWM",
+          "raw": {
+            "Expansion": 0.21625728759949858,
+            "Slowdown": 0.10329694077541829,
+            "Stress": -0.3162399369619966,
+            "Recovery": 0.07502828990307919
+          },
+          "model": {
+            "Expansion": 0.18924027906768037,
+            "Slowdown": 0.08529572173708555,
+            "Stress": -0.2285478433009891,
+            "Recovery": 0.059735790459306326
+          },
+          "vol": {
+            "Expansion": 0.13702028618771087,
+            "Slowdown": 0.20265021004431918,
+            "Stress": 0.5445085927875557,
+            "Recovery": 0.24902897448674688
+          },
+          "full_history": 0.10314021832749698
+        },
+        {
+          "ticker": "EFA",
+          "raw": {
+            "Expansion": 0.19526110764071847,
+            "Slowdown": 0.0665353140210343,
+            "Stress": -0.30391281122888003,
+            "Recovery": -0.013267597505025153
+          },
+          "model": {
+            "Expansion": 0.19292145402424077,
+            "Slowdown": 0.071867244487267,
+            "Stress": -0.21018439631168884,
+            "Recovery": -0.0019505557484497116
+          },
+          "vol": {
+            "Expansion": 0.10767306194156265,
+            "Slowdown": 0.16120161485521808,
+            "Stress": 0.46459810168188287,
+            "Recovery": 0.21078294473869907
+          },
+          "full_history": 0.06092671473270328
+        },
+        {
+          "ticker": "EEM",
+          "raw": {
+            "Expansion": 0.17053554773162927,
+            "Slowdown": 0.02319422466891896,
+            "Stress": -0.24702464731947238,
+            "Recovery": 0.05121173807853219
+          },
+          "model": {
+            "Expansion": 0.168302866135005,
+            "Slowdown": 0.030835293507201378,
+            "Stress": -0.16504815566769693,
+            "Recovery": 0.056510292994388145
+          },
+          "vol": {
+            "Expansion": 0.1447962172516,
+            "Slowdown": 0.1957065690989532,
+            "Stress": 0.550284780666356,
+            "Recovery": 0.25837668997325824
+          },
+          "full_history": 0.06498280072873275
+        },
+        {
+          "ticker": "IEF",
+          "raw": {
+            "Expansion": 0.051185874374542806,
+            "Slowdown": -0.07484359926905215,
+            "Stress": 0.028579978871171363,
+            "Recovery": 0.12065500299189913
+          },
+          "model": {
+            "Expansion": 0.054071930865105644,
+            "Slowdown": -0.0623395785713855,
+            "Stress": 0.033832435371005554,
+            "Recovery": 0.11746263235180066
+          },
+          "vol": {
+            "Expansion": 0.0505292978061255,
+            "Slowdown": 0.0679379487809616,
+            "Stress": 0.1196593459037926,
+            "Recovery": 0.06424960100441074
+          },
+          "full_history": 0.03318935181946592
+        },
+        {
+          "ticker": "TLT",
+          "raw": {
+            "Expansion": 0.09048760193840577,
+            "Slowdown": -0.17079758795748945,
+            "Stress": 0.025046392161107933,
+            "Recovery": 0.19845950766678633
+          },
+          "model": {
+            "Expansion": 0.09095395120937022,
+            "Slowdown": -0.15147701102962252,
+            "Stress": 0.032150928735686035,
+            "Recovery": 0.18854090127927225
+          },
+          "vol": {
+            "Expansion": 0.11592531996987149,
+            "Slowdown": 0.1440362670591741,
+            "Stress": 0.2516087720223231,
+            "Recovery": 0.13414671822910773
+          },
+          "full_history": 0.03718380186666681
+        },
+        {
+          "ticker": "TIP",
+          "raw": {
+            "Expansion": 0.060724394021179684,
+            "Slowdown": -0.045878456615117136,
+            "Stress": -0.03135544520169575,
+            "Recovery": 0.09437491741562742
+          },
+          "model": {
+            "Expansion": 0.06226867669396419,
+            "Slowdown": -0.036249422800098796,
+            "Stress": -0.01001006701498719,
+            "Recovery": 0.09261479404777995
+          },
+          "vol": {
+            "Expansion": 0.04114762730470743,
+            "Slowdown": 0.05969729693096734,
+            "Stress": 0.13908021158350634,
+            "Recovery": 0.05319538846775007
+          },
+          "full_history": 0.034354754730299586
+        },
+        {
+          "ticker": "LQD",
+          "raw": {
+            "Expansion": 0.08713626201925218,
+            "Slowdown": -0.05826053654358565,
+            "Stress": -0.022060833100224886,
+            "Recovery": 0.09929081250452465
+          },
+          "model": {
+            "Expansion": 0.08792958790616812,
+            "Slowdown": -0.04672250747768214,
+            "Stress": -0.0006808331775549625,
+            "Recovery": 0.09817128195054314
+          },
+          "vol": {
+            "Expansion": 0.04567428774163325,
+            "Slowdown": 0.08241503822399358,
+            "Stress": 0.2614806282404098,
+            "Recovery": 0.05829076627026334
+          },
+          "full_history": 0.042512387786153516
+        },
+        {
+          "ticker": "HYG",
+          "raw": {
+            "Expansion": 0.09447936639886323,
+            "Slowdown": 0.022731100604448384,
+            "Stress": -0.14039894454117308,
+            "Recovery": 0.07397499985307121
+          },
+          "model": {
+            "Expansion": 0.09113572560879768,
+            "Slowdown": 0.024641761854956812,
+            "Stress": -0.08961675564741678,
+            "Recovery": 0.07152476808775354
+          },
+          "vol": {
+            "Expansion": 0.032487264882598885,
+            "Slowdown": 0.06989906358371449,
+            "Stress": 0.33951273230486056,
+            "Recovery": 0.10540973231879344
+          },
+          "full_history": 0.05279587453010537
+        },
+        {
+          "ticker": "VNQ",
+          "raw": {
+            "Expansion": 0.21184587277688482,
+            "Slowdown": -0.02127472463295843,
+            "Stress": -0.3985824794912949,
+            "Recovery": 0.1856394739953351
+          },
+          "model": {
+            "Expansion": 0.19005724734153362,
+            "Slowdown": -0.023516039503483577,
+            "Stress": -0.29516532217804314,
+            "Recovery": 0.16390319347730542
+          },
+          "vol": {
+            "Expansion": 0.11667290213354757,
+            "Slowdown": 0.1940602133544364,
+            "Stress": 0.7011236424583377,
+            "Recovery": 0.2632152798039751
+          },
+          "full_history": 0.08825856997700843
+        },
+        {
+          "ticker": "GLD",
+          "raw": {
+            "Expansion": 0.11072022485722188,
+            "Slowdown": -0.0141002659349444,
+            "Stress": 0.18152155210808818,
+            "Recovery": 0.18719729279910546
+          },
+          "model": {
+            "Expansion": 0.06945343803391957,
+            "Slowdown": -0.04112779138205902,
+            "Stress": 0.11550763820193,
+            "Recovery": 0.13671297070056232
+          },
+          "vol": {
+            "Expansion": 0.13712870811320602,
+            "Slowdown": 0.1629051971301459,
+            "Stress": 0.30789742350497756,
+            "Recovery": 0.18313371709225149
+          },
+          "full_history": 0.10082366399437692
+        },
+        {
+          "ticker": "DBC",
+          "raw": {
+            "Expansion": 0.12212674302506121,
+            "Slowdown": 0.09095807651878629,
+            "Stress": -0.4468159720509801,
+            "Recovery": 0.01348212863638043
+          },
+          "model": {
+            "Expansion": 0.12042845128680968,
+            "Slowdown": 0.08978076247941735,
+            "Stress": -0.33549502610489235,
+            "Recovery": 0.01878856751399316
+          },
+          "vol": {
+            "Expansion": 0.1374395031107706,
+            "Slowdown": 0.17633263368510257,
+            "Stress": 0.363872157132325,
+            "Recovery": 0.2118878189927778
+          },
+          "full_history": 0.03462584172536043
+        },
+        {
+          "ticker": "BIL",
+          "raw": {
+            "Expansion": 0.012396706149323533,
+            "Slowdown": 0.024548678840274896,
+            "Stress": 0.007681468650177159,
+            "Recovery": 0.008493162074035832
+          },
+          "model": {
+            "Expansion": 0.0445999999999962,
+            "Slowdown": 0.0445999999999962,
+            "Stress": 0.0445999999999962,
+            "Recovery": 0.0445999999999962
+          },
+          "vol": {
+            "Expansion": 0.002520392676147851,
+            "Slowdown": 0.0031890512380528925,
+            "Stress": 0.007531589563869842,
+            "Recovery": 0.0034662017408023877
+          },
+          "full_history": 0.014215631283103436
+        }
+      ],
+      "correlations": {
+        "SPY/TLT": {
+          "Expansion": -0.4146435490704566,
+          "Slowdown": 0.23067217603235163,
+          "Stress": -0.23824759451190913,
+          "Recovery": -0.6250653283874293
+        },
+        "SPY/GLD": {
+          "Expansion": 0.005823743915052626,
+          "Slowdown": 0.18346000702915088,
+          "Stress": 0.20534309729204347,
+          "Recovery": -0.028580034898993897
+        },
+        "TLT/GLD": {
+          "Expansion": 0.2469048575151604,
+          "Slowdown": 0.22251239782107782,
+          "Stress": 0.1224667825230418,
+          "Recovery": 0.04136052760698515
+        },
+        "SPY/IEF": {
+          "Expansion": -0.42260123780746817,
+          "Slowdown": 0.29497210341474345,
+          "Stress": -0.2069892032995743,
+          "Recovery": -0.5905546425434143
+        }
+      },
+      "economic": [
+        {
+          "regime": "Expansion",
+          "values": {
+            "Change in 10-year real yield (bp a year)": -36.75694189673763,
+            "Change in 10-year nominal yield (bp a year)": -26.866260758951633,
+            "Change in 10-year breakeven inflation (bp a year)": 9.890681137785998,
+            "Change in investment-grade spread (bp a year)": -35.28523704961158,
+            "Change in high-yield spread (bp a year)": -117.43072631943649
+          },
+          "weeks": {
+            "Change in 10-year real yield (bp a year)": 392.83424481458144,
+            "Change in 10-year nominal yield (bp a year)": 392.83424481458144,
+            "Change in 10-year breakeven inflation (bp a year)": 392.83424481458144,
+            "Change in investment-grade spread (bp a year)": 392.83424481458144,
+            "Change in high-yield spread (bp a year)": 392.83424481458144
+          },
+          "equity_annual": 0.2360346439233152
+        },
+        {
+          "regime": "Slowdown",
+          "values": {
+            "Change in 10-year real yield (bp a year)": 125.57525647274444,
+            "Change in 10-year nominal yield (bp a year)": 144.1494905660606,
+            "Change in 10-year breakeven inflation (bp a year)": 18.57423409331611,
+            "Change in investment-grade spread (bp a year)": -18.01843793708033,
+            "Change in high-yield spread (bp a year)": -64.09236468000616
+          },
+          "weeks": {
+            "Change in 10-year real yield (bp a year)": 272.3164715390583,
+            "Change in 10-year nominal yield (bp a year)": 272.3164715390583,
+            "Change in 10-year breakeven inflation (bp a year)": 272.3164715390583,
+            "Change in investment-grade spread (bp a year)": 272.3164715390583,
+            "Change in high-yield spread (bp a year)": 272.3164715390583
+          },
+          "equity_annual": 0.1274000608201551
+        },
+        {
+          "regime": "Stress",
+          "values": {
+            "Change in 10-year real yield (bp a year)": 58.972272242891826,
+            "Change in 10-year nominal yield (bp a year)": 2.571946853586154,
+            "Change in 10-year breakeven inflation (bp a year)": -56.400325389305706,
+            "Change in investment-grade spread (bp a year)": 190.56427188498526,
+            "Change in high-yield spread (bp a year)": 785.8730670128682
+          },
+          "weeks": {
+            "Change in 10-year real yield (bp a year)": 64.93051508711592,
+            "Change in 10-year nominal yield (bp a year)": 64.93051508711592,
+            "Change in 10-year breakeven inflation (bp a year)": 64.93051508711592,
+            "Change in investment-grade spread (bp a year)": 64.93051508711592,
+            "Change in high-yield spread (bp a year)": 64.93051508711592
+          },
+          "equity_annual": -0.24359190053029522
+        },
+        {
+          "regime": "Recovery",
+          "values": {
+            "Change in 10-year real yield (bp a year)": -77.32029585976848,
+            "Change in 10-year nominal yield (bp a year)": -100.30047689035848,
+            "Change in 10-year breakeven inflation (bp a year)": -22.980181030590003,
+            "Change in investment-grade spread (bp a year)": 21.980467579091105,
+            "Change in high-yield spread (bp a year)": 61.931632493045136
+          },
+          "weeks": {
+            "Change in 10-year real yield (bp a year)": 290.9187685592443,
+            "Change in 10-year nominal yield (bp a year)": 290.9187685592443,
+            "Change in 10-year breakeven inflation (bp a year)": 290.9187685592443,
+            "Change in investment-grade spread (bp a year)": 290.9187685592443,
+            "Change in high-yield spread (bp a year)": 290.9187685592443
+          },
+          "equity_annual": 0.06490776370266294
+        }
+      ],
+      "uncertainty": [
+        {
+          "regime": "Expansion",
+          "spells": 25,
+          "weeks": 415,
+          "assets": {
+            "SPY": {
+              "hard_mean": 0.22460572380832544,
+              "low": 0.20055951750009363,
+              "high": 0.2461710524642422
+            },
+            "IWM": {
+              "hard_mean": 0.20394865259095774,
+              "low": 0.14293078211088966,
+              "high": 0.27572441562668826
+            },
+            "EFA": {
+              "hard_mean": 0.18727042447847975,
+              "low": 0.13677242080801344,
+              "high": 0.24007634410992967
+            },
+            "EEM": {
+              "hard_mean": 0.15410347068380692,
+              "low": 0.0646567683164925,
+              "high": 0.2552561419149479
+            },
+            "IEF": {
+              "hard_mean": 0.04978519623161759,
+              "low": 0.02948768367334873,
+              "high": 0.0696453716553496
+            },
+            "TLT": {
+              "hard_mean": 0.09172653047028745,
+              "low": 0.03698668262065981,
+              "high": 0.13976080743360925
+            },
+            "TIP": {
+              "hard_mean": 0.05926045602413477,
+              "low": 0.044197344805263536,
+              "high": 0.07569832595777629
+            },
+            "LQD": {
+              "hard_mean": 0.08698032656627563,
+              "low": 0.05994796566114462,
+              "high": 0.10830178748930394
+            },
+            "HYG": {
+              "hard_mean": 0.09243602534188855,
+              "low": 0.0813080037479906,
+              "high": 0.10508992636547396
+            },
+            "VNQ": {
+              "hard_mean": 0.19103241494048917,
+              "low": 0.14052657779056413,
+              "high": 0.24274837112340225
+            },
+            "GLD": {
+              "hard_mean": 0.10581432285002412,
+              "low": -0.0011570194881629237,
+              "high": 0.2387296228338052
+            },
+            "DBC": {
+              "hard_mean": 0.13392660794482647,
+              "low": 0.059596738799144754,
+              "high": 0.22483152568762135
+            },
+            "BIL": {
+              "hard_mean": 0.012604319019974941,
+              "low": 0.0069047498253516195,
+              "high": 0.01916088826148746
+            }
+          }
+        },
+        {
+          "regime": "Slowdown",
+          "spells": 27,
+          "weeks": 258,
+          "assets": {
+            "SPY": {
+              "hard_mean": 0.1275533945523426,
+              "low": 0.02868870404183132,
+              "high": 0.22959649410749075
+            },
+            "IWM": {
+              "hard_mean": 0.09938124135380155,
+              "low": -0.029025626317875405,
+              "high": 0.22251571696440953
+            },
+            "EFA": {
+              "hard_mean": 0.06204460083129848,
+              "low": -0.014667316473037467,
+              "high": 0.14885601815305563
+            },
+            "EEM": {
+              "hard_mean": 0.023674432716730198,
+              "low": -0.05729283153641356,
+              "high": 0.11394314150674556
+            },
+            "IEF": {
+              "hard_mean": -0.08428971126033835,
+              "low": -0.11244046053421924,
+              "high": -0.05975166611463011
+            },
+            "TLT": {
+              "hard_mean": -0.18732625831900684,
+              "low": -0.24591064675506813,
+              "high": -0.13862685867900443
+            },
+            "TIP": {
+              "hard_mean": -0.057386897146031846,
+              "low": -0.09059056303491832,
+              "high": -0.02823015652924636
+            },
+            "LQD": {
+              "hard_mean": -0.07123726447441903,
+              "low": -0.12238252297343104,
+              "high": -0.028839465878143875
+            },
+            "HYG": {
+              "hard_mean": 0.016766922392390526,
+              "low": -0.02875187249224374,
+              "high": 0.05711982364352299
+            },
+            "VNQ": {
+              "hard_mean": -0.025052507592417506,
+              "low": -0.105437285721868,
+              "high": 0.05594864181708464
+            },
+            "GLD": {
+              "hard_mean": -0.03040588280596601,
+              "low": -0.14675549485490802,
+              "high": 0.08131832760992509
+            },
+            "DBC": {
+              "hard_mean": 0.041393395894896656,
+              "low": -0.06823069101155402,
+              "high": 0.1537477428816683
+            },
+            "BIL": {
+              "hard_mean": 0.02484600087913602,
+              "low": 0.014735341672929503,
+              "high": 0.03367034151079878
+            }
+          }
+        },
+        {
+          "regime": "Stress",
+          "spells": 10,
+          "weeks": 62,
+          "assets": {
+            "SPY": {
+              "hard_mean": -0.21067096051876222,
+              "low": -0.39367579995720087,
+              "high": 0.5591788966112349
+            },
+            "IWM": {
+              "hard_mean": -0.2574418014747515,
+              "low": -0.5063450493661722,
+              "high": 1.047163801289183
+            },
+            "EFA": {
+              "hard_mean": -0.2570638323554728,
+              "low": -0.44842617501340404,
+              "high": 0.6329199163366761
+            },
+            "EEM": {
+              "hard_mean": -0.19976052823575718,
+              "low": -0.4107004775777723,
+              "high": 0.3358410406611577
+            },
+            "IEF": {
+              "hard_mean": 0.028607457386247592,
+              "low": -0.25028636588617253,
+              "high": 0.1824169500240019
+            },
+            "TLT": {
+              "hard_mean": 0.03939850078201257,
+              "low": -0.4219434281859544,
+              "high": 0.35344647596480205
+            },
+            "TIP": {
+              "hard_mean": -0.0161669620658893,
+              "low": -0.11139368349604538,
+              "high": 0.06443870408498584
+            },
+            "LQD": {
+              "hard_mean": -0.011880456578472698,
+              "low": -0.11180346297116694,
+              "high": 0.1334684122490539
+            },
+            "HYG": {
+              "hard_mean": -0.13739455331095418,
+              "low": -0.256203723472369,
+              "high": 0.23016873809799537
+            },
+            "VNQ": {
+              "hard_mean": -0.41018632657859244,
+              "low": -0.6450164255138702,
+              "high": 1.0115072686010014
+            },
+            "GLD": {
+              "hard_mean": 0.25294317195660154,
+              "low": -0.15846969381309264,
+              "high": 0.5436347564517722
+            },
+            "DBC": {
+              "hard_mean": -0.45399852165023413,
+              "low": -0.6284693429549868,
+              "high": 0.055712714109567546
+            },
+            "BIL": {
+              "hard_mean": 0.007595226860201532,
+              "low": 0.0027357673283794795,
+              "high": 0.013029215373504639
+            }
+          }
+        },
+        {
+          "regime": "Recovery",
+          "spells": 17,
+          "weeks": 287,
+          "assets": {
+            "SPY": {
+              "hard_mean": 0.056674123292052236,
+              "low": -0.052359107498196014,
+              "high": 0.21053267301065248
+            },
+            "IWM": {
+              "hard_mean": 0.06167204632197687,
+              "low": -0.0837403178065424,
+              "high": 0.25565131498329
+            },
+            "EFA": {
+              "hard_mean": -0.027653182418950095,
+              "low": -0.15308972386366065,
+              "high": 0.13582760309883243
+            },
+            "EEM": {
+              "hard_mean": 0.044751478831871916,
+              "low": -0.11700185887535139,
+              "high": 0.25362886639763005
+            },
+            "IEF": {
+              "hard_mean": 0.12623096273673018,
+              "low": 0.0850997908344041,
+              "high": 0.16603722830796
+            },
+            "TLT": {
+              "hard_mean": 0.19778749206102741,
+              "low": 0.09896561719404491,
+              "high": 0.3155778427625066
+            },
+            "TIP": {
+              "hard_mean": 0.09807806298425992,
+              "low": 0.06338822163262176,
+              "high": 0.1259837450404872
+            },
+            "LQD": {
+              "hard_mean": 0.10130640387616752,
+              "low": 0.06401129848742179,
+              "high": 0.14648207762635318
+            },
+            "HYG": {
+              "hard_mean": 0.07490715504592416,
+              "low": -0.0002945798314970266,
+              "high": 0.17180164527748817
+            },
+            "VNQ": {
+              "hard_mean": 0.20221284161924125,
+              "low": 0.02636888867460361,
+              "high": 0.46895803565545824
+            },
+            "GLD": {
+              "hard_mean": 0.1917600813074667,
+              "low": 0.10770741174893858,
+              "high": 0.27017275979358085
+            },
+            "DBC": {
+              "hard_mean": 0.03331842398242779,
+              "low": -0.14789252646688456,
+              "high": 0.2262745822352379
+            },
+            "BIL": {
+              "hard_mean": 0.008490651144266836,
+              "low": 0.000741515908597179,
+              "high": 0.017784302425352536
+            }
+          }
+        }
+      ],
+      "excluding_2022": {
+        "weeks_2022": 52,
+        "share_of_each_regime_in_2022": {
+          "Expansion": 0.0,
+          "Slowdown": 0.14728682170542637,
+          "Stress": 0.16129032258064516,
+          "Recovery": 0.013937282229965157
+        },
+        "assets": [
+          {
+            "ticker": "SPY",
+            "full": {
+              "Expansion": 0.2360346439233152,
+              "Slowdown": 0.1274000608201551,
+              "Stress": -0.24359190053029522,
+              "Recovery": 0.06490776370266294
+            },
+            "without_2022": {
+              "Expansion": 0.23657192166792673,
+              "Slowdown": 0.18773197424291643,
+              "Stress": -0.3060636678042684,
+              "Recovery": 0.07622068528528891
+            },
+            "today_persists_full": 0.1261018441541808,
+            "today_persists_without_2022": 0.18531881903199254,
+            "with_transitions_full": 0.12250640230946197,
+            "with_transitions_without_2022": 0.14157731934385098
+          },
+          {
+            "ticker": "IWM",
+            "full": {
+              "Expansion": 0.21625728759949858,
+              "Slowdown": 0.10329694077541829,
+              "Stress": -0.3162399369619966,
+              "Recovery": 0.07502828990307919
+            },
+            "without_2022": {
+              "Expansion": 0.2166477060581915,
+              "Slowdown": 0.16853044612038248,
+              "Stress": -0.3813431658505023,
+              "Recovery": 0.08221854008924145
+            },
+            "today_persists_full": 0.10236834473508005,
+            "today_persists_without_2022": 0.16632634664961898,
+            "with_transitions_full": 0.10391593510520036,
+            "with_transitions_without_2022": 0.1228980557581889
+          },
+          {
+            "ticker": "EFA",
+            "full": {
+              "Expansion": 0.19526110764071847,
+              "Slowdown": 0.0665353140210343,
+              "Stress": -0.30391281122888003,
+              "Recovery": -0.013267597505025153
+            },
+            "without_2022": {
+              "Expansion": 0.19665007825299252,
+              "Slowdown": 0.0909388292989648,
+              "Stress": -0.3348384125259718,
+              "Recovery": -0.006055890992430313
+            },
+            "today_persists_full": 0.06502106777323835,
+            "today_persists_without_2022": 0.08900186130058518,
+            "with_transitions_full": 0.06300491262622687,
+            "with_transitions_without_2022": 0.07137327044359565
+          },
+          {
+            "ticker": "EEM",
+            "full": {
+              "Expansion": 0.17053554773162927,
+              "Slowdown": 0.02319422466891896,
+              "Stress": -0.24702464731947238,
+              "Recovery": 0.05121173807853219
+            },
+            "without_2022": {
+              "Expansion": 0.17187292839362134,
+              "Slowdown": 0.057076551516638485,
+              "Stress": -0.2673443765266068,
+              "Recovery": 0.05965993643576395
+            },
+            "today_persists_full": 0.023409302317218605,
+            "today_persists_without_2022": 0.05677925234822756,
+            "with_transitions_full": 0.06009428902614489,
+            "with_transitions_without_2022": 0.07355308497043467
+          },
+          {
+            "ticker": "IEF",
+            "full": {
+              "Expansion": 0.051185874374542806,
+              "Slowdown": -0.07484359926905215,
+              "Stress": 0.028579978871171363,
+              "Recovery": 0.12065500299189913
+            },
+            "without_2022": {
+              "Expansion": 0.050976094647682935,
+              "Slowdown": -0.05868167468855223,
+              "Stress": 0.08807488567309463,
+              "Recovery": 0.11716239831582764
+            },
+            "today_persists_full": -0.072038448523286,
+            "today_persists_without_2022": -0.05606958251169025,
+            "with_transitions_full": 0.01784048163294827,
+            "with_transitions_without_2022": 0.026635055524505846
+          },
+          {
+            "ticker": "TLT",
+            "full": {
+              "Expansion": 0.09048760193840577,
+              "Slowdown": -0.17079758795748945,
+              "Stress": 0.025046392161107933,
+              "Recovery": 0.19845950766678633
+            },
+            "without_2022": {
+              "Expansion": 0.09026878602875876,
+              "Slowdown": -0.13985635322865864,
+              "Stress": 0.12140382577420805,
+              "Recovery": 0.19489624301230002
+            },
+            "today_persists_full": -0.16588712328740385,
+            "today_persists_without_2022": -0.13522874156614917,
+            "with_transitions_full": 0.00650818816165688,
+            "with_transitions_without_2022": 0.024272305893359603
+          },
+          {
+            "ticker": "TIP",
+            "full": {
+              "Expansion": 0.060724394021179684,
+              "Slowdown": -0.045878456615117136,
+              "Stress": -0.03135544520169575,
+              "Recovery": 0.09437491741562742
+            },
+            "without_2022": {
+              "Expansion": 0.06043686228128764,
+              "Slowdown": -0.029289174774959847,
+              "Stress": -0.006401877798442257,
+              "Recovery": 0.09265508093892638
+            },
+            "today_persists_full": -0.04386630855787654,
+            "today_persists_without_2022": -0.027514973924192,
+            "with_transitions_full": 0.02318249637256775,
+            "with_transitions_without_2022": 0.030577991839762397
+          },
+          {
+            "ticker": "LQD",
+            "full": {
+              "Expansion": 0.08713626201925218,
+              "Slowdown": -0.05826053654358565,
+              "Stress": -0.022060833100224886,
+              "Recovery": 0.09929081250452465
+            },
+            "without_2022": {
+              "Expansion": 0.08719789509154996,
+              "Slowdown": -0.03355881032264585,
+              "Stress": 0.004421132117554238,
+              "Recovery": 0.10034618374269044
+            },
+            "today_persists_full": -0.055938054847559204,
+            "today_persists_without_2022": -0.03155631503812184,
+            "with_transitions_full": 0.028601442788072307,
+            "with_transitions_without_2022": 0.04011237521705446
+          },
+          {
+            "ticker": "HYG",
+            "full": {
+              "Expansion": 0.09447936639886323,
+              "Slowdown": 0.022731100604448384,
+              "Stress": -0.14039894454117308,
+              "Recovery": 0.07397499985307121
+            },
+            "without_2022": {
+              "Expansion": 0.09454331743646871,
+              "Slowdown": 0.04197108928062887,
+              "Stress": -0.1458887392633076,
+              "Recovery": 0.07829795379870452
+            },
+            "today_persists_full": 0.02329351359474896,
+            "today_persists_without_2022": 0.04225597590032959,
+            "with_transitions_full": 0.048832807670049494,
+            "with_transitions_without_2022": 0.05661446332886033
+          },
+          {
+            "ticker": "VNQ",
+            "full": {
+              "Expansion": 0.21184587277688482,
+              "Slowdown": -0.02127472463295843,
+              "Stress": -0.3985824794912949,
+              "Recovery": 0.1856394739953351
+            },
+            "without_2022": {
+              "Expansion": 0.2119838671215022,
+              "Slowdown": 0.0262304601190555,
+              "Stress": -0.4532022452728951,
+              "Recovery": 0.19690064040697508
+            },
+            "today_persists_full": -0.01898585137877351,
+            "today_persists_without_2022": 0.027775272329390255,
+            "with_transitions_full": 0.07304039715365951,
+            "with_transitions_without_2022": 0.0884355499432401
+          },
+          {
+            "ticker": "GLD",
+            "full": {
+              "Expansion": 0.11072022485722188,
+              "Slowdown": -0.0141002659349444,
+              "Stress": 0.18152155210808818,
+              "Recovery": 0.18719729279910546
+            },
+            "without_2022": {
+              "Expansion": 0.11032355930306581,
+              "Slowdown": -0.02420475672389444,
+              "Stress": 0.28477849797740484,
+              "Recovery": 0.18650225614249138
+            },
+            "today_persists_full": -0.011096750768166852,
+            "today_persists_without_2022": -0.020942291257987744,
+            "with_transitions_full": 0.08452565888280983,
+            "with_transitions_without_2022": 0.08527453771078974
+          },
+          {
+            "ticker": "DBC",
+            "full": {
+              "Expansion": 0.12212674302506121,
+              "Slowdown": 0.09095807651878629,
+              "Stress": -0.4468159720509801,
+              "Recovery": 0.01348212863638043
+            },
+            "without_2022": {
+              "Expansion": 0.12027422056229597,
+              "Slowdown": 0.07311929024668062,
+              "Stress": -0.4988684521977883,
+              "Recovery": -0.0009224001275236482
+            },
+            "today_persists_full": 0.0888446597141217,
+            "today_persists_without_2022": 0.07097693584018949,
+            "with_transitions_full": 0.04227416863094824,
+            "with_transitions_without_2022": 0.02632033162005598
+          },
+          {
+            "ticker": "BIL",
+            "full": {
+              "Expansion": 0.012396706149323533,
+              "Slowdown": 0.024548678840274896,
+              "Stress": 0.007681468650177159,
+              "Recovery": 0.008493162074035832
+            },
+            "without_2022": {
+              "Expansion": 0.012399315030899194,
+              "Slowdown": 0.025554581740337756,
+              "Stress": 0.00855150194181653,
+              "Recovery": 0.00854699385628721
+            },
+            "today_persists_full": 0.024278168628368624,
+            "today_persists_without_2022": 0.025268573856190857,
+            "with_transitions_full": 0.015590363954262942,
+            "with_transitions_without_2022": 0.016015266098930114
+          }
+        ],
+        "refit": {
+          "today": {
+            "Expansion": 0.0007858117789072912,
+            "Slowdown": 0.9830155536157499,
+            "Stress": 0.000859320168301238,
+            "Recovery": 0.01533931443704164
+          },
+          "regime_returns": {
+            "SPY": {
+              "Expansion": 0.2288005030258462,
+              "Slowdown": 0.20436369629353313,
+              "Stress": -0.4269896887039226,
+              "Recovery": 0.0995522600814962
+            },
+            "IWM": {
+              "Expansion": 0.20943621950801528,
+              "Slowdown": 0.18229966564244537,
+              "Stress": -0.5217550482774864,
+              "Recovery": 0.11544955822024705
+            },
+            "EFA": {
+              "Expansion": 0.19275288736545693,
+              "Slowdown": 0.10845958780032317,
+              "Stress": -0.4592066650909895,
+              "Recovery": 0.01914748172065317
+            },
+            "EEM": {
+              "Expansion": 0.17133831966305002,
+              "Slowdown": 0.0676938450633553,
+              "Stress": -0.4059405072763268,
+              "Recovery": 0.08968884020163737
+            },
+            "IEF": {
+              "Expansion": 0.0554059215919287,
+              "Slowdown": -0.04715767842864382,
+              "Stress": 0.13958546214664724,
+              "Recovery": 0.10164180586727234
+            },
+            "TLT": {
+              "Expansion": 0.10283244135809455,
+              "Slowdown": -0.11761933757544552,
+              "Stress": 0.19647815069623098,
+              "Recovery": 0.16372805329393292
+            },
+            "TIP": {
+              "Expansion": 0.06359029901294821,
+              "Slowdown": -0.019726358367758712,
+              "Stress": -0.004129442223303692,
+              "Recovery": 0.08544240550178883
+            },
+            "LQD": {
+              "Expansion": 0.09337245595755395,
+              "Slowdown": -0.022491924451567558,
+              "Stress": -0.010126593797178618,
+              "Recovery": 0.09443116320994305
+            },
+            "HYG": {
+              "Expansion": 0.09519334683261915,
+              "Slowdown": 0.05075596789437964,
+              "Stress": -0.23591735203487418,
+              "Recovery": 0.08828610411799476
+            },
+            "VNQ": {
+              "Expansion": 0.22309922729777076,
+              "Slowdown": 0.055332769654905745,
+              "Stress": -0.6244938580234558,
+              "Recovery": 0.2232122460964514
+            },
+            "GLD": {
+              "Expansion": 0.1123655605639855,
+              "Slowdown": -0.005428780134188793,
+              "Stress": 0.3123953477294181,
+              "Recovery": 0.17576654066127806
+            },
+            "DBC": {
+              "Expansion": 0.11051163974138878,
+              "Slowdown": 0.08747505998431082,
+              "Stress": -0.5837440230758847,
+              "Recovery": 0.017384541609621662
+            },
+            "BIL": {
+              "Expansion": 0.01070555677997187,
+              "Slowdown": 0.026229474787365703,
+              "Stress": 0.00982007341629143,
+              "Recovery": 0.008575506518804454
+            }
+          },
+          "today_persists": {
+            "SPY": 0.20194125047638223,
+            "IWM": 0.18035575147163652,
+            "EFA": 0.10641921728918491,
+            "EEM": 0.06757079458589921,
+            "IEF": -0.04480758128292883,
+            "TLT": -0.11346727523063938,
+            "TIP": -0.01811496217576325,
+            "LQD": -0.020697664582168374,
+            "HYG": 0.05106927730163657,
+            "VNQ": 0.0569217602305081,
+            "GLD": -0.0025420543477324697,
+            "DBC": 0.08549493894422411,
+            "BIL": 0.0259299042029415
+          },
+          "with_transitions": {
+            "SPY": 0.14710597804250392,
+            "IWM": 0.12682008354762409,
+            "EFA": 0.07720589611967332,
+            "EEM": 0.07543546652954092,
+            "IEF": 0.02633995825772617,
+            "TLT": 0.024344282537128725,
+            "TIP": 0.030705531343486525,
+            "LQD": 0.04047129934537197,
+            "HYG": 0.05745178278300589,
+            "VNQ": 0.0906101106702013,
+            "GLD": 0.0851040549130726,
+            "DBC": 0.03125954110521878,
+            "BIL": 0.016410936871180448
+          },
+          "stay_probability": {
+            "Expansion": 0.9239911141370273,
+            "Slowdown": 0.9115149949245814,
+            "Stress": 0.8553723655908013,
+            "Recovery": 0.9491111703212711
+          }
+        }
+      },
+      "link": [
+        {
+          "ticker": "SPY",
+          "blended": 0.09230473307217846,
+          "stationary_mix": 0.09230473307217846,
+          "today_persists": 0.09102075113991193,
+          "with_transitions": 0.0932963295874405,
+          "simulated": 0.0935864856823545
+        },
+        {
+          "ticker": "IWM",
+          "blended": 0.09268584951860181,
+          "stationary_mix": 0.09268584951860181,
+          "today_persists": 0.08462050597072213,
+          "with_transitions": 0.09248377879371872,
+          "simulated": 0.09528968012709949
+        },
+        {
+          "ticker": "EFA",
+          "blended": 0.07349427345805437,
+          "stationary_mix": 0.07349427345805437,
+          "today_persists": 0.07061469147651622,
+          "with_transitions": 0.07461701117644148,
+          "simulated": 0.07756492330637044
+        },
+        {
+          "ticker": "EEM",
+          "blended": 0.07488018303816957,
+          "stationary_mix": 0.07488018303816957,
+          "today_persists": 0.031144751925451297,
+          "with_transitions": 0.06966087039700763,
+          "simulated": 0.06938143556988541
+        },
+        {
+          "ticker": "IEF",
+          "blended": 0.03760911337191675,
+          "stationary_mix": 0.03760911337191675,
+          "today_persists": -0.059737339672817136,
+          "with_transitions": 0.023357786968491334,
+          "simulated": 0.02508325290513347
+        },
+        {
+          "ticker": "TLT",
+          "blended": 0.041974468245034924,
+          "stationary_mix": 0.041974468245034924,
+          "today_persists": -0.14687832870853101,
+          "with_transitions": 0.013450453564929132,
+          "simulated": 0.017202438174482637
+        },
+        {
+          "ticker": "TIP",
+          "blended": 0.03876404477481876,
+          "stationary_mix": 0.03876404477481876,
+          "today_persists": -0.0343701018756003,
+          "with_transitions": 0.02828026009496587,
+          "simulated": 0.029622231985985348
+        },
+        {
+          "ticker": "LQD",
+          "blended": 0.047446861954583364,
+          "stationary_mix": 0.047446861954583364,
+          "today_persists": -0.04455260112497106,
+          "with_transitions": 0.03440597067678586,
+          "simulated": 0.0351323241370447
+        },
+        {
+          "ticker": "HYG",
+          "blended": 0.055260008445399134,
+          "stationary_mix": 0.055260008445399134,
+          "today_persists": 0.025222100348325727,
+          "with_transitions": 0.05122388934659483,
+          "simulated": 0.051980908160068395
+        },
+        {
+          "ticker": "VNQ",
+          "blended": 0.08524420706994351,
+          "stationary_mix": 0.08524420706994351,
+          "today_persists": -0.021245963663045653,
+          "with_transitions": 0.0701376888104761,
+          "simulated": 0.07480528046254142
+        },
+        {
+          "ticker": "GLD",
+          "blended": 0.05988530439057049,
+          "stationary_mix": 0.05988530439057049,
+          "today_persists": -0.03847455060489746,
+          "with_transitions": 0.04549799375603536,
+          "simulated": 0.046819409887320695
+        },
+        {
+          "ticker": "DBC",
+          "blended": 0.04720751648690524,
+          "stationary_mix": 0.04720751648690524,
+          "today_persists": 0.08805931310534998,
+          "with_transitions": 0.053236747350220215,
+          "simulated": 0.05610336001949845
+        },
+        {
+          "ticker": "BIL",
+          "blended": 0.0445999999999962,
+          "stationary_mix": 0.0445999999999962,
+          "today_persists": 0.0445999999999962,
+          "with_transitions": 0.0445999999999962,
+          "simulated": 0.04463811440800125
+        }
+      ],
+      "seed_stability": [
+        {
+          "name": "Headline (frozen D2 methodology)",
+          "base": {
+            "mean": 0.18816203903331202,
+            "sd": 0.0025971025191922343,
+            "min": 0.18412544198501657,
+            "max": 0.19392224431481808,
+            "within_budget": 10,
+            "runs": 10
+          },
+          "moderate": {
+            "mean": 0.24461534465221596,
+            "sd": 0.002694552941391299,
+            "min": 0.2411289133163921,
+            "max": 0.25077168326912747,
+            "within_budget": 0,
+            "runs": 10
+          }
+        },
+        {
+          "name": "Policy 60/20/20 (control)",
+          "base": {
+            "mean": 0.1960005409720113,
+            "sd": 0.0029325432289644088,
+            "min": 0.18944588641695403,
+            "max": 0.2000908177326603,
+            "within_budget": 10,
+            "runs": 10
+          },
+          "moderate": {
+            "mean": 0.2538320400490547,
+            "sd": 0.003171117175504497,
+            "min": 0.24646171270140055,
+            "max": 0.2579969420114188,
+            "within_budget": 0,
+            "runs": 10
+          }
+        },
+        {
+          "name": "Tactical 1: 5 points SPY to T-bills",
+          "base": {
+            "mean": 0.17221307387526558,
+            "sd": 0.0025365353412008474,
+            "min": 0.1679450943078095,
+            "max": 0.1777258480400782,
+            "within_budget": 10,
+            "runs": 10
+          },
+          "moderate": {
+            "mean": 0.2255618279932857,
+            "sd": 0.00261202578373455,
+            "min": 0.2217622961283113,
+            "max": 0.2313648506044329,
+            "within_budget": 0,
+            "runs": 10
+          }
+        },
+        {
+          "name": "Tactical 2: 10 points SPY to T-bills",
+          "base": {
+            "mean": 0.15635817234491634,
+            "sd": 0.002560922314004936,
+            "min": 0.15173587057975446,
+            "max": 0.16166620923611244,
+            "within_budget": 10,
+            "runs": 10
+          },
+          "moderate": {
+            "mean": 0.20645596701919536,
+            "sd": 0.0025712592912064,
+            "min": 0.20240300834290725,
+            "max": 0.21191513490050812,
+            "within_budget": 0,
+            "runs": 10
+          }
+        },
+        {
+          "name": "Tactical 3: half of TLT to IEF (shorter duration)",
+          "base": {
+            "mean": 0.18541391661614343,
+            "sd": 0.002303287120958471,
+            "min": 0.18280868215195048,
+            "max": 0.19068564247509565,
+            "within_budget": 10,
+            "runs": 10
+          },
+          "moderate": {
+            "mean": 0.24006646132126996,
+            "sd": 0.0024369964874510546,
+            "min": 0.23715392873006294,
+            "max": 0.24557383968261384,
+            "within_budget": 0,
+            "runs": 10
+          }
+        },
+        {
+          "name": "Tactical 4: all of TLT to IEF",
+          "base": {
+            "mean": 0.18401626512348981,
+            "sd": 0.0021752347318438003,
+            "min": 0.1807428774942339,
+            "max": 0.1885499656270113,
+            "within_budget": 10,
+            "runs": 10
+          },
+          "moderate": {
+            "mean": 0.2370475566828835,
+            "sd": 0.00234318190534208,
+            "min": 0.23325683234542932,
+            "max": 0.24160409239856126,
+            "within_budget": 0,
+            "runs": 10
+          }
+        },
+        {
+          "name": "Tactical 5: 5 points SPY to T-bills and half of TLT to IEF",
+          "base": {
+            "mean": 0.1690655069489456,
+            "sd": 0.0022001280858571087,
+            "min": 0.16630359467438158,
+            "max": 0.17407986139805687,
+            "within_budget": 10,
+            "runs": 10
+          },
+          "moderate": {
+            "mean": 0.22056158571686932,
+            "sd": 0.0022819939265400478,
+            "min": 0.21773172307578356,
+            "max": 0.22575493698115906,
+            "within_budget": 0,
+            "runs": 10
+          }
+        }
+      ],
+      "budget": 0.2,
+      "findings": [
+        "Today's state is Slowdown (probability 98%); the market has been classified that way since 2026-12-04 (5 weeks).",
+        "Labels come from a rule, not from economics: the lowest-volatility state is called Expansion, the highest-volatility state with negative returns Stress, the strongest high-volatility state Recovery, and the remaining state Slowdown. Slowdown is the leftover state.",
+        "In Slowdown, SPY returned +12.7% a year and IEF -7.5%; equities rising while intermediate Treasuries fall is a rising-yield pattern, not what a conventional slowdown looks like.",
+        "In Slowdown the 10-year real yield changed by +126 bp a year on average, against Expansion -37, Stress +59, Recovery -77.",
+        "15% of all Slowdown weeks fall in 2022.",
+        "TLT's Slowdown return is -17.1% with all weeks and -14.0% without 2022 (same regimes); after refitting the regimes without 2022 it is -11.8% and today's state probabilities become Expansion 0%, Slowdown 98%, Stress 0%, Recovery 2%.",
+        "Expected time in Slowdown once there: 9 weeks in the model, 10 weeks on average in the history."
       ]
     }
   },
